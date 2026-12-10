@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Osamudiamen Imasuen Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1039,6 +1040,171 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
   .screen { aspect-ratio: 16 / 8; }
   .home-foot { flex-direction: column; align-items: flex-start; }
 }
+
+/* ============ KayKav case study: read like a KayKav course ============
+   White reading surface with KayKav-blue chrome (the product's own
+   "Brand shell" look). Navy and blue plates hold real screenshots; GOLD
+   plates hold live screens, because in KayKav's system gold is the action.
+   The fixed blue bar is the course rail: a chapter ticks off only after
+   time spent on it, the same rule the platform uses for video. */
+.kc-view { position: relative; z-index: 2; background: #fff; color: #14212f; color-scheme: light;
+  --kc-ink: #14212f; --kc-muted: #5d6b7c; --kc-rule: #dce3ec; --kc-blue: #295898; --kc-navy: #1c3a66;
+  --kc-gold: #fdc97a; --kc-gold-deep: #90703e; --kc-tint: #e8eef7; }
+.kc { padding-block: 26px 0; }
+.kc a:focus-visible, .kc button:focus-visible, .kc input:focus-visible { outline: 2px solid var(--kc-blue); outline-offset: 3px; }
+.kc-topbar, .kc-topbar a { color: var(--kc-ink); }
+.kc-topbar .dim { color: var(--kc-muted); }
+.kc-topbar a:hover { color: var(--kc-blue); }
+
+/* title block */
+.kc-head { margin-top: clamp(48px, 9vh, 110px); }
+.kc-title { font-family: var(--sans); font-weight: 600; font-size: clamp(64px, 13.4vw, 256px); line-height: .84; letter-spacing: -.055em; margin-left: -.04em; color: var(--kc-ink); }
+.kc-sub { margin-top: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 48px; align-items: end; padding-bottom: clamp(28px, 4vw, 48px); }
+.kc-lede { font-size: clamp(19px, 1.65vw, 26px); line-height: 1.38; max-width: 34em; letter-spacing: -.005em; }
+.kc-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; justify-self: end; }
+.kc-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.kc-tags li { background: var(--kc-tint); color: var(--kc-navy); font-size: 13px; font-weight: 500; padding: 5px 10px; border-radius: 2px; }
+.kc-visit { background: var(--kc-gold); color: #000; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 2px; transition: background .25s; }
+.kc-visit:hover { background: var(--kc-ink); color: #fff; }
+
+.kc-hero { margin: 0; }
+.kc-hero img { display: block; width: 100%; height: auto; background: var(--kc-blue); }
+
+/* chapters: media left, the reading column right (sticky) */
+.kc-course { padding-top: clamp(16px, 2vw, 24px); }
+.kc-ch { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 29vw, 460px); gap: clamp(28px, 3.4vw, 64px); padding-top: clamp(16px, 2vw, 24px); }
+.kc-media { display: flex; flex-direction: column; gap: clamp(16px, 2vw, 24px); min-width: 0; }
+.kc-text { min-width: 0; }
+.kc-sticky { position: sticky; top: 92px; padding: 8px 0 48px; }
+.kc-eye { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kc-gold-deep); }
+.kc-text h2 { margin-top: 14px; font-weight: 600; font-size: clamp(26px, 2.1vw, 36px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.kc-text p { margin-top: 16px; font-size: 17px; line-height: 1.7; color: var(--kc-ink); }
+.kc-text h2 + p { margin-top: 20px; }
+.kc-text em { font-style: normal; font-weight: 600; }
+.kc-note { display: flex; gap: 12px; align-items: flex-start; padding-top: 16px; border-top: 1px solid var(--kc-rule); font-size: 15px !important; line-height: 1.55 !important; color: var(--kc-muted) !important; }
+.kc-gold-dot { flex: none; width: 14px; height: 14px; margin-top: 4px; background: var(--kc-gold); border-radius: 2px; }
+.kc-aside-note { padding: 14px 16px; background: var(--kc-tint); color: var(--kc-navy) !important; font-size: 15px !important; line-height: 1.55 !important; border-radius: 2px; }
+.kc-promises { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 16px; }
+.kc-promises li { font-size: 16px; line-height: 1.6; padding-top: 14px; border-top: 1px solid var(--kc-rule); }
+.kc-promises strong { display: block; font-weight: 600; }
+.kc-promises .like { display: block; margin-top: 6px; color: var(--kc-muted); font-size: 14.5px; }
+
+/* plates */
+.kc-plate { margin: 0; padding: clamp(18px, 3.4vw, 64px); background: var(--kc-navy); }
+.kc-plate.blue { background: var(--kc-blue); }
+.kc-plate.gold-soft { background: #f4ead7; }
+.kc-plate.paper { background: #fff; border: 1px solid var(--kc-rule); }
+.kc-plate.tight { padding: clamp(12px, 1.6vw, 28px); }
+.kc-plate > img, .kc-looks-stack img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.kc-plate.tall { padding-inline: clamp(18px, 9vw, 160px); }
+.kc-plate figcaption, .kc-live figcaption { margin-top: 14px; font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.72); max-width: 60ch; }
+.kc-plate.gold-soft figcaption, .kc-plate.paper figcaption { color: var(--kc-muted); }
+.kc-plate.gold-soft { padding-inline: clamp(18px, 7vw, 120px); }
+.kc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 24px); }
+.kc-plate.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 40px); align-items: start; }
+.kc-plate.phones img { border-radius: clamp(10px, 1.6vw, 26px); }
+.kc-plate.phones img:nth-child(2) { margin-top: clamp(20px, 4vw, 64px); }
+.kc-plate.phones figcaption { grid-column: 1 / -1; }
+
+/* live plates: gold, because gold is the action */
+.kc-live { margin: 0; background: var(--kc-gold); padding: clamp(14px, 2.6vw, 48px); color: #000; }
+.kc-live figcaption { color: rgba(0,0,0,.72); }
+.kc-win { background: #fff; box-shadow: 0 24px 60px -28px rgba(20,33,47,.55); }
+.kc-win-bar { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; background: #fff; border-bottom: 1px solid var(--kc-rule); font-size: 12px; color: var(--kc-muted); }
+.kc-win-bar .u { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; background: #f3f5f8; border-radius: 2px; padding: 4px 10px; }
+.kc-win-bar .live { flex: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--kc-navy); }
+.kc-win-bar .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2f9e5b; }
+.kc-view-port { position: relative; overflow: hidden; background: var(--kc-blue); }
+.kc-view-port iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: var(--kc-blue); }
+.kc-live.on .kc-view-port iframe { pointer-events: auto; }
+.kc-try { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; background: transparent; border: 0; cursor: pointer; font: inherit; }
+.kc-try span { background: #000; color: #fff; font-size: 13px; font-weight: 600; padding: 10px 14px; border-radius: 2px; opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; }
+.kc-try:hover span, .kc-try:focus-visible span { opacity: 1; transform: none; }
+@media (hover: none) { .kc-try span { opacity: 1; transform: none; } }
+.kc-live.on .kc-try { display: none; }
+
+/* two looks */
+.looks-plate { background: var(--kc-blue); transition: background .5s; }
+.looks-plate[data-look="shell"] { background: #e8eef7; }
+.looks-plate[data-look="shell"] figcaption { color: var(--kc-muted); }
+.kc-looks-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; color: #fff; font-size: 13px; font-weight: 600; }
+.looks-plate[data-look="shell"] .kc-looks-bar { color: var(--kc-ink); }
+.kc-switch { display: inline-flex; padding: 2px; border: 1px solid currentColor; border-radius: 2px; }
+.kc-switch button { border: 0; background: transparent; color: inherit; font: 600 13px var(--sans); padding: 8px 12px; border-radius: 1px; cursor: pointer; min-height: 40px; }
+.kc-switch button[aria-checked="true"] { background: var(--kc-gold); color: #000; }
+.kc-looks-stack { position: relative; }
+.kc-looks-stack .shell { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
+.looks-plate[data-look="shell"] .kc-looks-stack .shell { opacity: 1; }
+
+/* build: chart, numbers, log, on white */
+.kc .bars { border-bottom-color: var(--kc-ink); height: 180px; margin-top: 26px; }
+.kc .bars i { background: var(--kc-blue); }
+.kc .bars i.zero { background: var(--kc-rule); }
+.kc .bars .peak { color: var(--kc-muted); }
+.kc .axis { color: var(--kc-muted); }
+.kc-numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--kc-ink); }
+.kc-numbers div { padding: 14px 16px 0 0; }
+.kc-numbers b { display: block; font-weight: 600; font-size: clamp(30px, 3.2vw, 56px); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.kc-numbers span { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.45; color: var(--kc-muted); }
+.kc-log-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kc-log-head h3 { font-weight: 600; font-size: 24px; letter-spacing: -.01em; }
+.kc .chip { border-color: var(--kc-rule); color: var(--kc-ink); }
+.kc .chip:hover { border-color: var(--kc-blue); color: var(--kc-blue); }
+.kc .chip[aria-pressed="true"] { background: var(--kc-ink); color: #fff; border-color: var(--kc-ink); }
+.kc .entry { border-top-color: var(--kc-rule); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.kc .entry time { color: var(--kc-muted); font-size: 22px; }
+.kc .entry h3 { font-size: 18px; font-weight: 600; }
+.kc .entry p { color: var(--kc-ink); font-size: 15px; }
+.kc .entry .fix b { color: var(--kc-gold-deep); }
+.kc .tag.production { color: #a23b32; } .kc .tag.process { color: var(--kc-blue); } .kc .tag.layout { color: #2f7d4f; }
+
+/* credits */
+.kc-credits { margin-top: clamp(48px, 8vh, 96px); padding-top: 18px; border-top: 2px solid var(--kc-ink); }
+.kc-credits dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 48px; }
+.kc-credits dt { font-size: 13px; color: var(--kc-muted); }
+.kc-credits dd { margin: 4px 0 0; font-size: 16px; line-height: 1.45; }
+.kc-done { margin-top: 36px; font-size: clamp(20px, 2vw, 30px); line-height: 1.3; font-weight: 500; letter-spacing: -.01em; max-width: 30em; }
+.kc-done b { color: var(--kc-blue); font-weight: 600; }
+.kc-next { border-top-color: var(--kc-rule); padding-bottom: 72px; }
+.kc-next:hover b { color: var(--kc-blue); }
+.kc-next .dim { color: var(--kc-muted); }
+
+/* the course rail: KayKav's lesson top bar */
+.kc-rail { position: fixed; left: 0; right: 0; top: 0; z-index: 40; height: 56px; display: flex; align-items: center; gap: 24px; padding: 0 max(var(--m), env(safe-area-inset-left, 0px)); background: var(--kc-blue); color: #fff; transform: translateY(-100%); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.kc-rail.show { transform: none; }
+.kc-rail-k { flex: none; display: flex; flex-direction: column; line-height: 1.2; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kc-gold); }
+.kc-rail-k b { font-size: 14px; letter-spacing: 0; text-transform: none; color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kc-rail ol { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.kc-rail li a { display: flex; flex-direction: column; gap: 7px; text-decoration: none; color: #c3d4ea; font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; padding: 8px 0; }
+.kc-rail li a span { overflow: hidden; text-overflow: ellipsis; }
+.kc-rail li a i { position: relative; display: block; height: 4px; background: #3a6cae; border-radius: 9px; overflow: hidden; }
+.kc-rail li a i::after { content: ""; position: absolute; inset: 0; background: var(--kc-gold); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform .4s linear; }
+.kc-rail li.is-cur a { color: #fff; }
+.kc-rail li.is-cur a i { box-shadow: 0 0 0 1px rgba(253,201,122,.6); }
+.kc-rail li.done a { color: #fff; }
+.kc-rail li.done a span::before { content: "\2713\00a0"; color: var(--kc-gold); }
+.kc-rail li a:hover { color: #fff; }
+
+@media (max-width: 1000px) {
+  .kc-sub { grid-template-columns: minmax(0, 1fr); }
+  .kc-meta { justify-self: start; }
+  .kc-ch { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 48px; }
+  .kc-text { order: -1; }
+  .kc-sticky { position: static; padding-bottom: 28px; }
+  .kc-credits dl { grid-template-columns: 1fr 1fr; }
+  .kc-numbers { grid-template-columns: 1fr 1fr; gap: 0 0; }
+  .kc-numbers div { padding-bottom: 14px; }
+  .kc .entry { grid-template-columns: minmax(0, 1fr); }
+  .kc-rail li a span { display: none; }
+  .kc-rail { height: 48px; gap: 14px; }
+}
+@media (max-width: 600px) {
+  .kc-pair { grid-template-columns: minmax(0, 1fr); }
+  .kc-plate.tall, .kc-plate.gold-soft { padding-inline: 18px; }
+  .kc-credits dl { grid-template-columns: minmax(0, 1fr); }
+  .kc-rail-k span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .kc-rail, .kc-rail li a i::after, .looks-plate, .kc-looks-stack .shell { transition: none; } }
 </style>
 
 <!-- ============================== HOME ============================== -->
@@ -1079,286 +1245,240 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 </main>
 
 <!-- ============================== CASE 01 ============================== -->
-<main data-view="kaykav-lms" hidden>
-  <article class="project frame kk-case">
-    <header class="topbar">
+<main data-view="kaykav-lms" class="kc-view" hidden>
+  <article class="kc" id="kc">
+    <header class="topbar frame kc-topbar">
       <a class="brand" href="#">Mudia Imasuen<sup>&reg;</sup></a>
       <div class="stack dim"><span>Project No. 01</span><span>2026</span></div>
-      <nav class="stack" aria-label="Site"><a href="#">Home</a><a href="#">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
+      <nav class="stack" aria-label="Site"><a href="#">Home</a><a href="#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
       <a class="contact" href="#contact">Get in Touch</a>
     </header>
 
-    <div class="heading">
-      <div><p class="number">/01</p><h1 class="title">KayKav Academy LMS</h1></div>
-      <div class="meta">
-        <div><p class="meta-label">Part 1/11</p><p>EdTech &middot; Learning Platform</p></div>
-        <div><p class="meta-label">Product Design &amp; Build Direction</p><p>Mudia Imasuen</p></div>
-        <a class="cta" href="https://learn.kaykav.academy" target="_blank" rel="noopener">View Live Project</a>
+    <header class="kc-head frame">
+      <h1 class="kc-title">KayKav Academy</h1>
+      <div class="kc-sub">
+        <p class="kc-lede">The learning platform for my school for creatives. Students buy a course, learn through video, reading and quizzes, and earn a certificate anyone can check. The academy runs everything else from the same app.</p>
+        <div class="kc-meta">
+          <ul class="kc-tags" aria-label="Project type"><li>Product design</li><li>EdTech</li><li>Built with AI</li></ul>
+          <a class="kc-visit" href="https://learn.kaykav.academy" target="_blank" rel="noopener">learn.kaykav.academy <span aria-hidden="true">&#8599;</span></a>
+        </div>
       </div>
-    </div>
+    </header>
 
-    <div class="hero" aria-label="KayKav LMS screens, redrawn">
-      <div class="kk">
-        <div class="kk-bar"><span><b>Built, Not Prompted</b> · Module 2</span><span>Lesson 3 of 5</span></div>
-        <div class="kk-video"><div class="kk-play">▶</div></div>
-        <div class="kk-ctrl"><span class="kk-sq">▶</span><span class="kk-scrub"></span><span class="kk-tc">00:04:12 / 00:11:48</span><span class="kk-sq">HD</span></div>
-      </div>
-      <div class="kk"><div class="kk-body">
-        <span class="kk-small">Course outline</span>
-        <span class="kk-h">Module 2 · Your tools</span>
-        <div class="kk-progress"><span></span></div>
-        <div class="kk-row"><span class="ic">▶</span><span>Why agents drift</span><span class="ok">✓</span></div>
-        <div class="kk-row"><span class="ic">¶</span><span>Writing a Verify step</span><span class="ok">✓</span></div>
-        <div class="kk-row on"><span class="ic">▶</span><span>Your first prompt pack</span><span class="kk-small">11:48</span></div>
-        <div class="kk-row"><span class="ic">?</span><span>Module quiz</span><span class="kk-small">5 Qs</span></div>
-      </div></div>
-      <div class="kk"><div class="kk-cert">
-        <span class="kk-small">Certificate of completion</span>
-        <div class="rule"></div>
-        <span class="big">Student Name</span>
-        <span class="kk-small">has completed</span>
-        <span class="kk-h">Built, Not Prompted</span>
-        <div class="rule"></div>
-        <span class="kk-small">KV-XXXX-XXXX</span>
-      </div></div>
-      <span class="hero-tag">Screens redrawn from the product's design tokens</span>
-    </div>
+    <figure class="kc-hero frame">
+      <picture>
+        <source media="(max-width: 700px)" srcset="kk/img/shot-home-m.webp" width="780" height="1688">
+        <img src="kk/img/shot-home.webp" width="1920" height="1200" alt="The KayKav Academy home page: a brand-blue page headed Build the work. Run the business., with a gold Browse the courses button.">
+      </picture>
+    </figure>
 
-    <div class="intro-row">
-      <p class="location">Kaduna, Nigeria<br><span class="tn" id="kclock">--:--</span> (+1 WAT)</p>
-      <div class="intro">
-        <p>KayKav Academy is my school for creatives. Its learning platform is where students buy a course, learn through video, reading and quizzes, submit a final project and earn a certificate anyone can verify. The academy's team runs everything from the same app: courses, payments, students, invites, discounts, project reviews and certificates.</p>
-        <p>I designed the product end to end and directed its build with an AI coding agent, from July to October 2026. This page is about what the platform does for the people who use it. How it was built is in the technical notes at the end.</p>
-      </div>
-    </div>
+    <div class="kc-course frame" id="kc-course">
 
-    <div class="numbers" aria-label="The product in numbers">
-      <div><b class="tn" data-n="3">0</b><span>Ways in: visitor, student and admin</span></div>
-      <div><b class="tn" data-n="3">0</b><span>Courses on the platform, including Built, Not Prompted</span></div>
-      <div><b class="tn" data-n="8">0</b><span>Admin areas, from course editor to certificates</span></div>
-      <div><b class="tn" data-n="90" data-suf="%">0</b><span>Of each video actually watched before it counts</span></div>
-      <div><b class="tn" data-n="0">0</b><span>Expiry dates. Every purchase is lifetime access</span></div>
-    </div>
-
-    <div class="body">
-      <section class="section" aria-labelledby="s1">
-        <div class="side"><p class="idx">/01</p><p class="kicker">The Brief</p></div>
-        <div class="main">
-          <h2 id="s1">A calm reading room that happens to have excellent video</h2>
-          <p>KayKav Academy runs courses like <em>Built, Not Prompted</em>, which teaches non-developers to ship working software with AI tools. I had been teaching as live cohorts. To sell courses on their own I needed a platform that took payment in naira, kept paid video behind a real lock, and gave students a certificate that meant they had done the work.</p>
-          <p>Off-the-shelf course tools fell short on two counts. Most can't take local payments well, and most treat a course as a video playlist. I wanted the reverse. The reference points were Domestika for craft video and the Interaction Design Foundation for structured, text-heavy rigour.</p>
-          <blockquote class="quote">The platform must feel like a calm reading environment that happens to have excellent video.<cite>From the product requirements</cite></blockquote>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="s2">
-        <div class="side"><p class="idx">/02</p><p class="kicker">Who It Serves</p></div>
-        <div class="main">
-          <h2 id="s2">One product, three ways in</h2>
-          <p>The same app serves three kinds of people, and each sees only what is theirs. A visitor can look around freely, a student sees the courses they hold, and an admin runs the academy.</p>
-        </div>
-        <figure class="fig"><div class="roles">
-  <div class="role rv"><span class="role-n">01</span><h3>Visitor</h3><p>Browses the catalogue, reads every course outline, watches the free previews, and can check out before creating an account.</p></div>
-  <div class="role rv"><span class="role-n">02</span><h3>Student</h3><p>Learns at their own pace through video, reading and quizzes, with progress saved, a final project where a course needs one, and a certificate at the end.</p></div>
-  <div class="role rv"><span class="role-n">03</span><h3>Admin</h3><p>Writes and publishes courses, confirms bank transfers, invites students, runs discount codes, reviews projects and manages certificates.</p></div>
-</div></figure>
-      </section>
-
-      <section class="section" aria-labelledby="s3">
-        <div class="side"><p class="idx">/03</p><p class="kicker">Student Side</p></div>
-        <div class="main">
-          <h2 id="s3">From first look to a certificate</h2>
-          <p>The student journey runs in seven steps, from browsing the catalogue to a certificate with its own public page. Each one was designed to answer the question a student has at that moment, and nothing else.</p>
-        </div>
-        <figure class="fig"><div class="tour sj" data-tour data-ms="6200"><div class="tr-steps" role="group" aria-label="Student journey"><button type="button" class="tr-step" aria-pressed="true"><span class="n">01</span><span class="t">Discover</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="n">02</span><span class="t">Checkout</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="n">03</span><span class="t">My courses</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="n">04</span><span class="t">Lesson</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="n">05</span><span class="t">Quiz</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="n">06</span><span class="t">Final project</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="n">07</span><span class="t">Certificate</span><span class="tr-prog"><i></i></span></button></div><div class="kw"><div class="kw-bar"><span class="kw-dots"><i></i><i></i><i></i></span><span class="kw-url">learn.kaykav.academy<b class="kw-path">/courses/built-not-prompted</b></span><span class="kw-tag">Illustrative content</span></div><div class="kw-body"><div class="sc on" data-url="/courses/built-not-prompted" data-h="Browse, preview, decide" data-d="Anyone can browse the catalogue, read a course's full outline and watch the free preview lessons before paying. The refund window is printed beside the buy button, not hidden in the terms."><div class="sc-g2">
-      <div class="sc-col"><span class="kk-small">Course &middot; 21 lessons &middot; Self-paced</span><h4 class="sc-h big">Built, Not Prompted</h4>
-        <p class="sc-p">Ship a deployed MVP with AI tools, without being a developer.</p>
-        <div class="sc-rows">
-          <div class="kk-row"><span class="ic">&#9654;</span><span>Module 1 &middot; Start here</span><span class="pill">Free preview</span></div>
-          <div class="kk-row"><span class="ic">&#9654;</span><span>Module 2 &middot; Your tools</span><span class="kk-small">6 lessons</span></div>
-          <div class="kk-row"><span class="ic">&para;</span><span>Module 3 &middot; Build and verify</span><span class="kk-small">7 lessons</span></div>
-          <div class="kk-row"><span class="ic">?</span><span>Module 4 &middot; Ship it</span><span class="kk-small">5 lessons</span></div>
-        </div></div>
-      <div class="sc-card"><span class="kk-small">Lifetime access</span>
-        <div class="kk-btn sc-pulse">Buy course</div><div class="kk-btn ghost">Watch a free preview</div>
-        <ul class="sc-ticks"><li>Video, reading and quizzes</li><li>Working files to download</li><li>A certificate anyone can verify</li></ul>
-        <p class="kk-small sc-refund">Refund within 7 days if you've watched under 20% of the course.</p></div>
-    </div></div><div class="sc" data-url="/courses/built-not-prompted/checkout" data-h="Pay in naira, your way" data-d="Students pay in naira with Paystack, or by bank transfer. Discount codes come off at checkout, and buyers can pay before they have an account. Access opens the moment the payment is confirmed, so closing the tab never loses a purchase."><div class="sc-g2">
-      <div class="sc-col"><span class="kk-small">How would you like to pay?</span>
-        <div class="sc-opt on"><i></i><div><b>Card &middot; Paystack</b><span class="kk-small">Cards, bank and USSD in naira</span></div></div>
-        <div class="sc-opt"><i></i><div><b>Bank transfer</b><span class="kk-small">Confirmed by the academy, then access opens</span></div></div>
-        <div class="sc-code"><span class="kk-small">Discount code</span><div class="sc-field"><span class="sc-type">SAMPLE20</span><span class="sc-ok">Applied</span></div></div>
-      </div>
-      <div class="sc-card"><span class="kk-small">Order summary</span>
-        <div class="sc-line"><span>Built, Not Prompted</span><span>Lifetime</span></div>
-        <div class="sc-line"><span>Discount</span><span>&minus;20%</span></div>
-        <div class="sc-pay"><span class="p1">Pay with Paystack</span><span class="p2"><i class="sc-spin"></i>Confirming payment</span><span class="p3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>You're in</span></div>
-        <p class="kk-small">A receipt arrives by email.</p></div>
-    </div></div><div class="sc" data-url="/learn" data-h="Everything you own, with your place saved" data-d="Every course a student holds lives on one page, with progress saved as they go and a single button to pick up exactly where they left off."><div class="sc-col"><h4 class="sc-h big">My courses</h4>
-      <div class="sc-course"><span class="sc-cover c1"></span><div class="sc-cinfo"><b>Built, Not Prompted</b><span class="kk-small">Module 2 &middot; Lesson 3 of 6</span><div class="sc-bar"><span style="--to:38%"></span></div></div><div class="kk-btn">Resume</div></div>
-      <div class="sc-course"><span class="sc-cover c2"></span><div class="sc-cinfo"><b>Druids Alpha Masterclass</b><span class="kk-small">All lessons complete</span><div class="sc-bar"><span style="--to:100%"></span></div></div><div class="kk-btn ghost">Certificate</div></div>
-      <div class="sc-course"><span class="sc-cover c3"></span><div class="sc-cinfo"><b>Building a Better Creative Business</b><span class="kk-small">Not started</span><div class="sc-bar"><span style="--to:0%"></span></div></div><div class="kk-btn ghost">Start</div></div>
-    </div></div><div class="sc" data-url="/learn/built-not-prompted/module-2/lesson-3" data-h="A reading room with excellent video" data-d="Video, text and downloadable files share one calm reading column. The player resumes where you stopped, offers quality settings and keyboard shortcuts, and the outline beside it shows what is done."><div class="sc-lesson">
-      <div class="sc-col"><div class="sc-video"><span class="kk-play">&#9654;</span><div class="sc-q"><span class="kk-small">Quality</span><span>1080p</span><span class="on">720p &#10003;</span><span>480p</span><span>Auto</span></div></div>
-        <div class="kk-ctrl"><span class="kk-sq">&#10074;&#10074;</span><span class="kk-scrub sc-scrub"></span><span class="kk-tc">04:12 / 11:48</span><span class="kk-sq">HD</span></div>
-        <p class="sc-p">Read along below the video. Working files for this lesson are attached at the end.</p>
-        <div class="sc-foot"><span class="sc-mark"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Mark as complete</span><span class="kk-btn">Next lesson &rarr;</span></div></div>
-      <div class="sc-col sc-nav"><span class="kk-small">Module 2 &middot; Your tools</span><div class="kk-progress"><span></span></div>
-        <div class="kk-row"><span class="ic">&#9654;</span><span>Why agents drift</span><span class="ok">&#10003;</span></div>
-        <div class="kk-row"><span class="ic">&para;</span><span>Writing a Verify step</span><span class="ok">&#10003;</span></div>
-        <div class="kk-row on"><span class="ic">&#9654;</span><span>Your first prompt pack</span><span class="kk-small">11:48</span></div>
-        <div class="kk-row"><span class="ic">?</span><span>Module quiz</span><span class="kk-small">5 Qs</span></div></div>
-    </div></div><div class="sc" data-url="/learn/built-not-prompted/module-2/quiz" data-h="Retake it as often as you need" data-d="Quizzes can be retaken as many times as a student needs. The correct answers are shown only once they pass, so the quiz tests understanding instead of memory of the last attempt."><div class="sc-col sc-quiz"><span class="kk-small">Module quiz &middot; Question 3 of 5</span><h4 class="sc-h">What has to pass before the next step starts?</h4>
-      <div class="kk-opt">The build</div><div class="kk-opt q-pick">The Verify block <span class="q-tag">Correct answer</span></div><div class="kk-opt">A code review</div>
-      <div class="sc-foot"><span class="kk-badge q-res">Passed &middot; 4 of 5</span><span class="kk-btn ghost">Take it again</span></div></div></div><div class="sc" data-url="/learn/built-not-prompted" data-h="Show what you built" data-d="On courses that ask for one, students submit a live link to what they built. Someone at the academy reviews it, and approval is what issues the certificate. A rejection always comes with a reason."><div class="sc-col"><span class="kk-small">Your final project</span><h4 class="sc-h">Submit a live link to what you built</h4>
-      <div class="sc-field wide"><span class="sc-type">https://my-first-mvp.example.app</span></div>
-      <ol class="sc-steps"><li class="s1"><i></i><b>Submitted</b><span class="kk-small">Link sent for review</span></li><li class="s2"><i></i><b>Waiting for review</b><span class="kk-small">Usually a few days</span></li><li class="s3"><i></i><b>Approved</b><span class="kk-small">Your certificate is ready</span></li></ol></div></div><div class="sc" data-url="/verify/KV-XXXX-XXXX" data-h="Proof that travels" data-d="Students confirm the name they want printed, then download a PDF. Every certificate carries a serial and has its own public page, so an employer can check it is real without asking anyone."><div class="sc-g2">
-      <div class="kk-cert sc-cert"><span class="kk-small">Certificate of completion</span><div class="rule"></div><span class="big">Student Name</span><span class="kk-small">has completed</span><span class="kk-h">Built, Not Prompted</span><div class="rule"></div><span class="kk-small">KV-XXXX-XXXX</span></div>
-      <div class="sc-col"><span class="kk-small">Public verification page</span><div class="sc-verify"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Valid certificate</b><span class="kk-small">Issued by KayKav Academy</span></div></div>
-        <div class="kk-btn">Download PDF</div><p class="kk-small">Anyone with the serial can confirm it here.</p></div>
-    </div></div></div></div><div class="tr-desc" aria-live="polite"><h3>Browse, preview, decide</h3><p>Anyone can browse the catalogue, read a course's full outline and watch the free preview lessons before paying. The refund window is printed beside the buy button, not hidden in the terms.</p></div></div><figcaption>The student side, redrawn from the product's design tokens with illustrative content. Tap any step, or let it play.</figcaption></figure>
-      </section>
-
-      <section class="section" aria-labelledby="s4">
-        <div class="side"><p class="idx">/04</p><p class="kicker">Admin Side</p></div>
-        <div class="main">
-          <h2 id="s4">Running the academy from one place</h2>
-          <p>The admin side is where courses get written, payments get matched and students get looked after. It is eight areas in one sidebar, each built around a single job, with the next action always in the same place.</p>
-        </div>
-        <figure class="fig"><div class="tour ac" data-tour data-ms="6800"><div class="ac-shell"><div class="tr-steps ac-nav" role="group" aria-label="Admin areas"><span class="ac-brand">KayKav <b>Admin</b></span><button type="button" class="tr-step" aria-pressed="true"><span class="t">Overview</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="t">Courses</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="t">Orders</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="t">Students</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="t">Invites</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="t">Discounts</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="t">Projects</span><span class="tr-prog"><i></i></span></button><button type="button" class="tr-step" aria-pressed="false"><span class="t">Certificates</span><span class="tr-prog"><i></i></span></button></div><div class="kw"><div class="kw-bar"><span class="kw-dots"><i></i><i></i><i></i></span><span class="kw-url">learn.kaykav.academy<b class="kw-path">/admin</b></span><span class="kw-tag">Sample data</span></div><div class="kw-body"><div class="sc ap on" data-url="/admin" data-h="The academy at a glance" data-d="The admin home shows what needs attention, with counts that link straight to the work: courses, bank transfers awaiting verification, and students."><h4 class="sc-h">Overview</h4><div class="ap-tiles"><div><span class="kk-small">Courses</span><b data-n="3">0</b></div><div class="warn"><span class="kk-small">Awaiting verification</span><b data-n="2">0</b></div><div><span class="kk-small">Students</span><b data-n="48">0</b></div></div>
-      <div class="ap-list"><div class="ap-li"><b>Courses</b><span class="kk-small">Write lessons, upload video, set prices and publish.</span></div><div class="ap-li"><b>Orders</b><span class="kk-small">Match bank transfers to orders and grant access.</span></div><div class="ap-li"><b>Invites</b><span class="kk-small">Give a student a course by email, one at a time or by CSV.</span></div></div></div><div class="sc ap" data-url="/admin/courses/built-not-prompted" data-h="Write, upload, publish" data-d="Courses start as drafts that students cannot see. Modules and lessons are reordered by dragging, every lesson is video, text or quiz, the editor saves as you type, and video uploads go straight to the video host with live progress. Publishing runs a checklist first."><h4 class="sc-h">Courses</h4><div class="ap-ed"><div class="ap-tree">
-        <div class="ap-mod"><b>Module 2 &middot; Your tools</b><span class="ap-save">Saved</span></div>
-        <div class="ap-les"><span class="grip">&#8942;&#8942;</span><span class="ic">&#9654;</span>Why agents drift<span class="kk-small">Video</span></div>
-        <div class="ap-les below"><span class="grip">&#8942;&#8942;</span><span class="ic">&para;</span>Writing a Verify step<span class="kk-small">Text</span></div>
-        <div class="ap-les drag"><span class="grip">&#8942;&#8942;</span><span class="ic">&#9654;</span>Your first prompt pack<span class="kk-small">Video</span></div>
-        <div class="ap-les"><span class="grip">&#8942;&#8942;</span><span class="ic">?</span>Module quiz<span class="kk-small">Quiz</span></div>
-        <div class="ap-up"><span class="kk-small">prompt-pack.mp4</span><div class="sc-bar"><span style="--to:100%"></span></div><span class="ap-upst"><em class="u1">Uploading</em><em class="u2">Processing</em><em class="u3">Ready</em></span></div></div>
-      <div class="ap-pre"><span class="kk-small">Before you publish</span><span class="ck">Title, cover and description</span><span class="ck">Prices set</span><span class="ck">Every lesson has content</span><span class="ck">Videos finished processing</span><span class="kk-btn">Publish</span></div></div></div><div class="sc ap" data-url="/admin/orders" data-h="Bank transfers, matched by hand" data-d="Bank-transfer orders wait here. The admin matches the exact amount against the bank statement, then confirms, and access opens for the student straight away."><h4 class="sc-h">Orders</h4><div class="ap-table"><div class="ap-tr th"><span>Order</span><span>Buyer</span><span>Amount</span><span>Status</span><span></span></div>
-      <div class="ap-tr"><span>#1042</span><span>a.bello@example.com</span><span>&#8358;25,000</span><span class="st wait">Awaiting</span><button type="button" class="ap-btn" data-flip="Paid &middot; access granted">Confirm</button></div>
-      <div class="ap-tr"><span>#1041</span><span>t.okafor@example.com</span><span>&#8358;18,500</span><span class="st wait">Awaiting</span><button type="button" class="ap-btn" data-flip="Paid &middot; access granted">Confirm</button></div>
-      <div class="ap-tr"><span>#1039</span><span>m.ade@example.com</span><span>&#8358;25,000</span><span class="st ok">Paid</span><span></span></div></div></div><div class="sc ap" data-url="/admin/students" data-h="Who is on what" data-d="Everyone with an account, and every course they hold, with how they got it and how far they are. Progress is the same figure the student sees on their own course page."><h4 class="sc-h">Students</h4><div class="ap-table"><div class="ap-tr th s4"><span>Student</span><span>Course</span><span>Progress</span><span>Source</span></div>
-      <div class="ap-tr s4"><span>Amaka Bello</span><span>Built, Not Prompted</span><span class="sc-bar"><span style="--to:38%"></span></span><span class="src b">Bought</span></div>
-      <div class="ap-tr s4"><span>Tunde Okafor</span><span>Built, Not Prompted</span><span class="sc-bar"><span style="--to:100%"></span></span><span class="src i">Invited</span></div>
-      <div class="ap-tr s4"><span>Ngozi Eze</span><span>Druids Alpha</span><span class="sc-bar"><span style="--to:62%"></span></span><span class="src c">Comped</span></div></div></div><div class="sc ap" data-url="/admin/invites" data-h="A whole cohort in one paste" data-d="Invite one student by email, or paste a CSV for a whole cohort. A preview sorts the rows before anything sends, and invites are claimed automatically once the student verifies their email."><h4 class="sc-h">Invites</h4><div class="ap-csv"><div class="ap-paste"><span class="kk-small">Paste emails</span><code>amaka@example.com<br>tunde@example.com<br>ngozi@example.com<br>amaka@example.com<br>not-an-email<br>&hellip;</code></div>
-      <div class="ap-sum"><div><b data-n="12">0</b><span class="kk-small">Ready to send</span></div><div><b data-n="1">0</b><span class="kk-small">Duplicate</span></div><div><b data-n="2">0</b><span class="kk-small">Already enrolled</span></div><div><b data-n="1">0</b><span class="kk-small">Malformed</span></div><span class="kk-btn">Send 12 invites</span></div></div></div><div class="sc ap" data-url="/admin/discounts" data-h="Codes that the buyer cannot bend" data-d="A code takes a fixed amount or a percentage off one course, and is live, scheduled, expired or disabled. The discount is worked out at checkout on the academy's side, so a buyer cannot change it."><h4 class="sc-h">Discounts</h4><div class="ap-table"><div class="ap-tr th s4"><span>Code</span><span>Course</span><span>Discount</span><span>State</span></div>
-      <div class="ap-tr s4"><span class="mono">SAMPLE20</span><span>Built, Not Prompted</span><span>20%</span><span class="st ok">Live</span></div>
-      <div class="ap-tr s4"><span class="mono">SAMPLE5K</span><span>Druids Alpha</span><span>&#8358;5,000</span><span class="st sch">Scheduled</span></div>
-      <div class="ap-tr s4"><span class="mono">SAMPLE15</span><span>Built, Not Prompted</span><span>15%</span><span class="st off">Expired</span></div></div></div><div class="sc ap" data-url="/admin/projects" data-h="Review the work, then issue the certificate" data-d="Final projects queue up oldest first. The link's address is shown in full before anyone clicks it, the admin opens it in their own browser, then approves it or sends it back with a reason the student is emailed."><h4 class="sc-h">Projects</h4><div class="ap-proj"><div class="ap-pc"><div><b>Amaka Bello</b><span class="kk-small">Built, Not Prompted &middot; submitted 2 days ago</span></div>
-        <div class="ap-host"><span class="kk-small">Opens</span><span class="mono">my-first-mvp.example.app</span></div>
-        <div class="ap-act"><button type="button" class="ap-btn" data-flip="Approved &middot; certificate issued">Approve</button><span class="kbtn">Reject with reason</span></div></div></div></div><div class="sc ap" data-url="/admin/certificates" data-h="Every certificate, and its status" data-d="Every certificate ever issued, newest first, each linked to its public verification page. Revoking one needs a reason, marks it revoked on that page and stops the download, but never removes the student's access to the course."><h4 class="sc-h">Certificates</h4><div class="ap-table"><div class="ap-tr th s4"><span>Serial</span><span>Student</span><span>Course</span><span>Status</span></div>
-      <div class="ap-tr s4"><span class="mono">KV-XXXX-0012</span><span>Tunde Okafor</span><span>Built, Not Prompted</span><span class="st ok">Live</span></div>
-      <div class="ap-tr s4"><span class="mono">KV-XXXX-0011</span><span>Ife Adeyemi</span><span>Druids Alpha</span><span class="st ok">Live</span></div>
-      <div class="ap-tr s4"><span class="mono">KV-XXXX-0007</span><span>Sample Student</span><span>Druids Alpha</span><span class="st off">Revoked</span></div></div></div></div></div></div><div class="tr-desc" aria-live="polite"><h3>The academy at a glance</h3><p>The admin home shows what needs attention, with counts that link straight to the work: courses, bank transfers awaiting verification, and students.</p></div></div><figcaption>The admin side, eight areas, with sample data. Click any area, and try Confirm or Approve.</figcaption></figure>
-      </section>
-
-      <section class="section" aria-labelledby="s5">
-        <div class="side"><p class="idx">/05</p><p class="kicker">Fair By Design</p></div>
-        <div class="main">
-          <h2 id="s5">Promises the product keeps for students</h2>
-          <p>A certificate only means something if it can't be faked, and a purchase only feels safe if nothing can go missing. These are the promises the product makes, and they hold whatever a browser claims.</p>
-          <ul>
-            <li><strong>Progress is earned by watching.</strong> A video counts once 90% of it has really been played. Skipping to the end moves your place, not your progress.<span class="like">Like a taxi meter: it charges for the minutes the ride took, whatever the passenger says.</span></li>
-            <li><strong>Access opens when the payment is confirmed.</strong> A "payment successful" page isn't proof. Access waits for the payment provider's own confirmation, and arrives even if the buyer closes the tab.<span class="like">Like waiting for the bank alert before releasing goods, instead of trusting a screenshot of a transfer.</span></li>
-            <li><strong>Answers stay hidden until you pass.</strong> The correct options never reach the student's browser before a pass.<span class="like">Like printing the exam paper without the answer key stapled to the back.</span></li>
-            <li><strong>Anyone can check a certificate.</strong> Every certificate has a serial and a public page that says whether it is valid.<span class="like">Like a car's registration number: anyone can look it up, and it says exactly one thing.</span></li>
-            <li><strong>The refund window is shown before paying.</strong> It sits beside the buy button, in plain words, not behind a link to the terms.</li>
-          </ul>
-        </div>
-        <figure class="fig">
-          <div class="demo" id="scrub-demo">
-            <div class="demo-head"><h3>Try to cheat the player</h3><span>Simulation &middot; 30&times; speed</span></div>
-            <p class="hint">Drag the playhead to the end. Your position jumps, but nothing counts as watched. Press play and the gold bar fills only with real playback. The lesson completes at the white mark, 90% of a 10-minute video.</p>
-            <div class="screen" aria-hidden="true"><div class="t"><span id="tc-pos">00:00</span> <small>/ 10:00</small></div><span class="done" id="done-badge" hidden>Lesson complete</span></div>
-            <div class="controls">
-              <button class="btn44" id="play-btn" type="button" aria-label="Play">&#9654;</button>
-              <div class="track"><div class="track-bg"></div><div class="track-w" id="track-w"></div><div class="track-mark"></div><label class="sr" for="scrub">Playhead position</label><input type="range" id="scrub" min="0" max="600" step="1" value="0"></div>
-            </div>
-            <dl class="reads">
-              <div><dt>Where you are</dt><dd id="ro-pos">0s</dd></div>
-              <div><dt>Watched, earned</dt><dd id="ro-watched">0s</dd></div>
-              <div><dt>Completion</dt><dd id="ro-pct">0%</dd></div>
-            </dl>
-            <div class="demo-actions"><button class="kbtn" id="forge-btn" type="button">Claim you watched it all</button><button class="kbtn" id="reset-btn" type="button">Reset</button></div>
-            <p class="server" id="server-line" aria-live="polite"></p>
+      <!-- 01 -->
+      <section class="kc-ch" data-ch="1" data-label="The brief" aria-labelledby="kc-h1">
+        <div class="kc-media">
+          <figure class="kc-plate navy"><img src="kk/img/shot-courses.webp" width="1920" height="1200" loading="lazy" alt="The course catalogue: four courses, each with its cover, title, length and a View course button."><figcaption>The catalogue, live today. Four courses, one of them on pre-order.</figcaption></figure>
+          <div class="kc-pair">
+            <figure class="kc-plate navy tight"><img src="kk/img/shot-course-druids.webp" width="1920" height="1200" loading="lazy" alt="The Druids Alpha Masterclass course page with its illustrated cover."></figure>
+            <figure class="kc-plate navy tight"><img src="kk/img/shot-course-bnp.webp" width="1920" height="1200" loading="lazy" alt="The Built, Not Prompted course page with its cover."></figure>
           </div>
-          <figcaption>A simulation of the rule. In the real product, a flood of fake "I watched it" messages earns only the time that has actually passed.</figcaption>
-        </figure>
+          <figure class="kc-plate blue tall"><img src="kk/img/shot-bnp-syllabus.webp" width="1200" height="2085" loading="lazy" alt="The Built, Not Prompted syllabus: seven modules and 21 lessons, each with its running time."><figcaption>Every course shows its full syllabus to anyone, with running times, before they pay.</figcaption></figure>
+        </div>
+        <div class="kc-text"><div class="kc-sticky">
+          <p class="kc-eye">Chapter 01 &middot; The brief</p>
+          <h2 id="kc-h1">A calm reading room that happens to have excellent video</h2>
+          <p>KayKav Academy runs courses like <em>Built, Not Prompted</em>, which teaches non-developers to ship working software with AI tools. I had been teaching live cohorts. To sell courses on their own I needed a platform that took payment in naira, kept paid video behind a real lock, and gave students a certificate that meant they had done the work.</p>
+          <p>Off-the-shelf course tools fell short twice: most can't take local payments well, and most treat a course as a video playlist. I wanted the reverse. The reference points were Domestika for craft video and the Interaction Design Foundation for structured, text-heavy rigour.</p>
+        </div></div>
       </section>
 
-      <section class="section" aria-labelledby="s6">
-        <div class="side"><p class="idx">/06</p><p class="kicker">Design</p></div>
-        <div class="main">
-          <h2 id="s6">Two looks, one set of roles</h2>
-          <p>Components are named by the job they do, like surface, ink and action, never by a colour. That let the product offer two looks from one set of parts: the marketing site's brand-blue canvas, or blue chrome around white reading surfaces for long sessions. Gold is kept for the one action on each screen, with a black label.</p>
-          <p>The video player was rebuilt with 44px gold control tiles and a quality menu, and it resumes where you stopped. The reading column stays exactly 720px wide at every screen size, with the lesson outline beside it.</p>
+      <!-- 02 -->
+      <section class="kc-ch" data-ch="2" data-label="Buying" aria-labelledby="kc-h2">
+        <div class="kc-media">
+          <figure class="kc-plate gold-soft"><img src="kk/img/shot-bnp-buy.webp" width="1200" height="1020" loading="lazy" alt="The price panel: 75,000 naira, one-time purchase with lifetime access, a Get the course button, a discount code field, links for bank transfer and other currencies, and a Refunds panel. Below it: Your certificate is for what you build."><figcaption>The price, the refund terms and what the certificate asks of you, all before the buy button is pressed.</figcaption></figure>
+          <figure class="kc-plate navy phones">
+            <img src="kk/img/shot-home-m.webp" width="780" height="1688" loading="lazy" alt="The home page on a phone.">
+            <img src="kk/img/shot-courses-m.webp" width="780" height="1688" loading="lazy" alt="The catalogue on a phone.">
+            <img src="kk/img/shot-course-bnp-m.webp" width="780" height="1688" loading="lazy" alt="A course page on a phone.">
+            <figcaption>The same pages at phone width, down to the price panel and the syllabus.</figcaption>
+          </figure>
+          <figure class="kc-plate navy"><img src="kk/img/shot-checkout.webp" width="1920" height="1200" loading="lazy" alt="Bank transfer checkout: full name, email and phone fields, a Continue to bank transfer button, and the refund terms."><figcaption>Bank transfer, for students without a card that works online. The team matches each one by hand.</figcaption></figure>
         </div>
-        <figure class="fig"><div class="looks" data-look="blue">
-  <div class="looks-bar"><span class="kk-small">Choose a look</span><div class="looks-tg" role="group" aria-label="Look"><button type="button" aria-pressed="true" data-l="blue">Brand blue</button><button type="button" aria-pressed="false" data-l="shell">Brand shell</button></div></div>
-  <div class="looks-app"><div class="la-top"><b>KayKav</b><span>My courses</span><span>Search</span></div>
-    <div class="la-page"><span class="la-eye">Module 2 &middot; Lesson 3</span><h4>Your first prompt pack</h4>
-      <p>Each step has four parts: context, build, verify and handoff. If the verify step fails, the next step doesn't start.</p>
-      <p>Body text is set at 17px with generous line spacing, because students read here for an hour at a time.</p>
-      <span class="la-btn">Mark as complete</span></div></div>
-</div><figcaption>Two looks from one set of parts. Switch between them: the components never change, only the roles' values do.</figcaption></figure>
+        <div class="kc-text"><div class="kc-sticky">
+          <p class="kc-eye">Chapter 02 &middot; Buying</p>
+          <h2 id="kc-h2">Pay in naira, and see the refund terms before you pay</h2>
+          <p>Students pay in naira by card through Paystack, or by bank transfer that the academy confirms. Discount codes come off on the course page, courses can be sold on pre-order before they open, and every purchase is lifetime access.</p>
+          <p>The refund window sits next to the price in plain words: 7 days if you've watched under 20%, or 14 days in the EU and EEA. The person who most needs the refund policy is the one deciding whether to buy, so it isn't hidden behind a link to the terms.</p>
+        </div></div>
       </section>
 
-      <section class="section" aria-labelledby="s7">
-        <div class="side"><p class="idx">/07</p><p class="kicker">Outcome</p></div>
-        <div class="main">
-          <h2 id="s7">Live, selling, and teaching</h2>
-          <p>The platform runs at learn.kaykav.academy and hosts the academy's courses, including <em>Built, Not Prompted</em>, the <em>Druids Alpha Masterclass</em> and <em>Building a Better Creative Business</em>. Students pay in naira through Paystack or by bank transfer, enrol by invite, take quizzes, submit projects and download certificates. The terms and privacy policy were approved by counsel and are published on the site.</p>
-          <p>The bigger result for me is the method. A designer can direct an agent to build software that handles real money, as long as the work is broken into steps that prove themselves and every failure becomes a rule the next step has to read. That is what I now teach in <em>Built, Not Prompted</em>.</p>
+      <!-- 03 -->
+      <section class="kc-ch" data-ch="3" data-label="Learning" aria-labelledby="kc-h3">
+        <div class="kc-media">
+          <figure class="kc-live" data-src="kk/live/lesson-video.html" data-url="learn.kaykav.academy/learn/built-not-prompted/architecture-before-code/why-most-ai-built-apps-fail" data-title="A lesson page with the video player, running the platform's real code">
+            <figcaption>The lesson page, running the platform's own components. Press play: the video opens on a stage with the real control bar. Try the quality and speed menus, and drag the scrubber.</figcaption>
+          </figure>
+          <figure class="kc-live" data-src="kk/live/my-courses.html" data-url="learn.kaykav.academy/learn" data-title="My courses, running the platform's real code">
+            <figcaption>My courses: everything a student owns, with their place saved and one button back to it.</figcaption>
+          </figure>
         </div>
-        <div class="fig stats">
-          <div class="before"><h3>Before</h3><ul><li>Courses taught only as live cohorts</li><li>No home for recordings, quizzes or certificates</li><li>Enrolment handled one student at a time</li></ul></div>
-          <div class="after"><h3>After</h3><ul><li>Self-paced courses on the academy's own platform, live since August 2026</li><li>Video, reading, quizzes, projects and verifiable certificates in one place</li><li>Whole cohorts invited in one paste</li></ul></div>
-        </div>
+        <div class="kc-text"><div class="kc-sticky">
+          <p class="kc-eye">Chapter 03 &middot; Learning</p>
+          <h2 id="kc-h3">Video, reading and working files in one column</h2>
+          <p>A lesson is a reading column exactly 720px wide, with the course outline on the left and ticks for what's done. Video, text and downloads share the column, because students here read for an hour at a time and the video is only part of the lesson.</p>
+          <p>The player was rebuilt for weak connections: 44px gold controls, a quality menu, playback speed, and it resumes where you stopped. Pressing play lifts the video onto its own stage, so the page around it never competes.</p>
+          <p class="kc-note"><span class="kc-gold-dot" aria-hidden="true"></span>Gold plates are live. They run the platform's real components with sample data, so you can use them as a student would.</p>
+        </div></div>
       </section>
 
-      <section class="tech" id="kk-tech" aria-labelledby="tech-h">
-  <button type="button" class="tech-tg" aria-expanded="false" aria-controls="tech-panel"><span class="tech-k">Technical notes</span><span class="tech-h" id="tech-h">How it was built, and what broke</span><span class="tech-ic" aria-hidden="true">+</span></button>
-  <div class="tech-panel" id="tech-panel"><div class="tech-in">
-    <div class="section"><div class="side"><p class="idx">/T1</p><p class="kicker">The Method</p></div>
-      <div class="main"><h2>One verified step at a time, with a continuity log</h2>
-        <p>I don't write production code by hand. I design, specify and direct, and an AI agent writes the code. The risk with that setup is drift: step ten quietly builds on something the agent invented in step three. So I broke the build into a Prompt Pack of 24 steps, each with the same four parts.</p>
-        <ul><li><strong>Context.</strong> What's true now, and which spec governs this step.</li><li><strong>Build.</strong> Exactly what to produce.</li><li><strong>Verify.</strong> A command or test that proves it worked. If it fails, the next step doesn't start.</li><li><strong>Handoff.</strong> What the next step needs to know, written into the build log in the same commit.</li></ul>
-        <p style="margin-top:18px">The build log works like a script supervisor's continuity notes on a film set. Every take is logged, so whoever shoots tomorrow can match what was shot today. Any session, human or agent, starts by reading it, and each incident becomes a standing rule in the agent's instructions.</p></div>
-      <figure class="fig" aria-label="Commits per day, 18 July to 14 October 2026"><div class="bars" id="bars"></div><div class="axis" id="axis"></div>
-        <figcaption>Commits to main per day, 18 Jul to 14 Oct 2026. 203 in total. The quiet September is the course being taught, not built.</figcaption></figure>
-      <div class="fig numbers tnum" aria-label="Build in numbers">
-        <div><b class="tn" data-n="203">0</b><span>Commits, 18 July to 14 October 2026</span></div>
-        <div><b class="tn" data-n="7915">0</b><span>Lines in the build log</span></div>
-        <div><b class="tn" data-n="31">0</b><span>Database changes, each classified before it shipped</span></div>
-        <div><b class="tn" data-n="1443">0</b><span>Automated tests at the last recorded run</span></div>
-        <div><b class="tn">194s&rarr;11s</b><span>Test suite, after moving to a local database</span></div>
-      </div>
-      <p class="fig stack"><span class="kk-small">Stack</span> Next.js &middot; TypeScript &middot; Supabase (Frankfurt) &middot; Cloudflare Stream &middot; Paystack &middot; Tiptap &middot; Tailwind &middot; Vitest and Playwright</p>
+      <!-- 04 -->
+      <section class="kc-ch" data-ch="4" data-label="Quizzes" aria-labelledby="kc-h4">
+        <div class="kc-media">
+          <figure class="kc-live" data-src="kk/live/lesson-quiz.html" data-url="learn.kaykav.academy/learn/built-not-prompted/architecture-before-code/architecture-check" data-title="A quiz lesson, running the platform's real code" data-scroll="560">
+            <figcaption>A quiz lesson. Answer and submit: a fail tells you your score and nothing else, a pass marks the right answers and ticks the lesson off in the outline.</figcaption>
+          </figure>
+        </div>
+        <div class="kc-text"><div class="kc-sticky">
+          <p class="kc-eye">Chapter 04 &middot; Quizzes</p>
+          <h2 id="kc-h4">Retake it as often as you need. The answers come after the pass</h2>
+          <p>Quizzes can be retaken without limit, and the best score is kept. The correct answers only appear once you pass, so the quiz tests what you understood rather than what you remember from the last attempt.</p>
+          <p>That rule is enforced where students can't reach it. The answer key never travels to the browser before a pass, so there is nothing to find by opening the page source.</p>
+        </div></div>
+      </section>
+
+      <!-- 05 -->
+      <section class="kc-ch" data-ch="5" data-label="Fair by design" aria-labelledby="kc-h5">
+        <div class="kc-media">
+          <figure class="kc-plate navy kc-demo-plate">
+            <div class="demo" id="scrub-demo">
+              <div class="demo-head"><h3>Try to cheat the player</h3><span>Simulation &middot; 30&times; speed</span></div>
+              <p class="hint">Drag the playhead to the end. Your position jumps, but nothing counts as watched. Press play and the gold bar fills only with real playback. The lesson completes at the white mark, 90% of a 10-minute video.</p>
+              <div class="screen" aria-hidden="true"><div class="t"><span id="tc-pos">00:00</span> <small>/ 10:00</small></div><span class="done" id="done-badge" hidden>Lesson complete</span></div>
+              <div class="controls">
+                <button class="btn44" id="play-btn" type="button" aria-label="Play">&#9654;</button>
+                <div class="track"><div class="track-bg"></div><div class="track-w" id="track-w"></div><div class="track-mark"></div><label class="sr" for="scrub">Playhead position</label><input type="range" id="scrub" min="0" max="600" step="1" value="0"></div>
+              </div>
+              <dl class="reads">
+                <div><dt>Where you are</dt><dd id="ro-pos">0s</dd></div>
+                <div><dt>Watched, earned</dt><dd id="ro-watched">0s</dd></div>
+                <div><dt>Completion</dt><dd id="ro-pct">0%</dd></div>
+              </dl>
+              <div class="demo-actions"><button class="kbtn" id="forge-btn" type="button">Claim you watched it all</button><button class="kbtn" id="reset-btn" type="button">Reset</button></div>
+              <p class="server" id="server-line" aria-live="polite"></p>
+            </div>
+            <figcaption>A simulation of the rule. In the real product, a flood of fake &ldquo;I watched it&rdquo; messages earns only the time that has actually passed.</figcaption>
+          </figure>
+        </div>
+        <div class="kc-text"><div class="kc-sticky">
+          <p class="kc-eye">Chapter 05 &middot; Fair by design</p>
+          <h2 id="kc-h5">Promises the product keeps, whatever a browser claims</h2>
+          <ul class="kc-promises">
+            <li><strong>Progress is earned by watching.</strong> A video counts once 90% of it has really played. Skipping to the end moves your place, not your progress.<span class="like">Like a taxi meter: it charges for the minutes the ride took, whatever the passenger says.</span></li>
+            <li><strong>Access opens when the payment is confirmed.</strong> A &ldquo;payment successful&rdquo; page isn't proof. Access waits for the payment provider's own confirmation, and arrives even if the buyer closes the tab.<span class="like">Like waiting for the bank alert before releasing goods, instead of trusting a screenshot of a transfer.</span></li>
+            <li><strong>Anyone can check a certificate.</strong> Every certificate has a serial and a public page that says whether it is valid.<span class="like">Like a car's registration number: anyone can look it up, and it says exactly one thing.</span></li>
+          </ul>
+          <p class="kc-aside-note">This page keeps the same promise. The bar at the top only ticks a chapter off after you've spent time on it. Jumping to the bottom earns nothing.</p>
+        </div></div>
+      </section>
+
+      <!-- 06 -->
+      <section class="kc-ch" data-ch="6" data-label="Running it" aria-labelledby="kc-h6">
+        <div class="kc-media">
+          <figure class="kc-live" data-src="kk/live/admin-orders.html" data-url="learn.kaykav.academy/admin/orders" data-title="Admin orders, running the platform's real code">
+            <figcaption>Orders, with sample buyers. Confirm a payment, or reject one: a rejection needs a reason, because the student is told it.</figcaption>
+          </figure>
+          <figure class="kc-live" data-src="kk/live/admin-overview.html" data-url="learn.kaykav.academy/admin" data-title="Admin overview, running the platform's real code">
+            <figcaption>The admin overview, with sample figures. &ldquo;Locked-out buyers&rdquo; is the number that must always read zero: someone who paid for a course that has opened, without access to it.</figcaption>
+          </figure>
+        </div>
+        <div class="kc-text"><div class="kc-sticky">
+          <p class="kc-eye">Chapter 06 &middot; Running it</p>
+          <h2 id="kc-h6">Running the academy from one sidebar</h2>
+          <p>The admin side is where courses get written, payments get matched and students get looked after: courses, students, projects, certificates, orders, invites and discounts, each built around one job.</p>
+          <p>Bank transfers carry a unique amount down to the kobo, so the admin matches the exact figure against the bank statement and confirms. Access opens for the student straight away. Whole cohorts are invited by pasting a list, and final projects queue up for review before a certificate is issued.</p>
+        </div></div>
+      </section>
+
+      <!-- 07 -->
+      <section class="kc-ch" data-ch="7" data-label="Two looks" aria-labelledby="kc-h7">
+        <div class="kc-media">
+          <figure class="kc-plate looks-plate" data-look="blue">
+            <div class="kc-looks-bar">
+              <span>Page look</span>
+              <div class="kc-switch" role="radiogroup" aria-label="Page look for this page's screens">
+                <button type="button" role="radio" aria-checked="true" data-l="blue">Full blue</button>
+                <button type="button" role="radio" aria-checked="false" data-l="shell">Brand shell</button>
+              </div>
+            </div>
+            <div class="kc-looks-stack">
+              <img src="kk/img/shot-course-bnp.webp" width="1920" height="1200" loading="lazy" alt="A course page in the Full blue look: blue everywhere.">
+              <img class="shell" src="kk/img/shot-course-bnp-shell.webp" width="1920" height="1200" loading="lazy" alt="The same course page in the Brand shell look: blue header around a white page.">
+            </div>
+            <figcaption>The same page in both looks. The switch also changes every live screen on this page, as the toggle in the product's footer does.</figcaption>
+          </figure>
+        </div>
+        <div class="kc-text"><div class="kc-sticky">
+          <p class="kc-eye">Chapter 07 &middot; Two looks</p>
+          <h2 id="kc-h7">Gold is the action. Delight is the voice. Corners are 2px</h2>
+          <p>Components are named by the job they do, like surface, ink and action, never by a colour. That let the product offer two looks from one set of parts: the marketing site's brand blue everywhere, or blue chrome around white reading surfaces for long sessions. Students choose in the footer.</p>
+          <p>Gold is kept for the one action on each screen, always with a black label, and it is never used as text on white, where it can't be read. Borders do the work of shadows, and body text is 17px with generous line spacing.</p>
+        </div></div>
+      </section>
+
+      <!-- 08 -->
+      <section class="kc-ch" data-ch="8" data-label="How it was built" aria-labelledby="kc-h8">
+        <div class="kc-media">
+          <figure class="kc-plate paper" aria-label="Commits per day, 18 July to 14 October 2026">
+            <div class="bars" id="bars"></div><div class="axis" id="axis"></div>
+            <figcaption>Commits to main per day, 18 Jul to 14 Oct 2026. 203 in total. The quiet September is the course being taught, not built.</figcaption>
+          </figure>
+          <div class="kc-numbers">
+            <div><b data-n="203">203</b><span>Commits, July to October 2026</span></div>
+            <div><b data-n="1443">1,443</b><span>Automated tests at the last recorded run</span></div>
+            <div><b data-n="31">31</b><span>Database changes, each classified before it shipped</span></div>
+            <div><b>194s&rarr;11s</b><span>Test suite, after moving to a local database</span></div>
+          </div>
+          <figure class="kc-plate paper kc-log">
+            <div class="kc-log-head"><h3>The incident log</h3>
+              <div class="filters" role="group" aria-label="Filter incidents">
+                <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="n" data-count="all"></span></button>
+                <button class="chip" type="button" data-filter="production" aria-pressed="false">Production <span class="n" data-count="production"></span></button>
+                <button class="chip" type="button" data-filter="process" aria-pressed="false">Process <span class="n" data-count="process"></span></button>
+                <button class="chip" type="button" data-filter="layout" aria-pressed="false">Layout <span class="n" data-count="layout"></span></button>
+              </div>
+            </div>
+            <div class="log" id="log"><article class="entry" data-kind="layout"><div><div class="when"><time datetime="2026-10-14">14.10.26</time><span class="tag layout">Layout</span></div><h3>A pasted link broke every lesson page, and the author could never see it</h3></div><div><p>The editor wraps a long URL neatly. The student's reading view didn't, so the page overflowed sideways for every student. The admin only ever looks at the editor, the one screen where the bug can't appear. It was found by measuring a real page.</p><p class="fix"><b>Fix</b>One CSS line on the shared reading style fixed every lesson at once. Every layout change is now checked in a browser at desktop and phone widths.</p></div></article><article class="entry" data-kind="production"><div><div class="when"><time datetime="2026-10-08">08.10.26</time><span class="tag production">Production</span></div><h3>Checkout was down for 1 hour 46 minutes, with every check green</h3></div><div><p>A file broke a framework rule that is only enforced when a real visitor first loads it. Type checks, lint, the test suite and the production build all passed, twice. No purchase was attempted in that window.</p><p class="fix"><b>Fix</b>A test that loads every file of that kind and asks the framework's own question. Its first run found a second broken file nobody had looked at.</p></div></article><article class="entry" data-kind="process"><div><div class="when"><time datetime="2026-10-07">07.10.26</time><span class="tag process">Process</span></div><h3>The same navigation bug shipped twice, past a comment warning about it</h3></div><div><p>A new admin page needs three edits: the page, its sidebar entry and its breadcrumb. One page shipped without the breadcrumb, a comment was added to prevent a repeat, and the next page missed both, with that comment sitting in the file.</p><p class="fix"><b>Fix</b>A test that reads the folder of admin pages and checks each one has a sidebar entry and a correct breadcrumb.</p></div></article><article class="entry" data-kind="production"><div><div class="when"><time datetime="2026-08-16">16.08.26</time><span class="tag production">Production</span></div><h3>Invited students were told "Can't claim this invite" while already enrolled</h3></div><div><p>The invite was claimed automatically the moment the student created their account, so the invite page then found it used and showed an error. Every one of them did have access; the page just said otherwise.</p><p class="fix"><b>Fix</b>The page now decides what to show from whether the visitor has the course, not from whether the invite was used.</p></div></article><article class="entry" data-kind="production"><div><div class="when"><time datetime="2026-08-15">15.08.26</time><span class="tag production">Production</span></div><h3>Search results outside the first module led to a missing page</h3></div><div><p>Each result's module number was worked out after filtering down to that one module, so every module ranked first. The test passed because it checked a value the test itself had typed in.</p><p class="fix"><b>Fix</b>Rank all of a course's modules first, then pick. Both search paths now share one piece of logic, so they can't drift.</p></div></article><article class="entry" data-kind="production"><div><div class="when"><time datetime="2026-08-08">08.08.26</time><span class="tag production">Production</span></div><h3>No certificate had ever been issued</h3></div><div><p>The certificate serial relied on a database add-on that sat in a different place on the hosted databases than on the local one, so the first real graduate hit an error right after qualifying. The note said the add-on was installed, which was true. Installed and usable turned out to be different things.</p><p class="fix"><b>Fix</b>A fix that checks itself: it refuses to finish unless it can produce a well-formed serial.</p></div></article><article class="entry" data-kind="process"><div><div class="when"><time datetime="2026-08-08">08.08.26</time><span class="tag process">Process</span></div><h3>The agent deleted 196 lines of notes to undo a formatting change</h3></div><div><p>A code formatter reflowed the build log, and the agent ran a command to put it back. That command also wiped every unsaved change in the file, including that day's write-up. It had to be rebuilt from the session transcript.</p><p class="fix"><b>Fix</b>A hard rule in the agent's instructions: never run a destructive command on unsaved work. Set it aside instead, which can be undone.</p></div></article><article class="entry" data-kind="production"><div><div class="when"><time datetime="2026-08-08">08.08.26</time><span class="tag production">Production</span></div><h3>Quiz lessons crashed for students</h3></div><div><p>A database change that refused "mark as complete" on quiz lessons went live before the app code that understood quizzes. The old app still showed the button, the new rule said no, and students got a crash page. The change was correct. The order was wrong.</p><p class="fix"><b>Fix</b>A written ship-order rule: any change that adds a refusal ships with the code that expects it, never ahead of it.</p></div></article><article class="entry" data-kind="process"><div><div class="when"><time datetime="2026-08-07">07.08.26</time><span class="tag process">Process</span></div><h3>The test suite took 194 seconds and failed at random</h3></div><div><p>Tests ran against a hosted development database, so results depended on someone else's network. Identical runs went green, red, then green.</p><p class="fix"><b>Fix</b>Tests now run against a local database. About 11 seconds, and the same result every time.</p></div></article><article class="entry" data-kind="process"><div><div class="when"><time datetime="2026-07-18">18.07.26</time><span class="tag process">Process</span></div><h3>The first deploy failed before there was anything to deploy</h3></div><div><p>The database client connected the moment its file loaded, so building the site needed a live database that the hosting project had no settings for yet.</p><p class="fix"><b>Fix</b>The client now connects on first use, so the build doesn't need a database.</p></div></article></div>
+            <figcaption>Ten entries from the build log, rewritten for readers outside the codebase. None cost anyone money or access.</figcaption>
+          </figure>
+        </div>
+        <div class="kc-text"><div class="kc-sticky">
+          <p class="kc-eye">Chapter 08 &middot; How it was built</p>
+          <h2 id="kc-h8">One verified step at a time, with a continuity log</h2>
+          <p>I don't write production code by hand. I design, specify and direct, and an AI agent writes the code. The risk is drift: step ten quietly builds on something the agent invented in step three. So the build ran as 24 steps, each with the same four parts: context, build, a verify step that must pass before the next one starts, and a handoff written into the build log.</p>
+          <p>The log works like a script supervisor's continuity notes on a film set. Every take is logged, so whoever shoots tomorrow can match what was shot today, and every incident became a standing rule the agent reads before it starts.</p>
+          <p>The method is now what I teach in <em>Built, Not Prompted</em>.</p>
+        </div></div>
+      </section>
     </div>
-    <div class="section"><div class="side"><p class="idx">/T2</p><p class="kicker">What Broke</p></div>
-      <div class="main"><h2>The incident log</h2>
-        <p>Agent-built software fails in specific ways, and I wanted a record of them more than a clean story. These are ten entries from the log, rewritten for readers outside the codebase. None cost anyone money or access.</p></div>
-      <figure class="fig"><div class="filters" role="group" aria-label="Filter incidents">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">All <span class="n" data-count="all"></span></button>
-          <button class="chip" type="button" data-filter="production" aria-pressed="false">Production <span class="n" data-count="production"></span></button>
-          <button class="chip" type="button" data-filter="process" aria-pressed="false">Process <span class="n" data-count="process"></span></button>
-          <button class="chip" type="button" data-filter="layout" aria-pressed="false">Layout <span class="n" data-count="layout"></span></button></div>
-        <div class="log" id="log"><article class="entry" data-kind="layout"><div><div class="when"><time datetime="2026-10-14">14.10.26</time><span class="tag layout">Layout</span></div><h3>A pasted link broke every lesson page, and the author could never see it</h3></div><div><p>The editor wraps a long URL neatly. The student's reading view didn't, so the page overflowed sideways for every student. The admin only ever looks at the editor, the one screen where the bug can't appear. It was found by measuring a real page.</p><p class="fix"><b>Fix</b>One CSS line on the shared reading style fixed every lesson at once. Every layout change is now checked in a browser at desktop and phone widths.</p></div></article><article class="entry" data-kind="production"><div><div class="when"><time datetime="2026-10-08">08.10.26</time><span class="tag production">Production</span></div><h3>Checkout was down for 1 hour 46 minutes, with every check green</h3></div><div><p>A file broke a framework rule that is only enforced when a real visitor first loads it. Type checks, lint, the test suite and the production build all passed, twice. No purchase was attempted in that window.</p><p class="fix"><b>Fix</b>A test that loads every file of that kind and asks the framework's own question. Its first run found a second broken file nobody had looked at.</p></div></article><article class="entry" data-kind="process"><div><div class="when"><time datetime="2026-10-07">07.10.26</time><span class="tag process">Process</span></div><h3>The same navigation bug shipped twice, past a comment warning about it</h3></div><div><p>A new admin page needs three edits: the page, its sidebar entry and its breadcrumb. One page shipped without the breadcrumb, a comment was added to prevent a repeat, and the next page missed both, with that comment sitting in the file.</p><p class="fix"><b>Fix</b>A test that reads the folder of admin pages and checks each one has a sidebar entry and a correct breadcrumb.</p></div></article><article class="entry" data-kind="production"><div><div class="when"><time datetime="2026-08-16">16.08.26</time><span class="tag production">Production</span></div><h3>Invited students were told "Can't claim this invite" while already enrolled</h3></div><div><p>The invite was claimed automatically the moment the student created their account, so the invite page then found it used and showed an error. Every one of them did have access; the page just said otherwise.</p><p class="fix"><b>Fix</b>The page now decides what to show from whether the visitor has the course, not from whether the invite was used.</p></div></article><article class="entry" data-kind="production"><div><div class="when"><time datetime="2026-08-15">15.08.26</time><span class="tag production">Production</span></div><h3>Search results outside the first module led to a missing page</h3></div><div><p>Each result's module number was worked out after filtering down to that one module, so every module ranked first. The test passed because it checked a value the test itself had typed in.</p><p class="fix"><b>Fix</b>Rank all of a course's modules first, then pick. Both search paths now share one piece of logic, so they can't drift.</p></div></article><article class="entry" data-kind="production"><div><div class="when"><time datetime="2026-08-08">08.08.26</time><span class="tag production">Production</span></div><h3>No certificate had ever been issued</h3></div><div><p>The certificate serial relied on a database add-on that sat in a different place on the hosted databases than on the local one, so the first real graduate hit an error right after qualifying. The note said the add-on was installed, which was true. Installed and usable turned out to be different things.</p><p class="fix"><b>Fix</b>A fix that checks itself: it refuses to finish unless it can produce a well-formed serial.</p></div></article><article class="entry" data-kind="process"><div><div class="when"><time datetime="2026-08-08">08.08.26</time><span class="tag process">Process</span></div><h3>The agent deleted 196 lines of notes to undo a formatting change</h3></div><div><p>A code formatter reflowed the build log, and the agent ran a command to put it back. That command also wiped every unsaved change in the file, including that day's write-up. It had to be rebuilt from the session transcript.</p><p class="fix"><b>Fix</b>A hard rule in the agent's instructions: never run a destructive command on unsaved work. Set it aside instead, which can be undone.</p></div></article><article class="entry" data-kind="production"><div><div class="when"><time datetime="2026-08-08">08.08.26</time><span class="tag production">Production</span></div><h3>Quiz lessons crashed for students</h3></div><div><p>A database change that refused "mark as complete" on quiz lessons went live before the app code that understood quizzes. The old app still showed the button, the new rule said no, and students got a crash page. The change was correct. The order was wrong.</p><p class="fix"><b>Fix</b>A written ship-order rule: any change that adds a refusal ships with the code that expects it, never ahead of it.</p></div></article><article class="entry" data-kind="process"><div><div class="when"><time datetime="2026-08-07">07.08.26</time><span class="tag process">Process</span></div><h3>The test suite took 194 seconds and failed at random</h3></div><div><p>Tests ran against a hosted development database, so results depended on someone else's network. Identical runs went green, red, then green.</p><p class="fix"><b>Fix</b>Tests now run against a local database. About 11 seconds, and the same result every time.</p></div></article><article class="entry" data-kind="process"><div><div class="when"><time datetime="2026-07-18">18.07.26</time><span class="tag process">Process</span></div><h3>The first deploy failed before there was anything to deploy</h3></div><div><p>The database client connected the moment its file loaded, so building the site needed a live database that the hosting project had no settings for yet.</p><p class="fix"><b>Fix</b>The client now connects on first use, so the build doesn't need a database.</p></div></article></div></figure>
-    </div>
-    <div class="section"><div class="side"><p class="idx">/T3</p><p class="kicker">What I Keep</p></div>
-      <div class="main"><h2>Six rules the log earned</h2>
-        <p>Most incidents shared one shape: a check that existed somewhere my gates didn't look. The fixes that held were tests that go and ask, written against a whole folder instead of the one file someone already suspected.</p>
-        <ul><li><strong>A comment is not a gate.</strong> A note saying "remember to add this" is only read by someone already in the file they forgot to open.<span class="from">From the admin navigation bug, twice</span></li>
-          <li><strong>Passing tests don't mean it compiles.</strong> 916 tests once passed over a file that didn't compile. Types, lint and tests are three separate checks, run last.<span class="from">From 14.08.26</span></li>
-          <li><strong>Test with the data that's meant to stay hidden.</strong> A record a user isn't allowed to see comes back as an empty result, not an error. Only a test that includes one can catch it.<span class="from">From the same silent bug in three features</span></li>
-          <li><strong>Ship a refusal with its caller.</strong> Purely additive changes can go first. Anything that refuses or constrains ships with the code that expects it.<span class="from">From the quiz crash</span></li>
-          <li><strong>Name the environment before you trust it.</strong> Development and production can look alike, so every script states exactly which one it is about to touch.<span class="from">From a dev check briefly read as production</span></li>
-          <li><strong>Measure the rendered page.</strong> Component tests load no styles. Look at the page at desktop and phone widths, and measure what's inside each box.<span class="from">From the pasted-link overflow</span></li></ul>
-        <p style="margin-top:18px">If I started again, I'd write the guard tests for framework rules on day one and classify every database change from the first file.</p></div>
-    </div>
-  </div></div>
-</section>
-    </div>
-    <a class="next" href="#printivo"><span class="dim">Next project</span><b>Printivo →</b></a>
+
+    <section class="kc-credits frame" aria-label="Project details">
+      <dl>
+        <div><dt>Client</dt><dd>KayKav Academy, my school for creatives</dd></div>
+        <div><dt>Role</dt><dd>Product design, end to end, and build direction</dd></div>
+        <div><dt>Timeline</dt><dd>July to October 2026, live since August</dd></div>
+        <div><dt>Stack</dt><dd>Next.js, Supabase, Cloudflare Stream, Paystack, Tailwind</dd></div>
+        <div><dt>Courses on it</dt><dd>Built, Not Prompted &middot; Druids Alpha Masterclass &middot; Building a Better Creative Business</dd></div>
+        <div><dt>Live</dt><dd><a href="https://learn.kaykav.academy" target="_blank" rel="noopener">learn.kaykav.academy</a></dd></div>
+      </dl>
+      <p class="kc-done" id="kc-done" aria-live="polite">You've read 0 of 8 chapters. Like the platform, this page only counts time you actually spent.</p>
+    </section>
+
+    <a class="next frame kc-next" href="#printivo"><span class="dim">Next project</span><b>Printivo &rarr;</b></a>
+
+    <nav class="kc-rail" id="kc-rail" aria-label="Case study chapters">
+      <p class="kc-rail-k"><span>Course progress</span><b id="kc-rail-n">0 of 8 read</b></p>
+      <ol></ol>
+    </nav>
   </article>
 </main>
 
@@ -2108,87 +2228,125 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
     });
   })();
 
-  /* KayKav case: reveals, count-ups, walkthroughs, looks, technical notes */
+  /* KayKav case: live screens, the look switch, and the course rail */
   (function () {
+    var root = document.getElementById('kc'); if (!root) return;
+    var view = root.closest('[data-view]');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var root = document.querySelector('[data-view="kaykav-lms"]');
-    if (!root) return;
-    function countUp(el) {
-      var to = +el.getAttribute('data-n'), suf = el.getAttribute('data-suf') || '';
-      if (isNaN(to)) return;
-      if (reduce || to === 0) { el.textContent = to.toLocaleString('en-GB') + suf; return; }
-      var t0 = null, dur = 1200;
-      function step(t) { if (t0 === null) t0 = t; var x = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - x, 3); el.textContent = Math.round(to * e).toLocaleString('en-GB') + suf; if (x < 1) requestAnimationFrame(step); }
-      requestAnimationFrame(step);
+    var fine = window.matchMedia('(pointer: fine)').matches;
+    function currentLook() { try { var l = localStorage.getItem('kk-look'); return l === 'shell' ? 'shell' : 'blue'; } catch (e) { return 'blue'; } }
+
+    /* ---- live screens: the LMS's own components in a scaled window ---- */
+    var lives = [].slice.call(root.querySelectorAll('.kc-live'));
+    lives.forEach(function (fig) {
+      var win = document.createElement('div'); win.className = 'kc-win';
+      win.innerHTML = '<div class="kc-win-bar"><span class="u"></span><span class="live">Live</span></div><div class="kc-view-port"><button type="button" class="kc-try"><span></span></button></div>';
+      win.querySelector('.u').textContent = fig.getAttribute('data-url');
+      var tryBtn = win.querySelector('.kc-try');
+      tryBtn.querySelector('span').textContent = fine ? 'Click to use this screen' : 'Tap to use this screen';
+      tryBtn.setAttribute('aria-label', 'Use the live screen: ' + fig.getAttribute('data-title'));
+      fig.insertBefore(win, fig.firstChild);
+      var port = win.querySelector('.kc-view-port'), frame = null, dw = 0, dh = 0;
+      function size() {
+        var cw = port.clientWidth || fig.clientWidth; if (!cw) return;
+        var ndw = cw < 640 ? 390 : 1440, ndh = cw < 640 ? 760 : 900;
+        if (ndw !== dw) { dw = ndw; dh = ndh; port.style.aspectRatio = dw + ' / ' + dh; if (frame) { frame.style.width = dw + 'px'; frame.style.height = dh + 'px'; } }
+        if (frame) frame.style.transform = 'scale(' + (cw / dw) + ')';
+      }
+      function load() {
+        if (frame) return;
+        frame = document.createElement('iframe');
+        frame.title = fig.getAttribute('data-title'); frame.tabIndex = -1;
+        frame.style.width = dw + 'px'; frame.style.height = dh + 'px';
+        frame.addEventListener('load', function () {
+          var y = +fig.getAttribute('data-scroll') || 0;
+          try { if (y && dw > 400) frame.contentWindow.scrollTo(0, y); frame.contentWindow.postMessage({ kkLook: currentLook() }, '*'); } catch (e) {}
+        });
+        frame.src = fig.getAttribute('data-src');
+        port.appendChild(frame); size();
+      }
+      size(); window.addEventListener('resize', size);
+      fig._load = load;
+      function on() { load(); fig.classList.add('on'); frame.tabIndex = 0; try { frame.focus(); } catch (e) {} }
+      function off() { fig.classList.remove('on'); if (frame) frame.tabIndex = -1; }
+      tryBtn.addEventListener('click', on);
+      if (fine) fig.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(); });
+      document.addEventListener('pointerdown', function (e) { if (!fig.contains(e.target)) off(); });
+    });
+    if ('IntersectionObserver' in window) {
+      var lio = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target._load(); lio.unobserve(en.target); } }); }, { rootMargin: '900px 0px' });
+      lives.forEach(function (f) { lio.observe(f); });
+    } else lives.forEach(function (f) { f._load(); });
+
+    /* ---- two looks: one switch for the plate and every live screen ---- */
+    var plate = root.querySelector('.looks-plate'), radios = plate ? [].slice.call(plate.querySelectorAll('.kc-switch button')) : [];
+    function setLook(l, broadcast) {
+      if (!plate) return;
+      plate.setAttribute('data-look', l);
+      radios.forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-l') === l)); });
+      if (!broadcast) return;
+      try { localStorage.setItem('kk-look', l); } catch (e) {}
+      root.querySelectorAll('.kc-live iframe').forEach(function (f) { try { f.contentWindow.postMessage({ kkLook: l }, '*'); } catch (e) {} });
     }
-    root.querySelectorAll('.section > .main, .section > .fig, .numbers, .intro-row').forEach(function (el) { if (!el.closest('.tech')) el.classList.add('rv'); });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        var el = en.target;
-        if (el._vis) el._vis(en.isIntersecting);
-        if (!en.isIntersecting || el.classList.contains('in')) return;
-        el.classList.add('in');
-        if (el.classList.contains('numbers')) el.querySelectorAll('b[data-n]').forEach(countUp);
+    radios.forEach(function (b, i) {
+      b.addEventListener('click', function () { setLook(b.getAttribute('data-l'), true); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var n = radios[(i + 1) % radios.length]; n.focus(); n.click(); e.preventDefault();
       });
-    }, { threshold: 0.2 });
-    root.querySelectorAll('.rv, .numbers, [data-tour]').forEach(function (el) { io.observe(el); });
+    });
+    setLook(currentLook(), false);
+    window.addEventListener('storage', function (e) { if (e.key === 'kk-look' && (e.newValue === 'blue' || e.newValue === 'shell')) setLook(e.newValue, true); });
 
-    /* walkthroughs */
-    root.querySelectorAll('[data-tour]').forEach(function (tour) {
-      var steps = [].slice.call(tour.querySelectorAll('.tr-step')), panes = [].slice.call(tour.querySelectorAll('.sc'));
-      var path = tour.querySelector('.kw-path'), desc = tour.querySelector('.tr-desc'), ms = +tour.getAttribute('data-ms') || 6000;
-      var cur = 0, timer = 0, auto = !reduce, vis = false, hover = false;
-      tour.style.setProperty('--ms', ms + 'ms');
-      function show(i, user) {
-        cur = i;
-        steps.forEach(function (s, k) { s.setAttribute('aria-pressed', String(k === i)); });
-        panes.forEach(function (p, k) { p.classList.toggle('on', k === i); });
-        var p = panes[i];
-        path.textContent = p.getAttribute('data-url');
-        desc.querySelector('h3').textContent = p.getAttribute('data-h');
-        desc.querySelector('p').textContent = p.getAttribute('data-d');
-        desc.classList.remove('swap'); void desc.offsetWidth; desc.classList.add('swap');
-        p.querySelectorAll('b[data-n]').forEach(countUp);
-        if (user && steps[i].scrollIntoView && window.matchMedia('(max-width: 1000px)').matches) steps[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
-        schedule();
+    /* ---- the course rail: a chapter is earned by time spent on it ---- */
+    var chs = [].slice.call(root.querySelectorAll('.kc-ch')), N = chs.length;
+    var rail = document.getElementById('kc-rail'), list = rail.querySelector('ol'), railN = document.getElementById('kc-rail-n'), doneEl = document.getElementById('kc-done');
+    var course = document.getElementById('kc-course');
+    var state = chs.map(function (ch) {
+      var words = (ch.querySelector('.kc-text').textContent.match(/\S+/g) || []).length;
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = '#kaykav-lms'; a.innerHTML = '<i></i><span></span>';
+      a.querySelector('span').textContent = ch.getAttribute('data-label');
+      a.setAttribute('aria-label', 'Chapter ' + ch.getAttribute('data-ch') + ': ' + ch.getAttribute('data-label') + ', not read yet');
+      a.addEventListener('click', function (e) { e.preventDefault(); ch.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+      li.appendChild(a); list.appendChild(li);
+      /* about a third of reading speed: enough to have read the gist, not to have skimmed past */
+      return { ch: ch, li: li, a: a, need: Math.max(6, Math.min(14, words * 0.045)), t: 0, done: false };
+    });
+    function render() {
+      var n = 0;
+      state.forEach(function (s) {
+        if (s.done) n++;
+        s.li.querySelector('i').style.setProperty('--p', Math.min(1, s.t / s.need).toFixed(3));
+      });
+      railN.textContent = n + ' of ' + N + ' read';
+      doneEl.innerHTML = n === N
+        ? 'You read all <b>' + N + ' of ' + N + '</b> chapters, and the bar ticked each one only after you spent time on it. That is the same rule the platform uses for video.'
+        : 'You’ve read <b>' + n + ' of ' + N + '</b> chapters. Like the platform, this page only counts time you actually spent, so scrolling past doesn’t count.';
+    }
+    var cur = -1, last = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      var dt = Math.min(0.25, (now - last) / 1000); last = now;
+      if (view.hidden || document.hidden) return;
+      var vh = window.innerHeight, mid = vh * 0.45, c = -1;
+      for (var i = 0; i < N; i++) { var r = chs[i].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { c = i; break; } }
+      var cr = course.getBoundingClientRect();
+      rail.classList.toggle('show', cr.top < vh * 0.5 && cr.bottom > vh * 0.3);
+      if (c !== cur) { if (cur >= 0) state[cur].li.classList.remove('is-cur'); cur = c; if (c >= 0) state[c].li.classList.add('is-cur'); }
+      var s = c >= 0 ? state[c] : null;
+      if (s && !s.done) {
+        s.t += dt;
+        if (s.t >= s.need) {
+          s.done = true; s.li.classList.add('done');
+          s.a.setAttribute('aria-label', 'Chapter ' + s.ch.getAttribute('data-ch') + ': ' + s.ch.getAttribute('data-label') + ', read');
+          render();
+        }
       }
-      function schedule() {
-        clearTimeout(timer);
-        tour.classList.toggle('playing', auto && vis && !hover);
-        if (auto && vis && !hover) timer = setTimeout(function () { show((cur + 1) % panes.length); }, ms);
-      }
-      steps.forEach(function (s, i) { s.addEventListener('click', function () { auto = false; show(i, true); }); });
-      var win = tour.querySelector('.kw-body');
-      win.addEventListener('mouseenter', function () { hover = true; schedule(); });
-      win.addEventListener('mouseleave', function () { hover = false; schedule(); });
-      tour.querySelectorAll('.ap-btn[data-flip]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          auto = false; schedule();
-          var row = b.closest('.ap-tr'), st = row && row.querySelector('.st');
-          if (st) { st.textContent = 'Paid'; st.className = 'st ok'; }
-          b.textContent = b.getAttribute('data-flip').replace('&middot;', '·'); b.classList.add('done'); b.disabled = true;
-        });
-      });
-      tour._vis = function (v) { vis = v; if (v && !tour._seen) { tour._seen = true; show(0); } else schedule(); };
-    });
-
-    /* looks */
-    root.querySelectorAll('.looks').forEach(function (lk) {
-      lk.querySelectorAll('.looks-tg button').forEach(function (b) {
-        b.addEventListener('click', function () {
-          lk.setAttribute('data-look', b.getAttribute('data-l'));
-          lk.querySelectorAll('.looks-tg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        });
-      });
-    });
-
-    /* technical notes */
-    var tg = root.querySelector('.tech-tg'), panel = root.querySelector('.tech-panel');
-    if (tg) tg.addEventListener('click', function () {
-      var open = tg.getAttribute('aria-expanded') !== 'true';
-      tg.setAttribute('aria-expanded', String(open)); panel.classList.toggle('open', open);
-      if (open) panel.querySelectorAll('.numbers b[data-n]').forEach(countUp);
-    });
+      var q = (now / 250) | 0;
+      if (s && !s.done && q !== tick._q) { tick._q = q; render(); }
+    }
+    render(); requestAnimationFrame(tick);
   })();
 
   /* flow player: one screen at a time, each with its explanation */
