@@ -923,8 +923,7 @@ main[data-view="home"] em, .fin em { font-family: var(--iserif); font-style: ita
 .hnav nav button:hover::after, .hnav nav a:hover::after { transform: scaleX(1); transform-origin: left; }
 .hnav .clock { justify-self: end; margin: 0; color: #fff; }
 
-.hhero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; touch-action: pan-y; cursor: grab; }
-.hhero.drag { cursor: grabbing; }
+.hhero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
 .h-role { position: absolute; left: var(--px); top: clamp(78px, 10.5vh, 110px); margin: 0; }
 .h-index { position: absolute; right: var(--px); top: clamp(78px, 10.5vh, 110px); width: min(420px, 34vw); }
 .h-index ul { list-style: none; margin: 8px 0 0; padding: 0; }
@@ -933,7 +932,7 @@ main[data-view="home"] em, .fin em { font-family: var(--iserif); font-style: ita
 .h-index li.on a, .h-index a:hover { color: #fff; padding-left: 10px; } .h-index li.on .k { color: var(--or); }
 .h-cap { position: absolute; left: 50%; top: clamp(78px, 12vh, 124px); transform: translateX(-50%); display: grid; justify-items: center; gap: 4px; text-align: center; pointer-events: none; width: min(560px, 36vw); }
 .h-cap b { font-family: var(--iserif); font-style: italic; font-weight: 400; font-size: clamp(38px, 5vw, 84px); line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
-.h-hint { position: absolute; left: var(--px); right: var(--px); bottom: 16px; margin: 0; display: flex; justify-content: space-between; color: rgba(255,255,255,.6); z-index: 3; mix-blend-mode: difference; }
+.h-hint { position: absolute; left: var(--px); right: var(--px); bottom: 16px; margin: 0; display: flex; justify-content: flex-end; color: rgba(255,255,255,.6); z-index: 3; mix-blend-mode: difference; }
 .coarse { display: none; } @media (pointer: coarse) { .fine { display: none; } .coarse { display: inline; } }
 .wordmark { position: absolute; left: var(--px); right: var(--px); bottom: 34px; margin: 0; line-height: .74; font-weight: 900; letter-spacing: -.065em; color: #fff; pointer-events: none; font-size: 30vw; white-space: nowrap; visibility: hidden; }
 .no-gl .wordmark { visibility: visible; }
@@ -1057,7 +1056,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
     <p class="h-role mn rise">[ Filmmaker &amp; designer ]<br>Kaduna, Nigeria<br>08 case studies</p>
     <div class="h-index rise"><p class="mn dimm">[ Index ]</p><ul class="mn" id="work-list"><li data-pv="gl" data-i="0"><a href="#kaykav-lms"><span class="k">[01]</span><b>KayKav LMS</b><em>Learning Platform</em></a></li><li data-pv="gl" data-i="1"><a href="#printivo"><span class="k">[02]</span><b>Printivo</b><em>Web-to-Print</em></a></li><li data-pv="gl" data-i="2"><a href="#speedy-transfer"><span class="k">[03]</span><b>Speedy Transfer</b><em>Remittance App</em></a></li><li data-pv="gl" data-i="3"><a href="#invoice-by-bloc"><span class="k">[04]</span><b>Invoice by Bloc</b><em>Invoice Financing</em></a></li><li data-pv="gl" data-i="4"><a href="#baiya"><span class="k">[05]</span><b>Baiya</b><em>Cross-border Payments</em></a></li><li data-pv="gl" data-i="5"><a href="#gova-pay"><span class="k">[06]</span><b>Gova Pay</b><em>Mobile Wallet</em></a></li><li data-pv="gl" data-i="6"><a href="#bloc-one"><span class="k">[07]</span><b>Bloc One</b><em>Business Banking</em></a></li><li data-pv="gl" data-i="7"><a href="#quickcash-pay"><span class="k">[08]</span><b>QuickCash Pay</b><em>P2P Payments</em></a></li></ul></div>
     <div class="h-cap rise" id="h-cap" aria-live="polite"><span class="mn" id="cap-n">01 / 08</span><b id="cap-name"></b><span class="mn dimm" id="cap-cat"></span></div>
-    <p class="h-hint mn rise"><span class="fine">Drag the reel &middot; click a frame</span><span class="coarse">Swipe the reel &middot; tap a frame</span><span>Scroll &darr;</span></p>
+    <p class="h-hint mn rise"><span>Scroll &darr;</span></p>
     <h1 class="wordmark" id="wordmark" aria-label="Mudia Imasuen, filmmaker and designer based in Kaduna"><span class="wm" aria-hidden="true"><i>m</i><i>u</i><i>d</i><i>i</i><i>a</i></span></h1>
   </section>
 
@@ -2349,7 +2348,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
   })();
 
 
-  /* ============ award home: WebGL reel + motion ============ */
+  /* ============ award home: WebGL gradient + motion ============ */
   (function () {
     var home = document.querySelector('[data-view="home"]'); if (!home) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, fine = window.matchMedia('(pointer: fine)').matches;
@@ -2383,7 +2382,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 
     /* ---------- WebGL ---------- */
     var gl = null, kkTex = null, cur = -1, hovered = -1;
-    var rot = 0, rotT = 0, vel = 0, auto = reduce ? 0 : 1, intro = reduce ? 1 : 0, loaded = 0;
+    var intro = reduce ? 1 : 0;
     function setCap(i) {
       if (i === cur) return; cur = i;
       capN.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + N).slice(-2); capName.textContent = P[i].name; capCat.textContent = P[i].cat;
@@ -2396,7 +2395,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
       try { renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); } catch (e) { return false; }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setClearColor(0x000000, 1); host.appendChild(renderer.domElement);
       var scene = new T.Scene(), cam = new T.PerspectiveCamera(58, 1, .1, 100);
-      var R = 10, SLOTS = N * 2, STEP = Math.PI * 2 / SLOTS, PW = STEP * R * .86, PH = PW * 1.16;
+      var R = 10;
       /* background: flowing brand gradient */
       var bg = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ depthTest: false, depthWrite: false,
         uniforms: { uT: { value: 0 }, uS: { value: 0 }, uA: { value: 1 }, uI: { value: 0 }, uW: { value: null }, uR: { value: new T.Vector4(0, 0, 1, 1) }, uWI: { value: 0 }, uWy: { value: 0 } },
@@ -2414,35 +2413,6 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
           '  vec2 w = (v - uR.xy) / (uR.zw - uR.xy); w.y += uWy; float a = (w.x > 0. && w.x < 1. && w.y > 0. && w.y < 1. && v.y > uR.y) ? texture2D(uW, w).a : 0.; c = mix(c, vec3(.976), a * uWI);',
           '  gl_FragColor = vec4(c, 1.); }'].join('\n') }));
       bg.frustumCulled = false; bg.renderOrder = -1; scene.add(bg);
-      /* reel: bent panels on the inside of a cylinder */
-      var geo = new T.PlaneGeometry(PW, PH, 28, 1), pos = geo.attributes.position;
-      for (var i = 0; i < pos.count; i++) { var a = pos.getX(i) / R; pos.setXYZ(i, R * Math.sin(a), pos.getY(i), -R * Math.cos(a)); }
-      var ring = new T.Group(); scene.add(ring);
-      var vs = 'varying vec2 vUv; uniform float uVel, uHov, uIn; void main(){ vUv = uv; vec3 p = position; p.y *= 1. + uHov*.07; p.y += cos((uv.x-.5)*3.14159)*uVel*.85 + (1.-uIn)*(-7.); vec4 mv = modelViewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv; }';
-      var fs = ['precision highp float; varying vec2 vUv; uniform sampler2D uTex; uniform float uVel, uHov, uDim, uImg, uPan, uIn; uniform vec3 uBg;',
-        'vec3 tx(vec2 uv){ vec2 s = uImg > uPan ? vec2(uPan/uImg, 1.) : vec2(1., uImg/uPan); uv = (uv-.5)*s*(1.-uHov*.05) + .5; return texture2D(uTex, uv).rgb; }',
-        'void main(){ float k = uVel*.03; vec3 c = vec3(tx(vUv+vec2(k,0.)).r, tx(vUv).g, tx(vUv-vec2(k,0.)).b);',
-        '  float g = dot(c, vec3(.299,.587,.114)); c = mix(vec3(g)*.55, c, 1.-uDim*.85); c *= 1. + uHov*.08;',
-        '  vec2 e = abs(vUv-.5)*2.; float r = smoothstep(1., .985, max(e.x, e.y)); gl_FragColor = vec4(c*r*uIn, 1.); }'].join('\n');
-      var meshes = [], texes = [];
-      function makeTex(src, done) {
-        if (!src) { kkTex = new T.CanvasTexture(kkCanvases[0]); kkTex.minFilter = T.LinearFilter; done(kkTex, 1024 / 1200); return; }
-        var im = new Image(); im.onload = function () {
-          var s = Math.min(1, 1100 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
-          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); var t = new T.CanvasTexture(c); t.minFilter = T.LinearFilter; t.generateMipmaps = false; done(t, c.width / c.height);
-        }; im.onerror = function () { done(null, 1); }; im.src = src;
-      }
-      P.forEach(function (p, i) {
-        makeTex(p.img ? 'img/' + p.img + '.webp' : null, function (t, asp) {
-          texes[i] = { t: t, a: asp }; loaded++;
-          meshes.forEach(function (m) { if (m.userData.i === i && t) { m.material.uniforms.uTex.value = t; m.material.uniforms.uImg.value = asp; } });
-        });
-      });
-      for (var s = 0; s < SLOTS; s++) {
-        var mat = new T.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, side: T.DoubleSide, uniforms: { uTex: { value: null }, uVel: { value: 0 }, uHov: { value: 0 }, uDim: { value: 0 }, uImg: { value: 1 }, uPan: { value: PW / PH }, uIn: { value: 0 }, uBg: { value: new T.Color(0x111111) } } });
-        var m = new T.Mesh(geo, mat); m.rotation.y = -s * STEP; m.userData = { i: s % N, s: s, h: 0 }; ring.add(m); meshes.push(m);
-        if (texes[s % N] && texes[s % N].t) { mat.uniforms.uTex.value = texes[s % N].t; mat.uniforms.uImg.value = texes[s % N].a; }
-      }
       var W = 0, H = 0;
       function size() {
         W = host.clientWidth; H = host.clientHeight; renderer.setSize(W, H, false); cam.aspect = W / H;
@@ -2458,52 +2428,21 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
         wc.width = w; wc.height = h; x = wc.getContext('2d'); x.font = f; if ('letterSpacing' in x) x.letterSpacing = (-F * .065) + 'px'; x.fillStyle = '#fff'; x.fillText('mudia', l, a); wAsp = w / h; wTex.needsUpdate = true;
       }
       makeWord(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(makeWord);
-      var ray = new T.Raycaster(), mouse = new T.Vector2(9, 9), mOn = false;
-      function pick() { if (!mOn) return -1; ray.setFromCamera(mouse, cam); var hit = ray.intersectObjects(meshes, false); return hit.length ? meshes.indexOf(hit[0].object) : -1; }
-      var last = performance.now(), dimT = 0;
+      var last = performance.now();
       function frame(now) {
         requestAnimationFrame(frame);
         if (!isHome() || document.hidden) { last = now; return; }
         var dt = Math.min(.05, (now - last) / 1000); last = now;
-        var sy = window.scrollY, vh = window.innerHeight, sp = clamp(sy / vh, 0, 1.4);
-        if (sp >= 1.35 && intro >= 1) { /* reel off screen: only the gradient is needed, at low cost */ }
-        if (auto && !dragging && focusI < 0) rotT += dt * .035;
-        var pr = rot; rot += (rotT - rot) * (1 - Math.pow(.0015, dt)); vel += ((rot - pr) / Math.max(dt, .001) * .35 - vel) * .12;
+        var sy = window.scrollY, vh = window.innerHeight;
         if (intro < 1 && started) intro = Math.min(1, intro + dt / 1.9);
         var ie = 1 - Math.pow(1 - intro, 4);
-        ring.rotation.y = -(rot + sy * .0006 + (1 - ie) * 1.6); ring.position.y = sp * 5.2; ring.scale.setScalar(1 + sp * .12);
-        var hv = (fine && sp < .5) ? pick() : -1; if (hv !== hovered) { hovered = hv; setCursor(hv >= 0 ? 'Open' : ''); }
-        dimT += ((hovered >= 0 ? 1 : 0) - dimT) * .12;
-        var best = 9, bi = 0, base = rot + sy * .0006;
-        meshes.forEach(function (m, k) {
-          var u = m.material.uniforms; m.userData.h += ((k === hovered ? 1 : 0) - m.userData.h) * .14;
-          u.uHov.value = m.userData.h; u.uDim.value = dimT * (1 - m.userData.h); u.uVel.value = clamp(vel, -1, 1);
-          var d = clamp((ie * 1.5) - (m.userData.s % 5) * .1, 0, 1); u.uIn.value = d * d * (3 - 2 * d);
-          var a = Math.atan2(Math.sin(k * STEP + base), Math.cos(k * STEP + base)); if (Math.abs(a) < best) { best = Math.abs(a); bi = m.userData.i; }
-        });
-        setCap(hovered >= 0 ? meshes[hovered].userData.i : bi);
         var bu = bg.material.uniforms; bu.uT.value = now / 1000; bu.uS.value = sy / vh; bu.uI.value = ie * (1 - clamp((sy / vh - .35) * 1.6, 0, 1));
         var hb = hero.getBoundingClientRect(), px = Math.max(16, Math.min(36, W * .022)), ww = W - px * 2, wh = ww / wAsp, yb = 1 - (hb.bottom - 46) / H;
         bu.uR.value.set(px / W, yb, 1 - px / W, yb + wh / H); bu.uWI.value = started ? 1 : 0; var we = clamp((intro - .12) / .6, 0, 1); bu.uWy.value = Math.pow(1 - we, 4) * 1.05;
-        ring.visible = sp < 1.3; renderer.render(scene, cam);
+        renderer.render(scene, cam);
       }
-      /* pointer: drag to spin, click to open */
-      var dragging = false, sx = 0, lx = 0, moved = 0, focusI = -1;
-      hero.addEventListener('pointerdown', function (e) { if (e.target.closest('a,button')) return; dragging = true; sx = lx = e.clientX; moved = 0; hero.classList.add('drag'); });
-      window.addEventListener('pointermove', function (e) {
-        var r = host.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); mOn = e.pointerType !== 'touch' && !e.target.closest('a,button,.h-index');
-        if (dragging) { var dx = e.clientX - lx; lx = e.clientX; moved += Math.abs(dx); rotT += dx / W * 1.9; auto = 0; }
-      });
-      window.addEventListener('pointerup', function (e) {
-        if (!dragging) return; dragging = false; hero.classList.remove('drag');
-        if (moved < 7) { mouse.set(e.clientX / W * 2 - 1, -(e.clientY / H) * 2 + 1); mOn = true; var k = pick(); if (k >= 0) location.hash = P[meshes[k].userData.i].slug; if (e.pointerType === 'touch') mOn = false; }
-        else if (!reduce) setTimeout(function () { auto = 1; }, 2500);
-      });
-      hero.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); rotT -= e.deltaX * .0012; } }, { passive: false });
-      rows.forEach(function (r, i) {
-        r.addEventListener('mouseenter', function () { focusI = i; var base = window.scrollY * .0006, t = -(i * STEP) - base, d = Math.atan2(Math.sin(t - rotT), Math.cos(t - rotT)); rotT += d; });
-        r.addEventListener('mouseleave', function () { focusI = -1; });
-      });
+      /* index rows set the caption */
+      rows.forEach(function (r, i) { r.addEventListener('mouseenter', function () { setCap(i); }); });
       gl = { ok: true }; requestAnimationFrame(frame); return true;
     }
 
@@ -2524,7 +2463,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
     else {
       var t0 = performance.now(), shown = 0;
       (function ld() {
-        var want = Math.min((performance.now() - t0) / 1500, hasGL ? loaded / N : 1, 1), force = performance.now() - t0 > 6000; if (force) want = 1;
+        var want = Math.min((performance.now() - t0) / 1500, 1), force = performance.now() - t0 > 6000; if (force) want = 1;
         shown += (want * 100 - shown) * .16; var v = Math.round(shown); ldN.textContent = ('00' + v).slice(-3); ldBar.style.transform = 'scaleX(' + shown / 100 + ')';
         if (v >= 100) setTimeout(start, 220); else requestAnimationFrame(ld);
       })();
