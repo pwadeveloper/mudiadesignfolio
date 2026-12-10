@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <title>Osamudiamen Imasuen Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Encode+Sans:wght@100..900&family=Inter:wght@400;500;600&family=Courier+Prime:wght@700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap">
@@ -995,8 +996,10 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 @media (pointer: fine) { .curx { display: block; } }
 [data-view]:not([data-view="home"]) .project { position: relative; z-index: 2; }
 
+.h-cap.tap { pointer-events: auto; cursor: pointer; }
+.h-cap.tap::after { content: "Tap to open \2197"; margin-top: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #fff; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 2px; }
 @media (max-width: 860px) {
-  .hnav { grid-template-columns: 1fr auto; } .hnav .clock { display: none; }
+  .hnav { grid-template-columns: 1fr auto; mix-blend-mode: normal; padding-bottom: 28px; background: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0) 100%); } .hnav .clock { display: none; }
   .h-index { display: none; }
   .h-cap { top: 21vh; width: calc(100% - 32px); } .h-role { font-size: 10.5px; }
   .hx { height: auto; } .hx-pin { position: static; height: auto; }
@@ -1203,6 +1206,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
   .kc-plate.tall, .kc-plate.gold-soft { padding-inline: 18px; }
   .kc-credits dl { grid-template-columns: minmax(0, 1fr); }
   .kc-rail-k span { display: none; }
+  .kc .axis span:nth-last-child(2) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .kc-rail, .kc-rail li a i::after, .looks-plate, .kc-looks-stack .shell { transition: none; } }
 
@@ -2949,6 +2953,18 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
       rows.forEach(function (r, k) { r.classList.toggle('on', k === i); });
     }
     setCap(0);
+    /* no hover on phones and tablets: the caption cycles through the cases, and a tap opens the one showing */
+    (function () {
+      if (window.matchMedia('(hover: hover)').matches) return;
+      var cap = document.getElementById('h-cap');
+      cap.classList.add('tap'); cap.setAttribute('role', 'link'); cap.tabIndex = 0;
+      cap.setAttribute('aria-label', 'Open the case study shown');
+      function open() { location.hash = P[Math.max(cur, 0)].slug; }
+      cap.addEventListener('click', open);
+      cap.addEventListener('keydown', function (e) { if (e.key === 'Enter') open(); });
+      if (reduce) return;
+      setInterval(function () { if (document.hidden || !isHome() || window.scrollY > window.innerHeight * .6) return; setCap((cur + 1) % N); }, 2800);
+    })();
     function initGL() {
       if (!window.THREE) return false;
       var T = THREE, host = document.getElementById('gl'), renderer;
