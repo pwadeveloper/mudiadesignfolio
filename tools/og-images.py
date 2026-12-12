@@ -7,6 +7,7 @@ CASES = [
   # slug, title html, sub, bg, ink, accent, font, weight, img, img-bg, fit
   ('kaykav-lms', 'KayKav<br>Academy', 'Learning platform &middot; 2026', '#295898', '#fff', '#fdc97a', 'Delight', 600, 'kk/img/shot-home-m.webp', '#295898', 'cover'),
   ('film-school', 'The Film <i>&amp;</i><br>Content School<br>Africa', 'Website &middot; Focus &middot; Recaps', '#0d0d0c', '#f1f0ea', '#fce94f', 'Delight', 700, 'img/fcsa/site-track-film.webp', '#000', 'cover'),
+  ('legacy', 'Legacy', 'Voice-first AI biographer &middot; 2026', '#0b0a09', '#f3ecdf', '#f8c878', 'DM Serif Display', 400, 'img/legacy/cover.webp', '#0b0a09', 'cover'),
   ('printivo', 'Printivo', 'Web-to-print redesign &middot; Bounce rate 10.72%', '#fffaf2', '#1d2333', '#e2655b', 'DM Serif Display', 400, 'img/pv-hero.webp', '#ebdcc6', 'cover'),
   ('speedy-transfer', 'Speedy<br>Transfer', 'Remittance app &middot; 3 weeks', '#fbeee6', '#1c2a2e', '#2c6a74', 'Encode Sans', 700, 'img/st-hero.webp', '#ebdcc6', 'cover'),
   ('gova-pay', 'Gova Pay', 'Mobile wallet &middot; 7 flows', '#0d0c12', '#f2f0f8', '#a98bff', 'Delight', 600, 'img/gp-hero.webp', '#886b5e', 'cover'),
@@ -28,7 +29,7 @@ HOME = FONTS + '''<style>*{margin:0}body{width:1200px;height:630px;background:#0
 .t{position:absolute;left:60px;top:54px;font-size:22px;font-weight:500;letter-spacing:.04em}
 .w{position:absolute;left:44px;right:44px;bottom:28px;font-weight:300;font-size:330px;line-height:.8;letter-spacing:-.06em}
 .d{position:absolute;right:60px;top:54px;text-align:right;font-size:20px;line-height:1.4;opacity:.85}</style>
-<div class="g"></div><p class="t">[ Filmmaker &amp; designer ]</p><p class="d">Kaduna, Nigeria<br>5 case studies</p><p class="w">mudia</p>'''
+<div class="g"></div><p class="t">[ Filmmaker &amp; designer ]</p><p class="d">Kaduna, Nigeria<br>6 case studies</p><p class="w">mudia</p>'''
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 1200, 'height': 630}); await pg.goto(B + 'og/home.jpg')

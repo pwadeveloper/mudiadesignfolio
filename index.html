@@ -1588,6 +1588,127 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .cs-wide { padding-top: clamp(30px, 4vw, 56px); }
 .cs-wide > .cs-inter { margin-top: 0; padding-bottom: clamp(24px, 3vw, 40px); }
 .cs-wide > .cs-media { gap: 12px; }
+
+/* ============ Legacy: near-black, cream paper, one gold action, a red playhead ============ */
+.lg-view { --c-bg: #0b0a09; --c-ink: #f3ecdf; --c-muted: #a39b8e; --c-rule: #2a2622; --c-plate: #ece6da; --c-plate2: #171513; --c-accent: #f8c878; --c-act: #f8c878; --c-act-ink: #161412; --c-display: "DM Serif Display", Georgia, serif; --c-title-w: 400; --c-title-ls: -.02em; color-scheme: dark; }
+.lg-view .glance { --g-bg-dot: #0b0a09; --g-panel: #171513; }
+.lg-view .g-proof b { font-family: var(--c-display); font-weight: 400; letter-spacing: -.02em; }
+.lg-title { font-size: clamp(88px, 17vw, 300px); line-height: .82; }
+.lg .cs-tags li { background: #1f1c19; }
+.lg .cs-plate.paper { background: var(--c-plate); border: 0; color: #1d1a16; }
+.lg .cs-plate.paper figcaption { color: #6a6256; }
+.lg .cs-text h2, .lg .cs-inter h2 { font-weight: 400; letter-spacing: -.01em; }
+.lg-k { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); margin-bottom: 14px; }
+.lg .paper .lg-k { color: #7a7164; }
+.lg-close { font-family: var(--c-display); font-size: 24px !important; line-height: 1.3 !important; color: var(--c-accent); margin-top: 28px !important; }
+/* product law */
+.lg-law { padding: clamp(28px, 5vw, 72px); }
+.lg-nots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: clamp(20px, 2vw, 30px); color: #8c8273; }
+.lg-nots li { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #d41010; }
+.lg-nots li::before { content: "not "; }
+.lg-is { margin-top: clamp(26px, 3vw, 44px); font-family: var(--c-display); font-size: clamp(30px, 3.3vw, 52px); line-height: 1.08; color: #1d1a16; }
+.lg-is b { font-weight: 400; display: block; margin-top: 14px; color: #8a6a2e; }
+/* the audience is the spec */
+.lg-spec dl { margin: 0; display: grid; gap: 0; }
+.lg-spec dl > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; padding: 18px 0; border-top: 1px solid #2e2a26; }
+.lg-spec dl > div:first-child { border-top: 0; padding-top: 0; }
+.lg-spec dt { font-family: var(--c-display); font-size: clamp(20px, 1.7vw, 26px); line-height: 1.15; color: var(--c-ink); }
+.lg-spec dd { margin: 0; font-size: 15.5px; line-height: 1.55; color: #cfc7ba; }
+/* extraction vs excavation */
+.lg-dig { padding: clamp(24px, 4vw, 60px); }
+.lg-dig span { display: block; font: 700 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #7a7164; margin-bottom: 10px; }
+.lg-said { font-family: var(--c-display); font-size: clamp(26px, 2.6vw, 40px); line-height: 1.12; color: #1d1a16; }
+.lg-q { display: grid; grid-template-columns: 1fr 1.6fr; gap: 14px; margin-top: 28px; }
+.lg-q p { padding: 18px 20px; border-radius: 3px; font-size: 18px; line-height: 1.4; }
+.lg-q .weak { background: #ddd5c7; color: #8c8273; text-decoration: line-through; text-decoration-color: rgba(140,130,115,.6); }
+.lg-q .strong { background: #161412; color: var(--c-accent); }
+.lg-q .strong span { color: #a39b8e; }
+.lg-q .weak span { text-decoration: none; display: block; }
+/* silence */
+.lg-sil-h { font-family: var(--c-display); font-size: clamp(24px, 2.2vw, 34px); margin-bottom: 22px; }
+.lg-sil-bar { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: 30fr 60fr 30fr 30fr; gap: 3px; }
+.lg-sil-bar li { position: relative; padding-top: 22px; font-size: 14px; line-height: 1.4; color: #d9d1c4; }
+.lg-sil-bar li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 10px; background: #2f2b27; border-radius: 1px; }
+.lg-sil-bar li:nth-child(3)::before { background: #8a6a2e; }
+.lg-sil-bar li:nth-child(4)::before { background: var(--c-accent); }
+.lg-sil-bar b { display: block; font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--c-muted); margin-bottom: 4px; }
+.lg-sil-bar q { display: block; margin-top: 6px; font-family: var(--c-display); font-size: 16px; color: var(--c-accent); }
+/* periods vs topics */
+.lg-periods { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(20px, 3vw, 48px); }
+.lg-periods figcaption { grid-column: 1 / -1; }
+.lg-sees ol { list-style: none; margin: 0; padding: 0; counter-reset: p; display: grid; gap: 8px; }
+.lg-sees li { counter-increment: p; background: var(--c-plate); color: #1d1a16; font-family: var(--c-display); font-size: clamp(20px, 1.9vw, 28px); padding: 14px 16px; border-radius: 3px; }
+.lg-sees li::before { content: counter(p, decimal-leading-zero); font: 500 12px var(--mono); color: #8a6a2e; margin-right: 12px; vertical-align: 4px; }
+.lg-thinks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; opacity: .8; }
+.lg-thinks li { position: relative; font: 500 13px/1 var(--mono); color: #cfc7ba; padding: 9px 10px; border: 1px dashed #3a352f; border-radius: 3px; overflow: hidden; }
+.lg-thinks li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--c) * 100%); background: rgba(248,200,120,.08); }
+.lg-thinks i { float: right; font-style: normal; color: var(--c-muted); }
+.lg-ph img { max-height: 640px; width: auto; object-fit: cover; object-position: top; aspect-ratio: 786 / 1700; }
+/* the tape: signature */
+.lg-tape { margin: 0; background: #171513; padding: clamp(18px, 2.6vw, 36px); }
+.lg-tape-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.lg-tape-top p { font-family: var(--c-display); font-size: clamp(22px, 2vw, 30px); line-height: 1.1; }
+.lg-tape-top p span { display: block; font: 700 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); margin-bottom: 8px; }
+.lg-tape-play { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--c-act); color: var(--c-act-ink); font-size: 17px; cursor: pointer; }
+.lg-tape-play.on { font-size: 0; }
+.lg-tape-play.on::before { content: ""; display: inline-block; width: 14px; height: 16px; border-left: 5px solid var(--c-act-ink); border-right: 5px solid var(--c-act-ink); box-sizing: border-box; }
+.lg-tape-win { position: relative; height: 132px; margin-top: 22px; background: #0f0e0c; border-radius: 3px; cursor: grab; touch-action: pan-y; overflow: hidden; }
+.lg-tape-win:active { cursor: grabbing; }
+.lg-tape-win:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+.lg-tape-win canvas { display: block; width: 100%; height: 100%; }
+.lg-tape-head { position: absolute; left: 50%; top: 10px; bottom: 0; width: 2px; margin-left: -1px; background: #e0241b; pointer-events: none; }
+.lg-tape-head::before { content: ""; position: absolute; top: -4px; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: #e0241b; }
+.lg-tape-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--c-muted); }
+.lg-tape-foot b { font: 500 14px var(--mono); color: var(--c-ink); font-variant-numeric: tabular-nums; }
+/* screens strip */
+.lg-strip { list-style: none; margin: 0; padding: 0 0 12px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #3a352f transparent; }
+.lg-strip li { flex: 0 0 clamp(170px, 15vw, 220px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 4px; }
+.lg-strip img { width: 100%; height: auto; aspect-ratio: 786 / 1700; object-fit: cover; object-position: top; border-radius: 14px; background: #000; margin-bottom: 8px; cursor: zoom-in; }
+.lg-strip b { font-size: 14px; font-weight: 600; }
+.lg-strip span { font-size: 13px; line-height: 1.4; color: var(--c-muted); }
+/* lose nothing */
+.lg-swap ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; counter-reset: s; }
+.lg-swap li { counter-increment: s; background: #22201c; padding: 16px 14px 18px; font-size: 14px; line-height: 1.45; color: #cfc7ba; }
+.lg-swap li:last-child { background: #2b2417; }
+.lg-swap b { display: block; font-family: var(--c-display); font-weight: 400; font-size: 22px; color: var(--c-ink); margin-bottom: 8px; }
+.lg-swap b::before { content: counter(s, decimal-leading-zero) " "; font: 500 11px var(--mono); color: var(--c-accent); vertical-align: 5px; }
+.lg-survive table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.lg-survive th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #7a7164; padding: 0 0 10px; }
+.lg-survive td { padding: 12px 0; border-top: 1px solid #d6cdbd; vertical-align: top; }
+.lg-survive td:first-child { width: 40%; color: #8c8273; text-decoration: line-through; text-decoration-color: #d41010; }
+.lg-survive td:last-child { font-family: var(--c-display); font-size: 19px; color: #1d1a16; }
+/* cost */
+.lg-cost-total { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.lg-cost-total b { font-family: var(--c-display); font-weight: 400; font-size: clamp(54px, 6vw, 92px); line-height: .9; color: var(--c-accent); }
+.lg-cost-total span { font-size: 15px; color: #cfc7ba; max-width: 22em; }
+.lg-cost ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 9px; }
+.lg-cost li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding-bottom: 9px; font-size: 14px; color: #d9d1c4; }
+.lg-cost li::before { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--hi) / 1.5 * 100%); background: #3a3328; border-radius: 2px; }
+.lg-cost li::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--lo) / 1.5 * 100%); background: var(--c-accent); border-radius: 2px; }
+.lg-cost i { font: 500 12.5px var(--mono); font-style: normal; color: var(--c-muted); }
+.lg-prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 26px; }
+.lg-prices p { background: #22201c; padding: 14px; font-size: 13px; color: var(--c-muted); }
+.lg-prices p.on { background: var(--c-plate); color: #4a4339; }
+.lg-prices b { display: block; font-family: var(--c-display); font-weight: 400; font-size: 30px; color: var(--c-ink); }
+.lg-prices p.on b { color: #1d1a16; }
+/* language */
+.lg-lang-n { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.lg-lang-n p { background: #22201c; padding: 18px; font-size: 14px; color: #cfc7ba; }
+.lg-lang-n p:last-child { background: #2b2417; }
+.lg-lang-n b { display: block; font-family: var(--c-display); font-weight: 400; font-size: clamp(56px, 6vw, 96px); line-height: .9; color: var(--c-ink); margin-bottom: 8px; }
+.lg-lang-n p:last-child b { color: var(--c-accent); }
+.lg-lang-miss { margin-top: 18px; font-size: 15px; color: #cfc7ba; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lg-lang-miss span { font-family: var(--c-display); font-size: 22px; color: var(--c-ink); padding: 4px 12px; border: 1px dashed #5a5248; border-radius: 999px; }
+.lg-ship ul { list-style: none; margin: 0; padding: 0; }
+.lg-ship li { padding: 11px 0 11px 26px; border-top: 1px solid #d6cdbd; font-size: 15.5px; line-height: 1.45; color: #1d1a16; position: relative; }
+.lg-ship li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 10px; height: 6px; border-left: 2px solid #8a6a2e; border-bottom: 2px solid #8a6a2e; transform: rotate(-45deg); }
+@media (max-width: 700px) {
+  .lg-q, .lg-periods, .lg-spec dl > div { grid-template-columns: minmax(0, 1fr); }
+  .lg-spec dl > div { gap: 6px; }
+  .lg-swap ol { grid-template-columns: 1fr 1fr; }
+  .lg-sil-bar { grid-template-columns: 1fr 1fr; row-gap: 18px; }
+  .lg-ph img { max-height: 520px; }
+}
 </style>
 
 <!-- ============================== HOME ============================== -->
@@ -1602,9 +1723,9 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
   </header>
 
   <section class="hhero" id="hero" aria-label="Introduction">
-    <p class="h-role mn rise">[ Filmmaker &amp; designer ]<br>Kaduna, Nigeria<br>05 case studies</p>
-    <div class="h-index rise"><p class="mn dimm">[ Index ]</p><ul class="mn" id="work-list"><li data-pv="gl" data-i="0"><a href="/kaykav-lms"><span class="k">[01]</span><b>KayKav LMS</b><em>Learning Platform</em></a></li><li data-pv="gl" data-i="1"><a href="/film-school"><span class="k">[02]</span><b>Film &amp; Content School</b><em>Website, App &amp; Recaps</em></a></li><li data-pv="gl" data-i="2"><a href="/printivo"><span class="k">[03]</span><b>Printivo</b><em>Web-to-Print</em></a></li><li data-pv="gl" data-i="3"><a href="/speedy-transfer"><span class="k">[04]</span><b>Speedy Transfer</b><em>Remittance App</em></a></li><li data-pv="gl" data-i="4"><a href="/gova-pay"><span class="k">[05]</span><b>Gova Pay</b><em>Mobile Wallet</em></a></li></ul></div>
-    <div class="h-cap rise" id="h-cap" aria-live="polite"><span class="mn" id="cap-n">01 / 05</span><b id="cap-name"></b><span class="mn dimm" id="cap-cat"></span></div>
+    <p class="h-role mn rise">[ Filmmaker &amp; designer ]<br>Kaduna, Nigeria<br>06 case studies</p>
+    <div class="h-index rise"><p class="mn dimm">[ Index ]</p><ul class="mn" id="work-list"><li data-pv="gl" data-i="0"><a href="/kaykav-lms"><span class="k">[01]</span><b>KayKav LMS</b><em>Learning Platform</em></a></li><li data-pv="gl" data-i="1"><a href="/film-school"><span class="k">[02]</span><b>Film &amp; Content School</b><em>Website, App &amp; Recaps</em></a></li><li data-pv="gl" data-i="2"><a href="/legacy"><span class="k">[03]</span><b>Legacy</b><em>AI Biographer</em></a></li><li data-pv="gl" data-i="3"><a href="/printivo"><span class="k">[04]</span><b>Printivo</b><em>Web-to-Print</em></a></li><li data-pv="gl" data-i="4"><a href="/speedy-transfer"><span class="k">[05]</span><b>Speedy Transfer</b><em>Remittance App</em></a></li><li data-pv="gl" data-i="5"><a href="/gova-pay"><span class="k">[06]</span><b>Gova Pay</b><em>Mobile Wallet</em></a></li></ul></div>
+    <div class="h-cap rise" id="h-cap" aria-live="polite"><span class="mn" id="cap-n">01 / 06</span><b id="cap-name"></b><span class="mn dimm" id="cap-cat"></span></div>
     <p class="h-hint mn rise"><span>Scroll &darr;</span></p>
     <h1 class="wordmark" id="wordmark" aria-label="Mudia Imasuen, filmmaker and designer based in Kaduna"><span class="wm" aria-hidden="true"><i>m</i><i>u</i><i>d</i><i>i</i><i>a</i></span></h1>
   </section>
@@ -1612,19 +1733,19 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
   <section class="stmt" id="about" aria-label="About">
     <p class="mn dimm">[ About ]</p>
     <p class="stmt-t" id="stmt-t"><span class="w">Mudia</span> <span class="w">Imasuen</span> <span class="w">is</span> <span class="w">a</span> <span class="w"><span class="em">filmmaker</span></span> <span class="w">and</span> <span class="w"><span class="em">designer</span></span> <span class="w">based</span> <span class="w">in</span> <span class="w">Kaduna,</span> <span class="w">Nigeria.</span> <span class="w">He</span> <span class="w">designs</span> <span class="w">products</span> <span class="w">people</span> <span class="w">trust</span> <span class="w">with</span> <span class="w">their</span> <span class="w"><span class="em">money</span>,</span> <span class="w">their</span> <span class="w"><span class="em">learning</span></span> <span class="w">and</span> <span class="w">their</span> <span class="w"><span class="em">time</span>,</span> <span class="w">from</span> <span class="w">the</span> <span class="w">first</span> <span class="w">interview</span> <span class="w">to</span> <span class="w">the</span> <span class="w">last</span> <span class="w">pixel,</span> <span class="w">and</span> <span class="w">directs</span> <span class="w">AI</span> <span class="w">agents</span> <span class="w">to</span> <span class="w">build</span> <span class="w">them.</span></p>
-    <div class="stmt-f mn"><div><b class="tn">17</b><span>Projects in the archive</span></div><div><b class="tn">05</b><span>Full case studies</span></div><div><b>Fintech</b><span>Learning &middot; Film &middot; Print &middot; Brand</span></div></div>
+    <div class="stmt-f mn"><div><b class="tn">18</b><span>Projects in the archive</span></div><div><b class="tn">06</b><span>Full case studies</span></div><div><b>Fintech</b><span>AI &middot; Learning &middot; Film &middot; Print</span></div></div>
   </section>
 
   <section class="hx" id="work" aria-label="Selected work">
-    <div class="hx-pin"><div class="hx-head"><h2>Selected <em>work</em></h2><span class="mn dimm"><span id="hx-n">01</span> / 05</span></div>
-      <div class="hx-track" id="hx-track"><a class="card c0" href="/kaykav-lms" data-cur="Open"><div class="card-m"><canvas class="kk-cover" width="1024" height="1200" aria-hidden="true"></canvas></div><div class="card-t"><span class="mn">Case 01</span><h3>KayKav LMS</h3><span class="mn dimm">EdTech · Learning Platform</span></div></a><a class="card c1" href="/film-school" data-cur="Open"><div class="card-m"><img src="img/fcsa/site-hero.webp" alt="" loading="lazy" style="background:#000"></div><div class="card-t"><span class="mn">Case 02</span><h3>Film &amp; Content School</h3><span class="mn dimm">Education · Website, App &amp; Recaps</span></div></a><a class="card c2" href="/printivo" data-cur="Open"><div class="card-m"><img src="img/pv-hero.webp" alt="" loading="lazy" style="background:#ebdcc6"></div><div class="card-t"><span class="mn">Case 03</span><h3>Printivo</h3><span class="mn dimm">E-commerce · Web-to-Print</span></div></a><a class="card c3" href="/speedy-transfer" data-cur="Open"><div class="card-m"><img src="img/st-hero.webp" alt="" loading="lazy" style="background:#ebdcc6"></div><div class="card-t"><span class="mn">Case 04</span><h3>Speedy Transfer</h3><span class="mn dimm">Fintech · Remittance App</span></div></a><a class="card c0" href="/gova-pay" data-cur="Open"><div class="card-m"><img src="img/gp-hero.webp" alt="" loading="lazy" style="background:#886b5e"></div><div class="card-t"><span class="mn">Case 05</span><h3>Gova Pay</h3><span class="mn dimm">Fintech · Mobile Wallet</span></div></a><a class="card c-end" href="#contact"><div class="card-m end"><span>Your project<br>goes <em>here</em></span></div><div class="card-t"><span class="mn">Next</span><h3>Get in touch</h3></div></a></div>
+    <div class="hx-pin"><div class="hx-head"><h2>Selected <em>work</em></h2><span class="mn dimm"><span id="hx-n">01</span> / 06</span></div>
+      <div class="hx-track" id="hx-track"><a class="card c0" href="/kaykav-lms" data-cur="Open"><div class="card-m"><canvas class="kk-cover" width="1024" height="1200" aria-hidden="true"></canvas></div><div class="card-t"><span class="mn">Case 01</span><h3>KayKav LMS</h3><span class="mn dimm">EdTech · Learning Platform</span></div></a><a class="card c1" href="/film-school" data-cur="Open"><div class="card-m"><img src="img/fcsa/site-hero.webp" alt="" loading="lazy" style="background:#000"></div><div class="card-t"><span class="mn">Case 02</span><h3>Film &amp; Content School</h3><span class="mn dimm">Education · Website, App &amp; Recaps</span></div></a><a class="card c2" href="/legacy" data-cur="Open"><div class="card-m"><img src="img/legacy/cover.webp" alt="" loading="lazy" style="background:#0b0a09"></div><div class="card-t"><span class="mn">Case 03</span><h3>Legacy</h3><span class="mn dimm">AI · Voice-first Biographer</span></div></a><a class="card c3" href="/printivo" data-cur="Open"><div class="card-m"><img src="img/pv-hero.webp" alt="" loading="lazy" style="background:#ebdcc6"></div><div class="card-t"><span class="mn">Case 04</span><h3>Printivo</h3><span class="mn dimm">E-commerce · Web-to-Print</span></div></a><a class="card c0" href="/speedy-transfer" data-cur="Open"><div class="card-m"><img src="img/st-hero.webp" alt="" loading="lazy" style="background:#ebdcc6"></div><div class="card-t"><span class="mn">Case 05</span><h3>Speedy Transfer</h3><span class="mn dimm">Fintech · Remittance App</span></div></a><a class="card c1" href="/gova-pay" data-cur="Open"><div class="card-m"><img src="img/gp-hero.webp" alt="" loading="lazy" style="background:#886b5e"></div><div class="card-t"><span class="mn">Case 06</span><h3>Gova Pay</h3><span class="mn dimm">Fintech · Mobile Wallet</span></div></a><a class="card c-end" href="#contact"><div class="card-m end"><span>Your project<br>goes <em>here</em></span></div><div class="card-t"><span class="mn">Next</span><h3>Get in touch</h3></div></a></div>
       <i class="hx-prog"><i id="hx-prog"></i></i></div>
   </section>
 
   <section class="soon-mq" aria-label="Case studies in progress"><p class="mn dimm">[ In progress ]</p><div class="mq"><div class="mq-in"><span>Esoko</span><i>&#10022;</i><span>Traderex</span><i>&#10022;</i><span>WorkWise</span><i>&#10022;</i><span>TravelWahoo</span><i>&#10022;</i><span>eProd</span><i>&#10022;</i><span>Primer</span><i>&#10022;</i><span>Ebi</span><i>&#10022;</i><span>Farmspeak</span><i>&#10022;</i><span>Esoko</span><i>&#10022;</i><span>Traderex</span><i>&#10022;</i><span>WorkWise</span><i>&#10022;</i><span>TravelWahoo</span><i>&#10022;</i><span>eProd</span><i>&#10022;</i><span>Primer</span><i>&#10022;</i><span>Ebi</span><i>&#10022;</i><span>Farmspeak</span><i>&#10022;</i></div></div></section>
 
   <ul id="hx-sr" hidden></ul><div id="preview" hidden></div>
-  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}]</script>
+  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}]</script>
 </main>
 
 <!-- ============================== CASE 01 ============================== -->
@@ -2056,7 +2177,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
         </dl>
       </footer>
     </div>
-    <a class="next cs-next" href="/printivo"><span class="dim">Next project</span><b>Printivo &rarr;</b></a>
+    <a class="next cs-next" href="/legacy"><span class="dim">Next project</span><b>Legacy &rarr;</b></a>
   </article>
   <nav class="fc-rail" id="fc-rail" aria-label="Chapters, laid out as an edit timeline">
     <div class="fc-lanes" aria-hidden="true"><span>Website</span><span>Focus</span><span>Recaps</span></div>
@@ -2064,12 +2185,268 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
     <p class="fc-tc" aria-hidden="true"><b id="fc-tc">00:00:00:00</b><span id="fc-now">The brief</span></p>
   </nav>
 </main>
+<main data-view="legacy" class="cs-view lg-view" hidden>
+  <article class="cs lg frame" id="lg">
+    <header class="topbar">
+      <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
+      <div class="stack dim"><span>Project No. 03</span><span>2026</span></div>
+      <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
+      <a class="contact" href="#contact">Get in Touch</a>
+    </header>
+    <header class="cs-head">
+      <h1 class="cs-title lg-title">Legacy</h1>
+      <div class="cs-sub">
+        <p class="cs-lede">A voice-first app that turns conversations into a life story. You talk to a patient AI biographer, it asks the follow-up questions, and the conversations become stories, then a book that keeps growing. Made for people over fifty who don't like apps, first in Nigeria. I co-led it at KayKav Studios with Miracle Agada.</p>
+        <div class="cs-meta"><ul class="cs-tags" aria-label="Project type"><li>Product direction</li><li>UI design</li><li>Conversation design</li><li>AI</li></ul></div>
+      </div>
+    </header>
+    <figure class="cs-hero bleed"><div class="cs-plate dark flush"><img src="img/legacy/cover.webp" width="2400" height="1350" alt="Three Legacy screens on a warm dark backdrop: a conversation's stories, the home screen with unfinished stories, and a cream page of AI narration with a gold highlighted paragraph." data-zoom></div></figure>
+    <section class="glance" aria-labelledby="g-legacy"><div class="g-top"><h2 id="g-legacy">At a glance</h2><p>8 min read &middot; 9 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Most people carry decades of stories that never get written down. Memoirs are hard, recorders make hours nobody replays, and journaling apps assume typing.</p></li><li><span class="k">What I did</span><p>Set the product direction at KayKav Studios, designed the interface and the biographer's conversation, and co-led the build with Miracle Agada, who led engineering.</p></li><li><span class="k">The result</span><p>A voice-first app with testers on Android and iOS: talk to a patient AI biographer, and the conversations become stories and a book that keeps growing.</p></li></ol><div class="g-proof"><span class="k">Modelled cost per active user</span><b>$3.50</b><p>a month, giving a 71% margin at $12. From our cost model, not revenue.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>Co-lead: product, UI, conversation</dd></div><div><dt>Co-lead</dt><dd>Miracle Agada, engineering</dd></div><div><dt>Studio</dt><dd>KayKav Studios</dd></div><div><dt>Platforms</dt><dd>iOS and Android</dd></div></dl><nav class="g-jump" aria-label="Chapters"><span>Jump to a chapter</span><a href="#lg-c1" data-jump="lg-c1"><b>01</b>The idea</a><a href="#lg-c2" data-jump="lg-c2"><b>02</b>The problem</a><a href="#lg-c3" data-jump="lg-c3"><b>03</b>The audience</a><a href="#lg-c4" data-jump="lg-c4"><b>04</b>Conversation design</a><a href="#lg-c5" data-jump="lg-c5"><b>05</b>Decisions</a><a href="#lg-c6" data-jump="lg-c6"><b>06</b>The design</a><a href="#lg-c7" data-jump="lg-c7"><b>07</b>Lose nothing</a><a href="#lg-c8" data-jump="lg-c8"><b>08</b>The numbers</a><a href="#lg-c9" data-jump="lg-c9"><b>09</b>Where it stands</a></nav></div></section>
+    <div class="cs-body">
+
+      <section class="cs-ch" id="lg-c1" aria-labelledby="lg-h1">
+        <div class="cs-media">
+          <figure class="cs-plate paper flush"><img src="img/legacy/deck-02.webp" width="1856" height="1200" loading="lazy" alt="Deck slide: A Voice That Outlives You. Photographs survive. Documents survive. Voices don't." data-zoom></figure>
+          <div class="cs-pair">
+            <figure class="cs-plate paper flush"><img src="img/legacy/deck-05.webp" width="1856" height="1200" loading="lazy" alt="Deck slide: the customer journey as a loop. Entry, speak, reflect, preserve, read and listen, invited back." data-zoom></figure>
+            <figure class="cs-plate paper flush"><img src="img/legacy/deck-06.webp" width="1856" height="1200" loading="lazy" alt="Deck slide: how it works, from the apps to a live voice conversation, transcription, stories and the preserved archive." data-zoom></figure>
+          </div>
+          <p class="cs-cap">From the fourteen-slide MVP scope we wrote at KayKav Studios in July 2026, before any code.</p>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>01</span> The idea</p>
+          <h2 id="lg-h1">Photographs survive. Documents survive. Voices don't.</h2>
+          <p>Within a generation, most people can no longer recall how someone close to them sounded: the phrasing, the pauses, the way they told a story they had told a hundred times. Legacy is a record of the person who lived a life, in their own voice, kept for the people who come after.</p>
+          <p>We wrote the MVP as a short deck before anything was built: the idea, the principles, the loop, how it works and what success looks like. The loop mattered most. A line ends; a loop means a life keeps happening, so the app always gives you a reason to come back and talk.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="lg-c2" aria-labelledby="lg-h2">
+        <div class="cs-media">
+          <figure class="cs-plate paper lg-law">
+            <ul class="lg-nots" aria-label="What Legacy is not"><li>a journaling app</li><li>a note-taking app</li><li>a memoir editor</li><li>a voice recorder</li></ul>
+            <p class="lg-is">A conversational memory preservation platform. <b>Users speak. The AI listens. Stories emerge. A biography grows.</b></p>
+            <figcaption>Written down as product law early, because in this category scope creep is fatal.</figcaption>
+          </figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>02</span> The problem</p>
+          <h2 id="lg-h2">Everyone can talk. Nobody can outline.</h2>
+          <p>Most people carry decades of stories that never get written down, not because the stories don't matter, but because recording them is hard. Memoirs are lonely work. Voice recorders make hours of audio nobody replays. Journaling apps assume typing.</p>
+          <p>The insight that made it buildable: people can't write their life story, but they can answer a good question about it. So the app's job isn't to hand anyone a blank page. It is to ask better questions than they would ask themselves, and do the structuring out of sight.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="lg-c3" aria-labelledby="lg-h3">
+        <div class="cs-media">
+          <figure class="cs-plate dark lg-spec">
+            <dl>
+              <div><dt>They are not app-native</dt><dd>Minimal navigation. One main action per screen. No hidden gesture is ever the only way to do something.</dd></div>
+              <div><dt>Eyesight and grip vary</dt><dd>Large type, high contrast, generous tap targets, a layout that works on a tablet.</dd></div>
+              <div><dt>They worry about doing it wrong</dt><dd>Nothing destructive without a way back. No screen where you can't tell what is happening.</dd></div>
+              <div><dt>The subject is emotional</dt><dd>The biographer explores hard memories gently and never pressures. A biographer, not a therapist.</dd></div>
+            </dl>
+            <figcaption>The audience is the spec. Enforced in review: accessibility comes before looks.</figcaption>
+          </figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>03</span> The audience</p>
+          <h2 id="lg-h3">Designed for people who don't like apps</h2>
+          <p>The first users are adults over fifty saving their life experience, family stories and lessons, starting in Nigeria. That was the most constraining decision in the product, and we made it on purpose.</p>
+          <p>Someone who will talk for an hour about their first business won't write three paragraphs about it. So the interview is voice only, and organising the story becomes the machine's problem, not theirs.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="lg-c4" aria-labelledby="lg-h4">
+        <div class="cs-media">
+          <figure class="cs-plate paper lg-dig">
+            <p class="lg-said"><span>They say</span>&ldquo;I moved to Lagos when I was twenty-three.&rdquo;</p>
+            <div class="lg-q">
+              <p class="weak"><span>Extraction asks</span>&ldquo;What happened next?&rdquo;</p>
+              <p class="strong"><span>Excavation asks</span>&ldquo;What do you remember most about arriving in Lagos for the first time?&rdquo;</p>
+            </div>
+            <figcaption>Five kinds of follow-up, timeline, people, feeling, reflection and the senses, chosen by where the story is thin.</figcaption>
+          </figure>
+          <figure class="cs-plate dark lg-sil" aria-label="How the biographer treats silence">
+            <p class="lg-sil-h">Silence is never an error</p>
+            <ol class="lg-sil-bar">
+              <li style="--a:0;--b:30"><b>0&ndash;30s</b>It waits</li>
+              <li style="--a:30;--b:90"><b>30&ndash;90s</b>It stays silent</li>
+              <li style="--a:90;--b:120"><b>90&ndash;120s</b>A gentle check-in<q>Take your time. There's no rush.</q></li>
+              <li style="--a:120;--b:150"><b>120s+</b>It offers a way out<q>We can pause here and continue another time.</q></li>
+            </ol>
+            <figcaption>A voice agent tuned for speed would interrupt at four seconds. Someone remembering their father needs room.</figcaption>
+          </figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>04</span> Conversation design</p>
+          <h2 id="lg-h4">The conversation is the product</h2>
+          <p>The biographer's job isn't to extract information. It is to dig up memory, and the difference shows in the follow-up questions. I designed the questions, the persona and the pauses: warm, curious, patient, never clinical or pushy, and impossible to argue into being something else.</p>
+          <p>Every story is checked for an ending. An unfinished one waits for next time, so a session can open with &ldquo;Last time we spoke about your first business, but I don't think we finished that story.&rdquo; There are always three choices: continue, mark it complete, or ignore it. One boundary is written in as law: the biographer preserves, it does not do therapy.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="lg-c5" aria-labelledby="lg-h5">
+        <div class="cs-media">
+          <figure class="cs-plate dark lg-periods">
+            <div class="lg-sees"><p class="lg-k">What the person sees</p><ol><li>Early Years</li><li>Building My Life</li><li>Life Reflections</li></ol></div>
+            <div class="lg-thinks"><p class="lg-k">What the model thinks</p>
+              <ul><li style="--c:.92">family <i>0.92</i></li><li style="--c:.87">business <i>0.87</i></li><li style="--c:.81">faith <i>0.81</i></li><li style="--c:.74">marriage <i>0.74</i></li><li style="--c:.63">military service <i>0.63</i></li><li style="--c:.58">entrepreneurship <i>0.58</i></li></ul></div>
+            <figcaption>If the model drifts or gets one wrong, the person's map of their own life doesn't move. That stability is the product.</figcaption>
+          </figure>
+          <div class="cs-pair">
+            <figure class="cs-plate dark tight lg-ph"><img src="img/legacy/s02-home-a.webp" width="786" height="2356" loading="lazy" alt="The home screen: unfinished stories at the top, latest stories below, and a gold Share a memory button." data-zoom><figcaption>Home: one card per conversation, one gold action.</figcaption></figure>
+            <figure class="cs-plate dark tight lg-ph"><img src="img/legacy/s05-vault-b.webp" width="786" height="3236" loading="lazy" alt="The Story Vault: cream story cards grouped by conversation." data-zoom><figcaption>The vault, grouped the way people remember.</figcaption></figure>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>05</span> Decisions</p>
+          <h2 id="lg-h5">Shaped around how memory works, not how the database does</h2>
+          <ul>
+            <li><strong>One card per conversation.</strong> The first home screen showed one card per story. A fifteen-minute talk made five to nine, and older testers opened the app to nine cards and asked what they had done wrong. They remember &ldquo;the time I talked about Lagos&rdquo;, so that is the card.</li>
+            <li><strong>Story minutes, never tokens.</strong> People understand time. The one number they see is minutes left.</li>
+            <li><strong>Narration when asked for.</strong> Reading every story aloud up front would cost money on stories nobody plays, so it is made on request and kept.</li>
+            <li><strong>Your voice is yours.</strong> The original recording can be downloaded any time. The AI narration is a service, for listening only.</li>
+            <li><strong>Life periods in plain words.</strong> The AI sorts stories into topics, which helps the model, but the person only ever sees three fixed periods of their life.</li>
+          </ul>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="lg-c6" aria-labelledby="lg-h6">
+        <div class="cs-media">
+          <figure class="lg-tape" id="lg-tape" aria-label="The audio player: drag the tape to move through a recording">
+            <div class="lg-tape-top"><p><span>Original recording</span>The first shop in Kano</p><button type="button" class="lg-tape-play" id="lg-tape-play" aria-label="Play">&#9654;</button></div>
+            <div class="lg-tape-win" id="lg-tape-win" tabindex="0" role="slider" aria-label="Position in the recording" aria-valuemin="0" aria-valuemax="907" aria-valuenow="161" aria-valuetext="2 minutes 41 seconds">
+              <canvas id="lg-tape-c" aria-hidden="true"></canvas><i class="lg-tape-head" aria-hidden="true"></i>
+            </div>
+            <div class="lg-tape-foot"><b id="lg-tape-t">02:41</b><span>Drag the tape, or use the arrow keys</span><b>15:07</b></div>
+            <figcaption>The tape moves past a still red marker instead of a marker crawling across the sound. Dragging it is a physical idea older users understand without being told.</figcaption>
+          </figure>
+          <ul class="lg-strip" aria-label="Legacy screens">
+            <li><img src="img/legacy/s01-user-speaking.webp" width="786" height="1802" loading="lazy" alt="The conversation screen: Guide is listening, the words appearing as they are spoken, and two large buttons, Mute and End." data-zoom><b>Conversation</b><span>Voice only, two big buttons.</span></li>
+            <li><img src="img/legacy/s07-story-detail-b.webp" width="786" height="2516" loading="lazy" alt="One conversation: the AI narrative, the original recording, the stories extracted from it and exports." data-zoom><b>One conversation</b><span>Narrative, recording, stories, exports.</span></li>
+            <li><img src="img/legacy/s12-read-ai-a.webp" width="786" height="1920" loading="lazy" alt="The AI narrative on a cream page with a text size control." data-zoom><b>Read</b><span>A cream page, text size you choose.</span></li>
+            <li><img src="img/legacy/s13-read-ai-b.webp" width="786" height="1920" loading="lazy" alt="Listening while reading: the paragraph being read is highlighted in gold, with the tape player docked below." data-zoom><b>Listen while reading</b><span>The line being read glows gold.</span></li>
+            <li><img src="img/legacy/s15-listen-original.webp" width="786" height="1920" loading="lazy" alt="The original recording in a pull-up drawer, with skip 15 seconds either way." data-zoom><b>The original voice</b><span>Skip 15 seconds, or drag the tape.</span></li>
+            <li><img src="img/legacy/s16-edit-original.webp" width="786" height="1920" loading="lazy" alt="Editing the transcript like marking up a page, with a floating Save Edits button." data-zoom><b>Edit</b><span>Marking up a page, not a form.</span></li>
+            <li><img src="img/legacy/s20-update-modal.webp" width="786" height="1920" loading="lazy" alt="A dialog asking whether to update the stories after an edit, and saying it may take a minute." data-zoom><b>Ask before rebuilding</b><span>Edits never quietly reshuffle a book.</span></li>
+            <li><img src="img/legacy/s21-profile.webp" width="786" height="2966" loading="lazy" alt="Profile: story minutes as a progress bar, a choice of narrator voice, and recently deleted stories." data-zoom><b>Profile</b><span>Minutes left, narrator voice, undo.</span></li>
+          </ul>
+          <p class="cs-cap">Scroll the strip sideways. Every screen is from the Legacy designs.</p>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>06</span> The design</p>
+          <h2 id="lg-h6">Something you'd trust with your grandmother's voice</h2>
+          <p>The first working build proved the pipeline and nothing more: stock components, stock icons, flat white screens. It didn't feel like a place to keep someone's voice. I redesigned every screen against one system: near-black backdrops, cream paper pages, and a single gold action.</p>
+          <p>The piece I like most is the player. The recording runs past a fixed red line like tape past a head, so moving through it is something you do with your hand. Around it is the quiet work that makes an app feel finished: text you can enlarge, a real minutes bar, skip-15 everywhere audio plays, and My Book, which turns real pages and highlights each paragraph as it is read aloud.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="lg-c7" aria-labelledby="lg-h7">
+        <div class="cs-media">
+          <figure class="cs-plate dark lg-swap">
+            <ol>
+              <li><b>Staged</b>New stories are written beside the old ones, tagged with the run that made them.</li>
+              <li><b>Untouched</b>The stories you can see stay exactly where they are while the new ones are made.</li>
+              <li><b>Promoted</b>The new set is checked before it replaces the old one.</li>
+              <li><b>Swept</b>Only then are the old stories removed. Never before.</li>
+            </ol>
+            <figcaption>Rebuilding stories after an edit. A crash at any step leaves duplicates you can recover, never missing memories.</figcaption>
+          </figure>
+          <figure class="cs-plate paper lg-survive">
+            <table>
+              <thead><tr><th scope="col">If this fails</th><th scope="col">This survives</th></tr></thead>
+              <tbody>
+                <tr><td>Transcription</td><td>The conversation and the original recording</td></tr>
+                <tr><td>Story extraction</td><td>The transcript</td></tr>
+                <tr><td>The written narrative</td><td>The stories and the transcript</td></tr>
+                <tr><td>Narration</td><td>Everything, still readable</td></tr>
+                <tr><td>The network</td><td>The audio, saved on the phone and sent again</td></tr>
+              </tbody>
+            </table>
+            <figcaption>The rule underneath: the recording survives every failure in the chain.</figcaption>
+          </figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>07</span> Lose nothing</p>
+          <h2 id="lg-h7">The recordings may be the last of someone's voice</h2>
+          <p>Losing a person's data here is harm that can't be undone, so that set the bar. The original recording can never be changed. Everything else, the stories, the narrative, the book, is made from it and can be made again.</p>
+          <p>Miracle Agada led the engineering: Flutter on iOS and Android, Cloud Functions behind every create and delete, 206 backend tests written first, and no path from the app that can delete a memory. Each AI step uses the cheapest model that does the job well, and the expensive one is kept for the text people read as their book.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="lg-c8" aria-labelledby="lg-h8">
+        <div class="cs-media">
+          <figure class="cs-plate dark lg-cost">
+            <p class="lg-cost-total"><b>~$3.50</b><span>per active user a month, modelled at ten fifteen-minute conversations</span></p>
+            <ul>
+              <li style="--lo:.9;--hi:.9">Speech to text<i>$0.90</i></li>
+              <li style="--lo:.5;--hi:1.5">Narrative writing<i>$0.50&ndash;1.50</i></li>
+              <li style="--lo:.3;--hi:.8">Story extraction<i>$0.30&ndash;0.80</i></li>
+              <li style="--lo:.2;--hi:1">Biography updates<i>$0.20&ndash;1.00</i></li>
+              <li style="--lo:.2;--hi:.5">The live conversation<i>$0.20&ndash;0.50</i></li>
+              <li style="--lo:.1;--hi:.5">Narration, on request<i>$0.10&ndash;0.50</i></li>
+              <li style="--lo:.1;--hi:1">Hosting and storage<i>$0.10&ndash;1.00</i></li>
+            </ul>
+            <div class="lg-prices"><p><b>$9</b>61% margin</p><p class="on"><b>$12</b>71% margin</p><p><b>$15</b>77% margin</p></div>
+            <figcaption>From our cost model, estimated from usage events. Not revenue, and not yet checked against real spend.</figcaption>
+          </figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>08</span> The numbers</p>
+          <h2 id="lg-h8">A cost model before a pricing page</h2>
+          <p>Every conversation costs money, so we priced the product from the cost of a user, not the other way round. Every AI action logs what it cost, the book is updated a section at a time instead of rewritten, and spend alerts slow the expensive steps down before a budget runs out.</p>
+          <p>Pricing is regional: &#8358;7,500 to &#8358;12,500 a month in Nigeria and $9 to $15 elsewhere, because a global price copied into an emerging market is a ceiling, not a strategy. The free tier is 60 story minutes a month, enough to feel what it does.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="lg-c9" aria-labelledby="lg-h9">
+        <div class="cs-media">
+          <figure class="cs-plate dark lg-lang">
+            <div class="lg-lang-n"><p><b>70</b>languages it understands</p><p><b>24</b>languages it speaks back</p></div>
+            <p class="lg-lang-miss">Not yet able to answer in <span>Yor&ugrave;b&aacute;</span> <span>Igbo</span> <span>Hausa</span></p>
+            <figcaption>Found in testing, not assumed from documentation. For a Nigeria-first product, that is half a conversation.</figcaption>
+          </figure>
+          <figure class="cs-plate paper lg-ship">
+            <p class="lg-k">Working today</p>
+            <ul>
+              <li>The full voice conversation with the biographer, including interrupting it</li>
+              <li>Transcript, stories, topics, narrative and biography, all automatic</li>
+              <li>Story vault, story pages and transcript editing that rebuilds safely</li>
+              <li>Narration on request, with the tape player and paragraph highlighting</li>
+              <li>My Book with real pages, and PDF export</li>
+              <li>Story minutes with a live progress bar</li>
+            </ul>
+            <figcaption>Left for after the MVP, on purpose: voice cloning, family plans, shared archives, payments and a web app.</figcaption>
+          </figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>09</span> Where it stands</p>
+          <h2 id="lg-h9">With testers, and honest about language</h2>
+          <p>Android is with testers through Firebase App Distribution, and iOS is on TestFlight. The first market raised the obvious question: can the biographer speak Yor&ugrave;b&aacute;, Igbo or Hausa?</p>
+          <p>Testing showed the live voice model understands seventy languages but speaks back in only twenty-four, and none of the three. So English comes first, and the roadmap says exactly why instead of &ldquo;multilingual, coming soon&rdquo;. Language is already stored on every user and every recording, ready for the day the voice layer can answer.</p>
+          <p class="lg-close">A life doesn't stop being interesting. Legacy is built to keep listening, so that when the voice is gone, it isn't.</p>
+        </div></div>
+      </section>
+
+      <footer class="cs-credits"><dl>
+        <div><dt>Studio</dt><dd>KayKav Studios, with Multimudia and Clan Yujo</dd></div>
+        <div><dt>My role</dt><dd>Co-lead: product direction, UI design, conversation design</dd></div>
+        <div><dt>Co-lead</dt><dd>Miracle Agada, who led the engineering</dd></div>
+        <div><dt>Platforms</dt><dd>iOS and Android, built in Flutter</dd></div>
+        <div><dt>Status</dt><dd>With testers on Android and TestFlight</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl></footer>
+    </div>
+    <a class="next cs-next" href="/printivo"><span class="dim">Next project</span><b>Printivo &rarr;</b></a>
+  </article>
+</main>
 
 <main data-view="printivo" class="pc-view" hidden>
   <article class="pc" id="pc">
     <header class="topbar frame pc-topbar">
       <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
-      <div class="stack dim"><span>Project No. 03</span><span>E-commerce</span></div>
+      <div class="stack dim"><span>Project No. 04</span><span>E-commerce</span></div>
       <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
       <a class="contact" href="#contact">Get in Touch</a>
     </header>
@@ -2285,7 +2662,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
   <article class="cs frame" id="st">
     <header class="topbar">
       <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
-      <div class="stack dim"><span>Project No. 04</span><span>Fintech</span></div>
+      <div class="stack dim"><span>Project No. 05</span><span>Fintech</span></div>
       <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
       <a class="contact" href="#contact">Get in Touch</a>
     </header>
@@ -2420,7 +2797,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
   <article class="cs frame" id="gp">
     <header class="topbar">
       <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
-      <div class="stack dim"><span>Project No. 05</span><span>Fintech</span></div>
+      <div class="stack dim"><span>Project No. 06</span><span>Fintech</span></div>
       <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
       <a class="contact" href="#contact">Get in Touch</a>
     </header>
@@ -3682,5 +4059,55 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
     }
     function later() { (window.requestIdleCallback || setTimeout)(run, { timeout: 3000 }); }
     if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+  })();
+
+  /* Legacy: the tape player. The waveform moves past a fixed red head; drag it, use the keys, or press play. */
+  (function () {
+    var win = document.getElementById('lg-tape-win'); if (!win) return;
+    var cv = document.getElementById('lg-tape-c'), ctx = cv.getContext('2d'), tEl = document.getElementById('lg-tape-t'), play = document.getElementById('lg-tape-play');
+    var TOTAL = 907, t = 161, PX = 9, dpr = 1, playing = false, last = 0, raf = 0, drag = null;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* a speaking voice: phrases of louder bars, with real pauses between them */
+    var N = TOTAL * 3, amp = new Float32Array(N), seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < N; ) {
+      var phrase = 8 + Math.floor(rnd() * 40), pause = rnd() < .25 ? 6 + Math.floor(rnd() * 18) : 1 + Math.floor(rnd() * 3), base = .35 + rnd() * .5;
+      for (var k = 0; k < phrase && i < N; k++, i++) amp[i] = Math.max(.06, Math.min(1, base * (.45 + rnd() * .75) * Math.sin(Math.PI * (k + .5) / phrase) + .08));
+      for (k = 0; k < pause && i < N; k++, i++) amp[i] = .03 + rnd() * .03;
+    }
+    function fmt(s) { s = Math.max(0, Math.round(s)); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2); }
+    function size() { var r = win.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(); }
+    function draw() {
+      var w = cv.width / dpr, h = cv.height / dpr;
+      ctx.clearRect(0, 0, w, h);
+      var mid = h * .52, cx = w / 2, bar = PX / 3; /* three bars per second */
+      var first = Math.floor((t * 3) - cx / bar) - 1, lastI = Math.ceil((t * 3) + cx / bar) + 1;
+      for (var j = Math.max(0, first); j < Math.min(N, lastI); j++) {
+        var x = cx + (j - t * 3) * bar, a = amp[j] * (h * .36);
+        ctx.fillStyle = j / 3 < t ? '#f8c878' : 'rgba(243,236,223,.55)';
+        ctx.fillRect(Math.round(x), mid - a, Math.max(1, bar - 1.4), a * 2);
+      }
+      /* second ticks along the bottom */
+      ctx.fillStyle = 'rgba(243,236,223,.28)';
+      for (var s = Math.floor(t - cx / PX); s < t + cx / PX; s++) { if (s < 0 || s > TOTAL) continue; var xx = cx + (s - t) * PX; ctx.fillRect(Math.round(xx), h - (s % 10 ? 6 : 12), 1, s % 10 ? 6 : 12); }
+      tEl.textContent = fmt(t); win.setAttribute('aria-valuenow', Math.round(t)); win.setAttribute('aria-valuetext', Math.floor(t / 60) + ' minutes ' + Math.round(t % 60) + ' seconds');
+    }
+    function set(v) { t = Math.max(0, Math.min(TOTAL, v)); draw(); }
+    function loop(ts) { if (!playing) return; if (last) set(t + (ts - last) / 1000); last = ts; if (t >= TOTAL) stop(); else raf = requestAnimationFrame(loop); }
+    function start() { if (playing) return; playing = true; last = 0; play.classList.add('on'); play.setAttribute('aria-label', 'Pause'); raf = requestAnimationFrame(loop); }
+    function stop() { playing = false; cancelAnimationFrame(raf); play.classList.remove('on'); play.setAttribute('aria-label', 'Play'); }
+    play.addEventListener('click', function () { playing ? stop() : start(); });
+    win.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, t: t, was: playing }; stop(); win.setPointerCapture(e.pointerId); });
+    win.addEventListener('pointermove', function (e) { if (drag) set(drag.t - (e.clientX - drag.x) / PX); });
+    function up() { if (drag && drag.was) start(); drag = null; }
+    win.addEventListener('pointerup', up); win.addEventListener('pointercancel', up);
+    win.addEventListener('keydown', function (e) {
+      var d = { ArrowLeft: -15, ArrowRight: 15, Home: -1e9, End: 1e9 }[e.key];
+      if (d !== undefined) { e.preventDefault(); set(t + d); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); playing ? stop() : start(); }
+    });
+    window.addEventListener('resize', size);
+    /* starts rolling on its own when it comes into view, unless motion is reduced */
+    new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { size(); if (!reduce && !drag) start(); } else stop(); }); }, { threshold: .6 }).observe(win);
+    size();
   })();
 </script>
