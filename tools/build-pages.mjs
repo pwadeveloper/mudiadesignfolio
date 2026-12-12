@@ -10,8 +10,6 @@ const PAGES = [
   { slug: 'film-school', title: 'The Film & Content School Africa', desc: 'Case study: the website, Focus, a free screenwriting app, and the recap and post system for a twelve-week film school in Kaduna.' },
   { slug: 'printivo', title: 'Printivo', desc: 'Case study: redesigning Nigeria’s first web-to-print platform. Bounce rate down to 10.72% and monthly users up 80% after launch.' },
   { slug: 'speedy-transfer', title: 'Speedy Transfer', desc: 'Case study: a remittance app that makes sending money home to Nigeria as easy as paying for coffee, designed in three weeks.' },
-  { slug: 'invoice-by-bloc', title: 'Invoice, by Bloc', desc: 'Case study: invoice financing that lets contractors fund the goods a contract needs, with a contractor platform and an admin platform.' },
-  { slug: 'baiya', title: 'Baiya', desc: 'Case study: three platforms for Nigeria-to-China payments, so traders can pay suppliers without middlemen. Delivered in four weeks.' },
 ];
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const meta = (p) => `<!--meta-->

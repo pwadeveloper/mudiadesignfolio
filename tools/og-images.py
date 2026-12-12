@@ -9,8 +9,6 @@ CASES = [
   ('film-school', 'The Film <i>&amp;</i><br>Content School<br>Africa', 'Website &middot; Focus &middot; Recaps', '#0d0d0c', '#f1f0ea', '#fce94f', 'Delight', 700, 'img/fcsa/site-track-film.webp', '#000', 'cover'),
   ('printivo', 'Printivo', 'Web-to-print redesign &middot; Bounce rate 10.72%', '#fffaf2', '#1d2333', '#e2655b', 'DM Serif Display', 400, 'img/pv-hero.webp', '#ebdcc6', 'cover'),
   ('speedy-transfer', 'Speedy<br>Transfer', 'Remittance app &middot; 3 weeks', '#fbeee6', '#1c2a2e', '#2c6a74', 'Encode Sans', 700, 'img/st-hero.webp', '#ebdcc6', 'cover'),
-  ('invoice-by-bloc', 'Invoice,<br>by Bloc', 'Invoice financing &middot; 2 platforms', '#f4ecdf', '#1d201e', '#00875a', 'Inter', 600, 'img/ib-hero.webp', '#ebdcc6', 'cover'),
-  ('baiya', 'Baiya', 'Nigeria-to-China payments &middot; 4 weeks', '#eef2f1', '#18221f', '#1f3a34', 'Delight', 600, 'img/by-hero.webp', '#ebdcc6', 'cover'),
 ]
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Encode+Sans:wght@700&family=Inter:wght@600&family=Playfair+Display:ital@1&display=swap"><style>@font-face{font-family:Delight;src:url(%sfonts/delight.woff2) format("woff2");font-weight:100 900}</style>' % B
 def card(c):
@@ -29,7 +27,7 @@ HOME = FONTS + '''<style>*{margin:0}body{width:1200px;height:630px;background:#0
 .t{position:absolute;left:60px;top:54px;font-size:22px;font-weight:500;letter-spacing:.04em}
 .w{position:absolute;left:44px;right:44px;bottom:28px;font-weight:300;font-size:330px;line-height:.8;letter-spacing:-.06em}
 .d{position:absolute;right:60px;top:54px;text-align:right;font-size:20px;line-height:1.4;opacity:.85}</style>
-<div class="g"></div><p class="t">[ Filmmaker &amp; designer ]</p><p class="d">Kaduna, Nigeria<br>6 case studies</p><p class="w">mudia</p>'''
+<div class="g"></div><p class="t">[ Filmmaker &amp; designer ]</p><p class="d">Kaduna, Nigeria<br>4 case studies</p><p class="w">mudia</p>'''
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 1200, 'height': 630}); await pg.goto(B + 'og/home.jpg')
