@@ -1,0 +1,49 @@
+// Builds the deployable site into dist/ (Vercel runs this, see vercel.json).
+// index.html is the whole site. Each case study also gets its own copy at
+// /<slug> with its own title, description and sharing image, so a link to
+// /printivo previews as Printivo in a chat or a post. Nothing else differs.
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
+
+const SITE = 'https://mudiadesignfolio.vercel.app';
+const PAGES = [
+  { slug: 'kaykav-lms', title: 'KayKav Academy', desc: 'Case study: the learning platform for my school for creatives. Courses paid for in naira, video behind a real lock, quizzes and certificates anyone can check.' },
+  { slug: 'film-school', title: 'The Film & Content School Africa', desc: 'Case study: the website, Focus, a free screenwriting app, and the recap and post system for a twelve-week film school in Kaduna.' },
+  { slug: 'printivo', title: 'Printivo', desc: 'Case study: redesigning Nigeria’s first web-to-print platform. Bounce rate down to 10.72% and monthly users up 80% after launch.' },
+  { slug: 'speedy-transfer', title: 'Speedy Transfer', desc: 'Case study: a remittance app that makes sending money home to Nigeria as easy as paying for coffee, designed in three weeks.' },
+  { slug: 'invoice-by-bloc', title: 'Invoice, by Bloc', desc: 'Case study: invoice financing that lets contractors fund the goods a contract needs, with a contractor platform and an admin platform.' },
+  { slug: 'baiya', title: 'Baiya', desc: 'Case study: three platforms for Nigeria-to-China payments, so traders can pay suppliers without middlemen. Delivered in four weeks.' },
+];
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const meta = (p) => `<!--meta-->
+<meta name="description" content="${esc(p.desc)}">
+<link rel="canonical" href="${SITE}/${p.slug}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mudia Imasuen">
+<meta property="og:title" content="${esc(p.title)} · Mudia Imasuen">
+<meta property="og:description" content="${esc(p.desc)}">
+<meta property="og:url" content="${SITE}/${p.slug}">
+<meta property="og:image" content="${SITE}/og/${p.slug}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(p.title)}, a case study by Mudia Imasuen">
+<meta name="twitter:card" content="summary_large_image">
+<!--/meta-->`;
+
+const src = readFileSync('index.html', 'utf8');
+if (!/<!--meta-->[\s\S]*?<!--\/meta-->/.test(src)) throw new Error('index.html has no <!--meta--> block');
+rmSync('dist', { recursive: true, force: true });
+mkdirSync('dist');
+writeFileSync('dist/index.html', src);
+// a removed or mistyped address shows the home page rather than a bare error
+writeFileSync('dist/404.html', src.replace('<link rel="canonical" href="' + SITE + '/">', ''));
+for (const p of PAGES) {
+  if (!src.includes(`data-view="${p.slug}"`)) throw new Error('no view for ' + p.slug);
+  const out = src
+    .replace(/<!--meta-->[\s\S]*?<!--\/meta-->/, meta(p))
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)} · Mudia Imasuen</title>`);
+  writeFileSync(`dist/${p.slug}.html`, out);
+}
+for (const d of ['img', 'kk', 'fonts', 'og', 'kaykav-academy-logo.svg', 'template.html']) {
+  if (existsSync(d)) cpSync(d, `dist/${d}`, { recursive: true });
+}
+console.log('built', PAGES.length + 1, 'pages into dist/');
