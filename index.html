@@ -927,7 +927,9 @@ main[data-view="home"] em, .fin em { font-family: var(--iserif); font-style: ita
 @keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-4%); } 60% { transform: translate(-2%,3%); } 80% { transform: translate(3%,1%); } 100% { transform: translate(0,0); } }
 
 .loader { position: fixed; inset: 0; z-index: 60; background: #000; display: flex; flex-direction: column; justify-content: space-between; padding: 22px var(--px); transition: transform 1.1s cubic-bezier(.76,0,.24,1); }
-.loader.done { transform: translateY(-101%); }
+.loader.done { transform: none; }
+.loader.gl-on { background: transparent; }
+.loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ld-row { display: flex; justify-content: space-between; gap: 16px; }
 .ld-n { font-weight: 200; font-size: clamp(120px, 30vw, 460px); line-height: .8; letter-spacing: -.06em; align-self: flex-end; color: #fff; }
 .ld-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; } .ld-bar i { display: block; height: 100%; width: 100%; background: var(--or); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
@@ -1843,7 +1845,131 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 
 <!-- ============================== HOME ============================== -->
 <main data-view="home">
-  <div class="loader" id="loader" aria-hidden="true"><div class="ld-row"><span class="mn">Mudia Imasuen&reg; &middot; Portfolio 2026</span><span class="mn">Loading work</span></div><b class="ld-n tn" id="ld-n">000</b><i class="ld-bar"><i id="ld-bar"></i></i></div>
+  <div class="loader" id="loader" aria-hidden="true"><canvas id="ld-c"></canvas></div>
+  <script>(function () {
+  /* Intro: an orange glitch, then the screen folds to a line and opens onto the site. Under two seconds.
+     three.js draws it; the textures are Higgsfield glitch frames; a 2D canvas stands in if three.js is slow. */
+  var el = document.getElementById('loader'); if (!el) return;
+  var L = window.__ld = { active: false, opened: false, fns: [], onOpen: function (f) { if (this.opened) f(); else this.fns.push(f); } };
+  var h = location.hash;
+  if (location.pathname !== '/' || (h && h !== '#work' && h !== '#contact') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.style.display = 'none'; return; }
+  L.active = true;
+  var T_OPEN = 1.22, T_END = 1.72, t0 = performance.now(), done = false, cv = document.getElementById('ld-c');
+  function open() { if (L.opened) return; L.opened = true; L.fns.forEach(function (f) { try { f(); } catch (e) {} }); L.fns = []; }
+  function finish() { if (done) return; done = true; open(); el.style.display = 'none'; }
+  L.t0 = t0; if (!window.__ldTest) setTimeout(finish, 2300); /* hard cap, whatever happens */
+  var imgs = ['img/glitch-a.webp', 'img/glitch-b.webp'].map(function (s) { var i = new Image(); i.src = s; return i; });
+  /* the wordmark, drawn once into a canvas */
+  var wc = document.createElement('canvas'), wA = 3.2;
+  function word() {
+    var F = 220, x = wc.getContext('2d'), f = '300 ' + F + 'px Delight, system-ui, sans-serif'; x.font = f;
+    var m = x.measureText('mudia'); wc.width = Math.ceil(m.width + F * .2); wc.height = Math.ceil(F * 1.15); wA = wc.width / wc.height;
+    x = wc.getContext('2d'); x.font = f; x.textAlign = 'center'; x.textBaseline = 'middle'; if ('letterSpacing' in x) x.letterSpacing = (-F * .05) + 'px';
+    x.fillStyle = '#fff'; x.fillText('mudia', wc.width / 2, wc.height * .54);
+  }
+  word();
+  function hash(n) { var s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }
+
+  function three() {
+    var T = window.THREE, R;
+    try { R = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: false, premultipliedAlpha: false }); } catch (e) { return false; }
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); R.setClearColor(0x000000, 0);
+    var tx = imgs.map(function (i) { var t = new T.Texture(i); t.minFilter = T.LinearFilter; t.generateMipmaps = false; if (i.complete && i.naturalWidth) t.needsUpdate = true; else i.onload = function () { t.needsUpdate = true; }; return t; });
+    var wt = new T.CanvasTexture(wc); wt.minFilter = T.LinearFilter; wt.generateMipmaps = false;
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { word(); wt.needsUpdate = true; U.uWA.value = wA; });
+    var U = { uA: { value: tx[0] }, uB: { value: tx[1] }, uW: { value: wt }, uT: { value: 0 }, uR: { value: new T.Vector2(1, 1) }, uWA: { value: wA }, uG: { value: 1 }, uSq: { value: 1 }, uOp: { value: 0 }, uIn: { value: 0 }, uWd: { value: 0 } };
+    var mat = new T.ShaderMaterial({ uniforms: U, transparent: true, depthTest: false,
+      vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+      fragmentShader: [
+        'precision highp float; varying vec2 v; uniform sampler2D uA, uB, uW; uniform float uT, uWA, uG, uSq, uOp, uIn, uWd; uniform vec2 uR;',
+        'float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+        'vec2 cover(vec2 p){ float s = uR.x / uR.y, ta = 1.787; vec2 q = p - .5; if (s > ta) q.y *= ta / s; else q.x *= s / ta; return q + .5; }',
+        'void main(){',
+        '  vec2 uv = v; float d = abs(v.y - .5);',
+        /* the fold: the picture squashes to a line about the centre */
+        '  uv.y = .5 + (v.y - .5) / max(uSq, .002);',
+        '  float inside = step(abs(uv.y - .5), .5);',
+        '  float tk = floor(uT * 20.), rows = 18. + 46. * h(vec2(tk, 1.)), row = floor(uv.y * rows), r = h(vec2(row, tk));',
+        '  float g = uG; uv.x += (r - .5) * step(1. - g * .55, r) * .3 * g;',
+        '  uv.x += sin(uv.y * 90. + uT * 40.) * .004 * g;',
+        '  float ca = .006 + .045 * g * h(vec2(tk, 3.));',
+        '  vec2 c = cover(uv); float sw = step(.5, h(vec2(floor(uT * 9.), 7.)));',
+        '  vec3 a = texture2D(uA, c).rgb; a += vec3(.91, .31, .01) * max(texture2D(uA, c + vec2(ca, 0.)).r - a.r, 0.) * 1.4;',
+        '  vec3 b = texture2D(uB, c).rgb; b += vec3(.91, .31, .01) * max(texture2D(uB, c + vec2(ca, 0.)).r - b.r, 0.) * 1.4;',
+        '  vec3 col = mix(a, b, sw) * uIn;',
+        /* the name, with its own tears */
+        '  float hf = (uR.x < uR.y ? .84 : .62) * (uR.x / uR.y) / uWA; if (hf > .42) hf = .42; float wf = hf * uWA * uR.y / uR.x;',
+        '  vec2 w = vec2((uv.x - .5) / wf + .5, (uv.y - .5) / hf + .5); w.x += (h(vec2(floor(w.y * 14.), tk)) - .5) * .12 * g * step(.6, h(vec2(tk, 9.)));',
+        '  float wm = step(0., w.x) * step(w.x, 1.) * step(0., w.y) * step(w.y, 1.);',
+        '  float wr = texture2D(uW, w + vec2(ca * 1.6, 0.)).a, wg = texture2D(uW, w).a, wb = texture2D(uW, w - vec2(ca * 1.6, 0.)).a;',
+        '  vec3 wc = (vec3(1., .95, .9) * wg + vec3(.91, .31, .01) * max(wr - wg, 0.) * 2.2 + vec3(.85, .62, .4) * max(wb - wg, 0.) * 1.4) * wm * uWd;',
+        '  col = col * (1. - max(wg, max(wr, wb)) * wm * uWd * .85) + wc;',
+        '  col *= .82 + .18 * sin(v.y * uR.y * 1.6);',
+        '  col += (h(v * uR + uT * 60.) - .5) * .08;',
+        '  col *= inside;',
+        /* the line the picture folds into */
+        '  float line = exp(-d * uR.y / (2. + 30. * (1. - uSq))) * smoothstep(.98, .2, uSq) * (1. - uOp);',
+        '  col += vec3(1., .42, .06) * line * 1.6;',
+        /* the opening: black parts from the line outwards, with a glowing edge */
+        '  float e = uOp * .52, a2 = 1. - step(d, e);',
+        '  float edge = exp(-abs(d - e) * uR.y * .08) * step(.001, uOp) * (1. - uOp);',
+        '  gl_FragColor = vec4(col * a2 + vec3(.91, .31, .01) * edge * 1.3, max(a2, edge));',
+        '}'].join('\n') });
+    var scene = new T.Scene(), cam = new T.Camera(); scene.add(new T.Mesh(new T.PlaneGeometry(2, 2), mat));
+    function size() { var w = window.innerWidth, hh = window.innerHeight; R.setSize(w, hh, false); U.uR.value.set(w, hh); }
+    size(); window.addEventListener('resize', size);
+    el.classList.add('gl-on');
+    (function frame() {
+      if (done) { R.dispose(); return; }
+      var t = (performance.now() - t0) / 1000; U.uT.value = t;
+      var st = state(t); U.uIn.value = st.in; U.uG.value = st.g; U.uSq.value = st.sq; U.uOp.value = st.op; U.uWd.value = st.wd;
+      if (t > T_OPEN) open(); if (t > T_END) { finish(); return; }
+      R.render(scene, cam); requestAnimationFrame(frame);
+    })();
+    return true;
+  }
+  /* one timeline for both renderers */
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function state(t) {
+    var burst = hash(Math.floor(t * 14)) > .55 ? 1 : .35;
+    return {
+      in: ease(t / .12),
+      g: t < 1 ? (t < .18 ? 1 : burst) : 1 - ease((t - 1) / .2) * .6,
+      wd: ease((t - .22) / .1) * (hash(Math.floor(t * 24) + 3) > .12 ? 1 : 0),
+      sq: 1 - ease((t - .98) / .24) * .998,
+      op: ease((t - T_OPEN) / (T_END - T_OPEN - .04))
+    };
+  }
+  function flat() { /* 2D stand-in */
+    var x = cv.getContext('2d'); if (!x) { finish(); return; }
+    el.classList.add('gl-on');
+    (function frame() {
+      if (done) return;
+      var t = (performance.now() - t0) / 1000, W = cv.width = window.innerWidth, H = cv.height = window.innerHeight, st = state(t);
+      if (t > T_OPEN) open(); if (t > T_END) { finish(); return; }
+      x.clearRect(0, 0, W, H);
+      var e = st.op * H * .52, sq = Math.max(st.sq, .003), bandH = H * sq;
+      x.fillStyle = '#000'; x.fillRect(0, 0, W, H / 2 - e); x.fillRect(0, H / 2 + e, W, H / 2 - e);
+      if (st.op < .02) {
+        x.save(); x.beginPath(); x.rect(0, (H - bandH) / 2, W, bandH); x.clip(); x.globalAlpha = st.in;
+        var im = imgs[hash(Math.floor(t * 9) + 7) > .5 ? 1 : 0];
+        for (var i = 0; i < 18; i++) { var y = i * H / 18, s = (hash(i + Math.floor(t * 20) * 31) - .5) * W * .3 * st.g * (hash(i * 7 + Math.floor(t * 20)) > .6 ? 1 : 0); if (im.complete && im.naturalWidth) x.drawImage(im, 0, im.naturalHeight * i / 18, im.naturalWidth, im.naturalHeight / 18, s, (H / 2) + (y - H / 2) * sq, W, H / 18 * sq + 1); }
+        if (st.wd) { var ww = Math.min(W * (W < H ? .84 : .62), H * .42 * wA); x.globalAlpha = 1; x.drawImage(wc, (W - ww) / 2, (H / 2) - (ww / wA / 2) * sq, ww, ww / wA * sq); }
+        x.restore();
+      }
+      x.fillStyle = 'rgba(232,80,2,' + (1 - st.op) + ')'; x.fillRect(0, H / 2 - e - 1, W, 2); x.fillRect(0, H / 2 + e - 1, W, 2);
+      requestAnimationFrame(frame);
+    })();
+  }
+  /* three.js arrives async; if it is not here in time, the 2D version runs instead */
+  var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.async = true;
+  var chosen = false;
+  s.onload = function () { if (!chosen) { chosen = true; if (!three()) flat(); } };
+  s.onerror = function () { if (!chosen) { chosen = true; flat(); } };
+  document.head.appendChild(s);
+  setTimeout(function () { if (!chosen) { chosen = true; flat(); } }, 380);
+})();
+</script>
   <div class="gl" id="gl" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <header class="hnav">
@@ -3905,7 +4031,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
       setInterval(function () { if (document.hidden || !isHome() || window.scrollY > window.innerHeight * .6) return; setCap((cur + 1) % N); }, 2800);
     })();
     function initGL() {
-      if (!window.THREE) return false;
+      return false;
       var T = THREE, host = document.getElementById('gl'), renderer;
       try { renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); } catch (e) { return false; }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setClearColor(0x000000, 1); host.appendChild(renderer.domElement);
@@ -3975,14 +4101,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
     function start() { if (started) return; started = true; loader.classList.add('done'); document.documentElement.classList.add('ready'); setTimeout(function () { loader.style.display = 'none'; }, 1300); }
     var hasGL = initGL(); if (!hasGL) home.classList.add('no-gl');
     if (reduce || !isHome()) { loader.style.display = 'none'; started = true; document.documentElement.classList.add('ready'); }
-    else {
-      var t0 = performance.now(), shown = 0;
-      (function ld() {
-        var want = Math.min((performance.now() - t0) / 1500, 1), force = performance.now() - t0 > 6000; if (force) want = 1;
-        shown += (want * 100 - shown) * .16; var v = Math.round(shown); ldN.textContent = ('00' + v).slice(-3); ldBar.style.transform = 'scaleX(' + shown / 100 + ')';
-        if (v >= 100) setTimeout(start, 220); else requestAnimationFrame(ld);
-      })();
-    }
+    else { var LD = window.__ld; if (LD && LD.active) LD.onOpen(start); else { loader.style.display = 'none'; start(); } }
 
     /* nav jumps (hash is reserved for routing) */
     document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { var el = document.getElementById(b.getAttribute('data-go')); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: reduce ? 'auto' : 'smooth' }); }); });
