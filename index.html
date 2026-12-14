@@ -19,7 +19,7 @@
 <link rel="preload" href="/fonts/delight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Encode+Sans:wght@100..900&family=Inter:wght@400;500;600&family=Courier+Prime:wght@700&family=Playfair+Display:ital,wght@1,400;1,500&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Encode+Sans:wght@100..900&family=Inter:wght@400;500;600&family=Courier+Prime:wght@700&family=Playfair+Display:ital,wght@1,400;1,500&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Fraunces:opsz,wght@9..144,600..800&display=swap">
 <style>
 @font-face { font-family: "Delight"; src: url("/fonts/delight.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "Fat"; src: url("/fonts/fat.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
@@ -1734,6 +1734,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .po-mist { background: #e1e8e3; }
 .po-yolk { background: #f4e5bb; }
 .po-plum { background: #eee0e5; }
+.po-leaf { background: #e4ebd9; }
 .po-ink { background: #1d1b19; --pi: #f6f0e8; --pm: rgba(246,240,232,.78); --pr: rgba(241,233,223,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
 .po-end { background: linear-gradient(165deg, var(--sand) -25%, var(--or2) 28%, var(--red) 72%, #000 125%); --pi: #fff; --pm: rgba(255,255,255,.78); --pr: rgba(255,255,255,.25); }
 .po-h { display: flex; align-items: center; gap: 10px; }
@@ -1788,7 +1789,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 }
 @media (prefers-reduced-motion: reduce) { .po, .po-art img { transition: none; } }
 .hx .po, .hx .po .po-t, .hx .po .po-h b { color: var(--pi); }
-.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em, .hx .po-jute .po-t em, .hx .po-mist .po-t em, .hx .po-yolk .po-t em, .hx .po-plum .po-t em { color: var(--or); }
+.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em, .hx .po-jute .po-t em, .hx .po-mist .po-t em, .hx .po-yolk .po-t em, .hx .po-plum .po-t em, .hx .po-leaf .po-t em { color: var(--or); }
 .hx .po-or .po-t em, .hx .po-end .po-t em { color: #161514; }
 
 /* ============ Hero: one sentence, with the work inside it ============ */
@@ -2433,6 +2434,163 @@ html:has(.fs-sim:hover) #cur { opacity: 0; }
   .fs-in.is-on b::after { animation: none; }
 }
 
+/* ============ Winich Farms (case 12): Benue laterite and harvest straw, Winich's leaf green and the deep forest of its commission card. The signature is One sale, one question: the farmer's profile fills in a little with every collection ============ */
+.wn-view { --c-bg: #f5f0e3; --c-ink: #17231c; --c-muted: #5c6157; --c-rule: #ded5c0; --c-plate: #ebe2cc; --c-plate2: #1e2e2c; --c-accent: #1c6b2e; --c-act: #1c6b2e; --c-act-ink: #fff; --c-display: "Fraunces", "DM Serif Display", Georgia, serif; --c-title-w: 800; --c-title-ls: -.035em; --wn-green: #1c6b2e; --wn-leaf: #2f9a47; --wn-forest: #1e2e2c; --wn-straw: #efe4c4; --wn-gold: #b7820b; --wn-clay: #b5532e; }
+.wn-view .glance { --g-bg-dot: #f5f0e3; --g-panel: #ece3cd; }
+.wn-view .g-proof b { font-family: var(--c-display); font-weight: 800; color: var(--wn-green); }
+.wn-view .cs-text h2, .wn-view .cs-inter h2 { font-weight: 700; letter-spacing: -.015em; }
+
+/* 01: the chain */
+.wn-chain { list-style: none; margin: 0; padding: clamp(18px, 2.6vw, 34px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; background: var(--wn-forest); color: #f3efe2; border-radius: 2px; counter-reset: wn; }
+.wn-chain li { position: relative; padding: 16px 14px 18px; border: 1px solid rgba(243,239,226,.16); border-radius: 14px; background: rgba(243,239,226,.04); }
+.wn-chain li::before { counter-increment: wn; content: "0" counter(wn); display: block; font: 600 12px/1 var(--mono); letter-spacing: .06em; opacity: .6; }
+.wn-chain b { display: block; margin-top: 12px; font: 700 clamp(19px, 1.7vw, 24px)/1.1 var(--c-display); }
+.wn-chain span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; opacity: .8; }
+.wn-chain li.is-w { background: var(--wn-green); border-color: var(--wn-green); }
+.wn-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.wn-app { border: 1px solid var(--c-rule); border-radius: 2px; padding: 16px 16px 18px; background: #fbf8ef; }
+.wn-app b { display: block; font: 700 18px/1.2 var(--c-display); }
+.wn-app span { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--c-muted); }
+.wn-app em { display: inline-block; margin-top: 10px; font-style: normal; font: 600 11.5px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--wn-clay); }
+
+/* 02/03/04: photo grids and notes */
+.wn-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.wn-trio img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1; }
+.wn-pair { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(8px, 1.1vw, 14px); }
+.wn-pair img { width: 100%; height: 100%; object-fit: cover; }
+.wn-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.wn-who div { background: var(--wn-straw); padding: 14px 16px 16px; border-radius: 2px; }
+.wn-who b { display: block; font: 800 clamp(30px, 3vw, 44px)/1 var(--c-display); color: var(--wn-green); }
+.wn-who span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; }
+.wn-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.wn-note { background: #fbf8ef; border: 1px solid var(--c-rule); border-top: 4px solid var(--wn-green); padding: 16px 18px 20px; border-radius: 2px; }
+.wn-note.is-a { border-top-color: var(--wn-gold); }
+.wn-note.is-o { border-top-color: var(--wn-clay); }
+.wn-note i { display: block; font: 600 11px/1 var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--c-muted); }
+.wn-note b { display: block; margin-top: 10px; font: 700 18px/1.25 var(--c-display); }
+.wn-note p { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--c-muted); }
+.wn-price { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px clamp(18px, 3vw, 40px); align-items: center; margin-top: clamp(8px, 1.1vw, 14px); padding: clamp(18px, 2.4vw, 30px); background: var(--wn-forest); color: #f3efe2; border-radius: 2px; }
+.wn-price b { font: 800 clamp(34px, 4.4vw, 64px)/1 var(--c-display); letter-spacing: -.02em; white-space: nowrap; }
+.wn-price b s { opacity: .55; text-decoration-thickness: 3px; text-decoration-color: var(--wn-clay); }
+.wn-price b span { color: #f3c45a; }
+.wn-price p { font-size: 15px; line-height: 1.55; opacity: .88; }
+.wn-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); }
+.wn-board img { width: 100%; height: 100%; object-fit: cover; }
+.wn-b1 { grid-column: span 2; grid-row: span 2; }
+.wn-b2 img, .wn-b3 img, .wn-b4 img, .wn-b5 img { aspect-ratio: 4 / 3; }
+.wn-clusters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.wn-clusters div { padding: 16px 18px 18px; border: 1px solid var(--c-rule); border-radius: 2px; background: #fbf8ef; }
+.wn-clusters b { display: block; font: 700 18px/1.2 var(--c-display); }
+.wn-clusters span { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--c-muted); }
+
+/* screen strips */
+.wn-strip { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(170px, 15vw, 222px); gap: clamp(12px, 1.6vw, 22px); overflow-x: auto; padding: 4px 2px 18px; scroll-snap-type: x mandatory; scrollbar-width: thin; align-items: start; }
+.wn-sp { margin: 0; scroll-snap-align: start; }
+.wn-sp img { display: block; width: calc(100% - 10px); height: auto; margin: 5px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 5px #121815, 0 22px 34px -24px rgba(0,0,0,.6); cursor: zoom-in; aspect-ratio: 393 / 849; object-fit: cover; object-position: top; }
+.wn-sp figcaption { margin-top: 12px; font-size: 14px; color: var(--c-muted); padding-left: 4px; }
+
+/* 06: one sale, one question */
+.wn-sim { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4.5vw, 80px); align-items: center; padding: clamp(28px, 5vw, 84px) clamp(18px, 5vw, 92px); background: var(--wn-forest); background-image: radial-gradient(100% 80% at 90% 0%, #25503a 0%, transparent 62%); color: #f3efe2; }
+.wn-sim-ph { display: flex; justify-content: center; }
+.wn-ph { width: 300px; padding: 10px; border-radius: 44px; background: #0b0e0c; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.08), 0 40px 60px -30px rgba(0,0,0,.8); }
+.wn-scr { position: relative; height: 600px; border-radius: 34px; overflow: hidden; background: #fff; color: #18201b; font: 400 13px/1.35 Inter, system-ui, sans-serif; display: flex; flex-direction: column; }
+.wn-bar { display: flex; justify-content: space-between; padding: 12px 22px 4px; font-weight: 600; font-size: 12px; }
+.wn-pg { flex: 1; min-height: 0; overflow: auto; padding: 8px 16px 16px; display: none; flex-direction: column; }
+.wn-pg.is-on { display: flex; }
+.wn-hi { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px 10px; font-size: 13px; }
+.wn-hi b { color: #7a1f55; font-weight: 600; }
+.wn-cc { position: relative; overflow: hidden; padding: 14px 16px; border-radius: 12px; background: var(--wn-forest); color: #fff; }
+.wn-cc::after { content: ""; position: absolute; right: -40px; top: -30px; width: 140px; height: 140px; border-radius: 50%; border: 1px dashed rgba(255,255,255,.18); box-shadow: 0 0 0 14px rgba(255,255,255,.03), 0 0 0 28px rgba(255,255,255,.025); }
+.wn-cc span { display: block; font-size: 11.5px; opacity: .78; }
+.wn-cc b { display: block; margin-top: 3px; font: 700 21px/1.1 Inter, system-ui, sans-serif; letter-spacing: -.01em; }
+.wn-cc b + span { margin-top: 10px; }
+.wn-cc b.sm { font-size: 15px; }
+.wn-cc.is-tick { animation: wnTick .7s ease; }
+@keyframes wnTick { 0% { box-shadow: 0 0 0 0 rgba(47,154,71,.7); } 100% { box-shadow: 0 0 0 14px rgba(47,154,71,0); } }
+.wn-qa { margin: 14px 0 6px; font: 600 10.5px/1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #4c524d; }
+.wn-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wn-tile { min-height: 92px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; padding: 10px; border: 0; border-radius: 10px; background: #eef1e8; color: #18201b; font: 500 12.5px/1.25 Inter, system-ui, sans-serif; cursor: pointer; }
+.wn-tile i { font-style: normal; font-size: 26px; line-height: 1; margin-bottom: auto; }
+.wn-tile.is-main { grid-column: span 2; min-height: 0; flex-direction: row; align-items: center; gap: 10px; padding: 14px; background: var(--wn-green); color: #fff; font-weight: 600; font-size: 14px; }
+.wn-tile.is-main i { margin: 0; font-size: 20px; }
+.wn-tile:focus-visible, .wn-btn:focus-visible, .wn-chip:focus-visible, .wn-step button:focus-visible, .wn-ans button:focus-visible { outline: 2px solid var(--wn-gold); outline-offset: 2px; }
+.wn-act { margin-top: 12px; display: grid; gap: 6px; }
+.wn-act div { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #f6f1dc; font-size: 12px; }
+.wn-act div i { font-style: normal; }
+.wn-act div span { margin-left: auto; color: #8b6a10; font-size: 11px; }
+.wn-act p { font-size: 12px; color: #6a706a; text-align: center; padding: 6px 0; }
+.wn-top { display: flex; align-items: center; gap: 8px; padding: 2px 0 10px; font-weight: 600; }
+.wn-top button { border: 0; background: none; padding: 0 6px 0 0; font: inherit; color: inherit; cursor: pointer; }
+.wn-lbl { margin-top: 10px; font-size: 11.5px; color: #4c524d; }
+.wn-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.wn-chip { border: 1px solid #d3d8cf; background: #fff; border-radius: 999px; padding: 7px 11px; font: 500 12px/1 Inter, system-ui, sans-serif; color: #18201b; cursor: pointer; }
+.wn-chip.is-on { background: var(--wn-green); border-color: var(--wn-green); color: #fff; }
+.wn-field { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid #d3d8cf; border-radius: 8px; font-size: 13px; }
+.wn-step { display: flex; align-items: center; gap: 10px; }
+.wn-step button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #cdd3c9; background: #f4f6f1; font: 600 16px/1 Inter, system-ui, sans-serif; cursor: pointer; color: #18201b; }
+.wn-step b { min-width: 54px; text-align: center; font-variant-numeric: tabular-nums; }
+.wn-sum { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #f6f1dc; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 12px; }
+.wn-sum b { font-variant-numeric: tabular-nums; text-align: right; }
+.wn-btn { margin-top: auto; border: 0; border-radius: 999px; padding: 13px 16px; background: var(--wn-green); color: #fff; font: 600 14px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.wn-btn.is-ghost { background: none; border: 1.5px solid var(--wn-green); color: var(--wn-green); }
+.wn-ok { text-align: center; padding-top: 6px; }
+.wn-tickmark { width: 54px; height: 54px; margin: 6px auto 0; border-radius: 50%; display: grid; place-items: center; background: #e5f3e4; color: var(--wn-leaf); font-size: 28px; font-weight: 700; }
+.wn-ok h4 { margin-top: 10px; font: 700 16px/1.2 Inter, system-ui, sans-serif; }
+.wn-ok > p { margin-top: 4px; font-size: 12px; color: #5f665f; }
+.wn-q { margin-top: 14px; text-align: left; padding: 12px; border-radius: 12px; border: 1px solid #e2d9b8; background: #fbf7e7; }
+.wn-q small { display: block; font: 600 10px/1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #8b6a10; }
+.wn-q p { margin-top: 6px; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.wn-ans { display: grid; gap: 6px; margin-top: 10px; }
+.wn-ans button { text-align: left; border: 1px solid #d9dccf; background: #fff; border-radius: 8px; padding: 9px 10px; font: 500 12.5px/1.2 Inter, system-ui, sans-serif; color: #18201b; cursor: pointer; }
+.wn-ans button.is-on { border-color: var(--wn-green); background: #e8f2e6; }
+.wn-pg[data-p="ok"] .wn-btn { margin-top: 12px; }
+.wn-pg[data-p="ok"] .wn-btn[disabled] { opacity: .4; cursor: default; }
+.wn-sim-side { min-width: 0; }
+.wn-sim-side > p { font-size: 15px; line-height: 1.6; opacity: .82; max-width: 52ch; }
+.wn-prof { margin-top: 18px; padding: 18px 20px 20px; border-radius: 16px; background: rgba(243,239,226,.06); border: 1px solid rgba(243,239,226,.15); }
+.wn-prof-h { display: flex; align-items: center; gap: 14px; }
+.wn-ring { --p: 0; flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--wn-leaf) calc(var(--p) * 1%), rgba(243,239,226,.12) 0); transition: --p .6s; }
+.wn-ring b { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--wn-forest); font: 700 15px/1 Inter, system-ui, sans-serif; }
+.wn-prof-h > div:last-child b { display: block; font: 700 clamp(20px, 2vw, 26px)/1.1 var(--c-display); }
+.wn-prof-h > div:last-child span { display: block; margin-top: 4px; font-size: 13px; opacity: .72; }
+.wn-rows { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+.wn-rows li { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid rgba(243,239,226,.12); font-size: 13.5px; }
+.wn-rows li i { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(243,239,226,.35); transform: translateY(3px); font-style: normal; }
+.wn-rows li span { opacity: .6; }
+.wn-rows li b { display: block; font-weight: 600; opacity: 1; }
+.wn-rows li.is-done i { background: var(--wn-leaf); border-color: var(--wn-leaf); }
+.wn-rows li.is-done span { opacity: 1; }
+.wn-rows li.is-new { animation: wnNew 1s ease; }
+@keyframes wnNew { 0% { background: rgba(47,154,71,.35); } 100% { background: transparent; } }
+.wn-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.wn-stats div { padding: 12px 14px; border-radius: 12px; background: rgba(243,239,226,.06); }
+.wn-stats span { display: block; font-size: 12px; opacity: .7; }
+.wn-stats b { display: block; margin-top: 6px; font: 800 clamp(22px, 2.2vw, 30px)/1 var(--c-display); color: #fff; font-variant-numeric: tabular-nums; }
+.wn-ready { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--wn-green); font-size: 14px; line-height: 1.45; }
+.wn-ready[hidden] { display: none; }
+.wn-reset { margin-top: 14px; border: 1px solid rgba(243,239,226,.3); background: none; color: inherit; border-radius: 999px; padding: 9px 16px; font: 500 13px/1 var(--sans); cursor: pointer; }
+html:has(.wn-sim:hover) #cur { opacity: 0; }
+
+@media (max-width: 1100px) { .wn-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .wn-sim { grid-template-columns: minmax(0, 1fr); }
+  .wn-chain { grid-template-columns: 1fr 1fr; }
+  .wn-notes, .wn-clusters, .wn-apps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .wn-sim { padding: 28px 12px; }
+  .wn-ph { width: min(300px, 100%); }
+  .wn-notes, .wn-clusters, .wn-apps, .wn-who { grid-template-columns: minmax(0, 1fr); }
+  .wn-pair { grid-template-columns: minmax(0, 1fr); }
+  .wn-price { grid-template-columns: minmax(0, 1fr); }
+  .wn-rows { grid-template-columns: minmax(0, 1fr); }
+  .wn-stats { gap: 6px; }
+  .wn-stats div { padding: 10px; }
+  .wn-board { grid-template-columns: 1fr 1fr; }
+  .wn-b1 { grid-column: span 2; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .wn-cc.is-tick, .wn-rows li.is-new { animation: none; } .wn-ring { transition: none; } }
+
 /* ============ Jokalante (case 11): warm Dakar plaster, Jokalante magenta and deep violet. The signature is a clickable sidebar where every service is one click away ============ */
 .jk-view { --c-bg: #f6f0ea; --c-ink: #1f1629; --c-muted: #645b6b; --c-rule: #e2d6d6; --c-plate: #ecdfdb; --c-plate2: #2a1d38; --c-accent: #b0127a; --c-act: #c2168a; --c-act-ink: #fff; --c-display: "Delight", system-ui, sans-serif; --c-title-w: 800; --c-title-ls: -.04em; --jk-mag: #d0188f; --jk-vio: #3d2a6b; --jk-plaster: #f3e6d6; }
 .jk-view .glance { --g-bg-dot: #f6f0ea; --g-panel: #eee2db; }
@@ -2702,12 +2860,12 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
   <section class="hx" id="work" aria-label="Selected work">
     <div class="hx-pin">
-      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 11</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-jute" href="/traderex" data-cur="Open" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p></a><a class="po po-mist" href="/eprod" data-cur="Open" aria-label="eProd, case study 09"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>eProd</b><span>Case 09 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Every feature was there. Nobody could <em>find</em> them.</h3><div class="po-art"><img src="img/work/receipt.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two rounds in Kenya: a farm ERP&rsquo;s desktop and field app, made clear.</p></a><a class="po po-yolk" href="/farmspeak" data-cur="Open" aria-label="FarmSpeak, case study 10"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>FarmSpeak</b><span>Case 10 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Two minutes in the pen, <em>no signal</em> needed.</h3><div class="po-art"><img src="img/work/egg.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research on poultry farms in Ogun, and an app that works offline.</p></a><a class="po po-plum" href="/jokalante" data-cur="Open" aria-label="Jokalante, case study 11"><div class="po-h"><span class="po-av" aria-hidden="true">J</span><p><b>Jokalante</b><span>Case 11 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">They asked for features it <em>already</em> had.</h3><div class="po-art"><img src="img/work/radio.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research in Senegal, and a voice and SMS platform made easy to find your way around.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
-      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 11</span></div></div>
+      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 12</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-jute" href="/traderex" data-cur="Open" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p></a><a class="po po-mist" href="/eprod" data-cur="Open" aria-label="eProd, case study 09"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>eProd</b><span>Case 09 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Every feature was there. Nobody could <em>find</em> them.</h3><div class="po-art"><img src="img/work/receipt.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two rounds in Kenya: a farm ERP&rsquo;s desktop and field app, made clear.</p></a><a class="po po-yolk" href="/farmspeak" data-cur="Open" aria-label="FarmSpeak, case study 10"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>FarmSpeak</b><span>Case 10 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Two minutes in the pen, <em>no signal</em> needed.</h3><div class="po-art"><img src="img/work/egg.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research on poultry farms in Ogun, and an app that works offline.</p></a><a class="po po-plum" href="/jokalante" data-cur="Open" aria-label="Jokalante, case study 11"><div class="po-h"><span class="po-av" aria-hidden="true">J</span><p><b>Jokalante</b><span>Case 11 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">They asked for features it <em>already</em> had.</h3><div class="po-art"><img src="img/work/radio.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research in Senegal, and a voice and SMS platform made easy to find your way around.</p></a><a class="po po-leaf" href="/winich" data-cur="Open" aria-label="Winich Farms, case study 12"><div class="po-h"><span class="po-av" aria-hidden="true">W</span><p><b>Winich Farms</b><span>Case 12 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">One sale, <em>one question</em>.</h3><div class="po-art"><img src="img/work/lorry.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research in Benue and an agent app that builds each farmer&rsquo;s profile over time.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
+      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 12</span></div></div>
   </section>
 
   <ul id="hx-sr" hidden></ul><div id="preview" hidden></div>
-  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}, {"slug": "traderex", "name": "Traderex", "cat": "Agritech \u00b7 Aggregator & Field Agent Apps", "img": "traderex/women"}, {"slug": "eprod", "name": "eProd", "cat": "Agritech \u00b7 Farm ERP, Desktop & Field App", "img": "eprod/interview"}, {"slug": "farmspeak", "name": "FarmSpeak", "cat": "Agritech \u00b7 Offline Poultry Farm App", "img": "farmspeak/egg-team"}, {"slug": "jokalante", "name": "Jokalante", "cat": "Agritech \u00b7 Voice & SMS Platform Redesign", "img": "jokalante/interview-laptop"}]</script>
+  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}, {"slug": "traderex", "name": "Traderex", "cat": "Agritech \u00b7 Aggregator & Field Agent Apps", "img": "traderex/women"}, {"slug": "eprod", "name": "eProd", "cat": "Agritech \u00b7 Farm ERP, Desktop & Field App", "img": "eprod/interview"}, {"slug": "farmspeak", "name": "FarmSpeak", "cat": "Agritech \u00b7 Offline Poultry Farm App", "img": "farmspeak/egg-team"}, {"slug": "jokalante", "name": "Jokalante", "cat": "Agritech \u00b7 Voice & SMS Platform Redesign", "img": "jokalante/interview-laptop"}, {"slug": "winich", "name": "Winich Farms", "cat": "Agritech \u00b7 Agent App & Field Research", "img": "winich/hero"}]</script>
 </main>
 
 <!-- ============================== CASE 01 ============================== -->
@@ -4952,6 +5110,248 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
       <footer class="cs-credits"><dl><div><dt>Client</dt><dd>Jokalante, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Customers in Dakar, Thi&egrave;s and K&eacute;b&eacute;mer and a farmer focus group in Thi&egrave;s, Senegal, January 2024</dd></div><div><dt>Delivered</dt><dd>New sitemap and web platform design, journey maps, report</dd></div></dl></footer>
     </div>
+    <a class="next cs-next" href="/winich"><span class="dim">Next project</span><b>Winich Farms &rarr;</b></a>
+  </article>
+</main>
+
+<main data-view="winich" class="cs-view wn-view" hidden>
+  <article class="cs frame" id="wn">
+    <header class="topbar">
+      <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
+      <div class="stack dim"><span>Project No. 12</span><span>Agritech</span></div>
+      <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
+      <a class="contact" href="#contact">Get in Touch</a>
+    </header>
+    <header class="cs-head">
+      <h1 class="cs-title">Winich Farms</h1>
+      <div class="cs-sub">
+        <p class="cs-lede">Winich Farms buys grain from smallholder farmers through thousands of local agents and sells it on to processors and food businesses. The apps were meant to hold it all together, yet most of the business ran on phone calls and notebooks. I led a week of research in Benue State and a workshop in Lagos, then redesigned the app agents use every day, so a farmer&rsquo;s record gets a little fuller with every sale.</p>
+        <div class="cs-meta"><ul class="cs-tags" aria-label="Project type"><li>UX research</li><li>Workshop facilitation</li><li>Product design</li><li>Mobile app</li></ul></div>
+      </div>
+    </header>
+    <figure class="cs-hero bleed"><div class="cs-plate" style="background:#7a4a2c"><img src="img/winich/hero.webp" alt="A focus group of women farmers seated in the shade of a tree in a village in Ikpayong, Benue State" width="1600" height="1200" decoding="async" data-zoom></div></figure>
+    <section class="glance" aria-labelledby="g-winich"><div class="g-top"><h2 id="g-winich">At a glance</h2><p>8 min read &middot; 8 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Winich had a mobile app for the businesses that buy its grain and a web platform for the agents who collect it. Buyers ordered by phone instead, agents kept few records, and farmers knew the agent, not Winich.</p></li><li><span class="k">What I did</span><p>Focus groups with farmers and interviews with farmer agents in Ikpayong, a visit to a grain market in Makurdi, calls with five buyers, a three-day workshop in Lagos, then a new agent app in Figma.</p></li><li><span class="k">The result</span><p>An agent app built around one collection: record the produce, link it to the farmer, see the commission. Each sale asks one more question, so the farmer&rsquo;s profile is built over time instead of all at once.</p></li></ol><div class="g-proof"><span class="k">Farmer agents on Winich at the start of 2024</span><b>4,000+</b><p>The people the new app was designed for, by the company&rsquo;s own count.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>For</dt><dd>Winich Farms, through Bopinc and the GSMA AgriTech Accelerator</dd></div><div><dt>Where</dt><dd>Ikpayong and Makurdi, Benue State, and Lagos, February 2024</dd></div><div><dt>Product</dt><dd>Agent app and buyer app</dd></div></dl></div></section>
+    <div class="cs-body">
+
+      <section class="cs-ch" id="wn-c1" aria-labelledby="wn-h1">
+        <div class="cs-media">
+          <ol class="wn-chain" aria-label="How produce moves through Winich Farms">
+            <li><b>Farmer</b><span>Grows rice, maize and other grains, often on rented land.</span></li>
+            <li><b>Farmer agent</b><span>Buys from farmers nearby, stores it, and records it for Winich.</span></li>
+            <li class="is-w"><b>Winich Farms</b><span>Moves it by truck and sells it on, with credit and insurance for farmers on the roadmap.</span></li>
+            <li><b>Buyer</b><span>Processors and food businesses that order by the tonne.</span></li>
+          </ol>
+          <div class="wn-apps">
+            <div class="wn-app"><b>Buyer app</b><span>For off-takers to order produce. Live, with a new version coming.</span><em>Mobile</em></div>
+            <div class="wn-app"><b>Agent platform</b><span>Where agents register farmers and record what they buy. Complex for its users.</span><em>Web</em></div>
+            <div class="wn-app"><b>Driver app</b><span>For the trucks between agents and buyers. Still in design.</span><em>Mobile</em></div>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>01</span> The brief</p>
+          <h2 id="wn-h1">A supply chain held together by phone calls</h2>
+          <p>Winich Farms started in Lagos in 2020 to connect small food producers directly with the businesses that buy and process their crops. Its agents live where the farms are; Winich handles the selling and the trucks.</p>
+          <p>When Winich joined the GSMA AgriTech Accelerator, its own team named the problem: they found it hard to understand what their users wanted, and many people dropped out during onboarding. I led Bopinc&rsquo;s research and design work with them.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="wn-c2" aria-labelledby="wn-h2">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/winich/men-group.webp" width="1600" height="1200" loading="lazy" alt="A focus group of male farmers seated in a half circle under the trees in Ikpayong" data-zoom></figure>
+          <div class="wn-trio">
+            <figure class="cs-plate flush"><img src="img/winich/interview-tree.webp" width="1600" height="1200" loading="lazy" alt="Researchers interviewing farmer agents around a wooden table outside a mud-brick house" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/winich/table.webp" width="1600" height="1200" loading="lazy" alt="A researcher with his notes listening to a farmer agent across a small table" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/winich/chickens.webp" width="1600" height="1200" loading="lazy" alt="Farmers and the research team talking in a village clearing, one farmer holding a chicken" data-zoom></figure>
+          </div>
+          <div class="wn-who">
+            <div><b>3</b><span>focus groups with farmers in Ikpayong</span></div>
+            <div><b>5</b><span>farmer agents interviewed in Ikpayong</span></div>
+            <div><b>5</b><span>buyers, large and medium, interviewed by video call</span></div>
+          </div>
+          <p class="cs-cap">Ikpayong, Benue State, 5 February 2024. Everyone photographed signed a consent form.</p>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>02</span> Ikpayong</p>
+          <h2 id="wn-h2">Under the trees, with the people who grow it</h2>
+          <p>We arrived in Makurdi and went out to Ikpayong, where Winich&rsquo;s agents buy from farming communities. We talked with three groups of farmers, and one by one with five of the agents who buy from them.</p>
+          <p>We also interviewed five of Winich&rsquo;s buyers, large and medium, by video call. On the second day we walked a grain market in Makurdi, where produce is stored and sold.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="wn-c3" aria-labelledby="wn-h3">
+        <div class="cs-media">
+          <div class="wn-pair">
+            <figure class="cs-plate flush"><img src="img/winich/market-sacks.webp" width="1600" height="1200" loading="lazy" alt="Sacks of grain stacked under the tin roofs of a market in Makurdi" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/winich/store-phone.webp" width="1200" height="1600" loading="lazy" alt="A farmer agent checking his phone in an empty store room" data-zoom></figure>
+          </div>
+          <div class="wn-notes">
+            <div class="wn-note"><i>Farmers</i><b>They know the agent, not Winich</b><p>Many farmers had never heard of Winich Farms. They dealt with agents, who also buy for other companies.</p></div>
+            <div class="wn-note"><i>Farmers</i><b>Selling to solve a problem</b><p>Most sell when they need money, often before prices are good. They call around to check prices first, and most still want cash.</p></div>
+            <div class="wn-note"><i>Farmers</i><b>Land and loans</b><p>Most rent their land, which makes farming dearer. Cooperatives give them loans, one of the few ways to raise money for planting.</p></div>
+            <div class="wn-note is-a"><i>Agents</i><b>No records, no traceability</b><p>Agents rarely wrote down what they bought, and those who did seldom put it in the app. One agent did both, every day.</p></div>
+            <div class="wn-note is-a"><i>Agents</i><b>Paddy loses weight in storage</b><p>Rice paddy is sold by weight. As it dries it gets lighter, so an agent who stores it too long can sell at a loss.</p></div>
+            <div class="wn-note is-o"><i>Buyers</i><b>They order by phone</b><p>One buyer&rsquo;s first app order got no reply, so they called instead. App orders had no alert for Winich&rsquo;s sales team, and the app had no contact details.</p></div>
+          </div>
+          <div class="wn-price">
+            <b><s>&#8358;300</s> <span>&#8358;450</span></b>
+            <p>A buyer&rsquo;s example, per kilo of rice paddy. A price agreed at the start of the week could rise before delivery, and they only found out when they called to check on the order.</p>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>03</span> What we heard</p>
+          <h2 id="wn-h3">The apps were optional. The phone wasn&rsquo;t.</h2>
+          <p>Winich had no shortage of buyers; it struggled to meet demand. But most buyers placed orders by phone or email, and most agents never recorded what they bought.</p>
+          <p>It wasn&rsquo;t that people refused technology. Agents are good with people and less so with forms. Buyers need a quick answer. Farmers deal with whoever comes to buy. The apps asked a lot and gave little back.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-wide" id="wn-c4" aria-labelledby="wn-h4">
+        <header class="cs-inter"><div><p class="cs-eye"><span>04</span> The workshop</p><h2 id="wn-h4">Three days in Lagos, and a change of plan</h2></div><div><p>Back in Lagos, we spent three days with Winich&rsquo;s team: what stood out from the research, personas, journey maps for farmers, agents and buyers, then ideas and wireframes.</p><p>It became clear that Winich was mostly running without its buyer and agent apps. So we stopped treating it as a design problem only and split the work into three groups.</p></div></header>
+        <div class="cs-media">
+          <div class="wn-board">
+            <figure class="cs-plate flush wn-b1"><img src="img/winich/journey.webp" width="1600" height="1200" loading="lazy" alt="Winich's team around a table covered in a journey map of sticky notes" data-zoom></figure>
+            <figure class="cs-plate flush wn-b2"><img src="img/winich/flow.webp" width="1600" height="1200" loading="lazy" alt="A team member presenting a user flow sketched on a whiteboard" data-zoom></figure>
+            <figure class="cs-plate flush wn-b3"><img src="img/winich/dash-board.webp" width="1600" height="1200" loading="lazy" alt="A team member writing out what the agent dashboard should show on a whiteboard" data-zoom></figure>
+            <figure class="cs-plate flush wn-b4"><img src="img/winich/worksheet.webp" width="1600" height="1200" loading="lazy" alt="A user journey worksheet for farmers, filled with sticky notes" data-zoom></figure>
+            <figure class="cs-plate flush wn-b5"><img src="img/winich/sketch-table.webp" width="1600" height="1200" loading="lazy" alt="Workshop participants sketching screens around a table" data-zoom></figure>
+          </div>
+          <div class="wn-clusters">
+            <div><b>Business model</b><span>Reasons for agents to record data, help for farmers with inputs and advice, and insurance farmers would trust.</span></div>
+            <div><b>Operations</b><span>Order tracking for buyers, the cost of moving produce, and fulfilment centres near the farms for storage.</span></div>
+            <div><b>Design and digital</b><span>An order flow the sales team sees, contact details in every app, and an agent app simple enough to use daily.</span></div>
+          </div>
+          <p class="cs-cap">Lagos, 7 to 9 February 2024.</p>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="wn-c5" aria-labelledby="wn-h5">
+        <header class="cs-inter"><div><p class="cs-eye"><span>05</span> The agent app</p><h2 id="wn-h5">Built around one collection</h2></div><div><p>The redesign started with the agents. The home screen shows what they have earned and the three things they do most: update the market price for their area, record produce they&rsquo;ve bought, and register a farmer.</p><p>Every collection is linked to the farmer who sold it, so recording a sale also builds that farmer&rsquo;s history. Clear labels and plain words throughout, because many agents are not comfortable with forms.</p></div></header>
+        <div class="cs-media">
+          <div class="wn-strip" role="list" aria-label="Agent app screens">
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-home.webp" width="393" height="849" loading="lazy" alt="Agent home: commission earned, aggregated products, and quick actions to update market prices, add a product or register a farmer" data-zoom><figcaption>Home</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-market.webp" width="393" height="867" loading="lazy" alt="Update market price: category, sub-category, brand, type and the current price in naira" data-zoom><figcaption>Market price</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-addproduct.webp" width="393" height="1005" loading="lazy" alt="Add product: category, sub-category, price, drop-off location, weight and moisture content" data-zoom><figcaption>Record produce</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-register.webp" width="393" height="1132" loading="lazy" alt="Register a farmer: name, phone, email, address, BVN and bank account" data-zoom><figcaption>Register a farmer</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-farmers.webp" width="393" height="849" loading="lazy" alt="The agent's farmers, searchable by phone number, with an Add Farmer button" data-zoom><figcaption>Farmers</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-farmeragg.webp" width="393" height="1005" loading="lazy" alt="A farmer's profile with credit score and the produce collected from them, each approved at a fulfilment centre" data-zoom><figcaption>A farmer&rsquo;s produce</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-score.webp" width="393" height="867" loading="lazy" alt="Score test, question 1 of 6: do you own the land used in cultivation?" data-zoom><figcaption>Score test</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-commission.webp" width="393" height="867" loading="lazy" alt="Commission: total earned, paid commission and a history of earnings and withdrawals" data-zoom><figcaption>Commission</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-activity.webp" width="393" height="867" loading="lazy" alt="Activities: groundnut, potato and paddy rice added successfully" data-zoom><figcaption>Activity</figcaption></figure>
+          </div>
+          <p class="cs-cap">Scroll the strip sideways. Every name and number in the designs is sample data.</p>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="wn-c6" aria-labelledby="wn-h6">
+        <header class="cs-inter"><div><p class="cs-eye"><span>06</span> One sale, one question</p><h2 id="wn-h6">A profile that fills in over time</h2></div><div><p>Winich wanted to score farmers for credit, which takes a lot of information. Asking for all of it on an agent&rsquo;s first visit is a lot to ask of a farmer. So the design spreads the questions across the visits that already happen: every time an agent records a sale, the app asks one more thing about that farmer.</p><p>Try it below. Record a few collections from the same farmer and watch the profile on the right. The questions come from the score test and farmer forms in the designs; the farmer, prices and commission rate are sample values.</p></div></header>
+        <div class="cs-media">
+          <div class="wn-sim" id="wn-sim">
+            <div class="wn-sim-ph">
+              <div class="wn-ph" role="group" aria-label="Winich agent app: record a collection">
+                <div class="wn-scr">
+                  <div class="wn-bar"><span>9:41</span><span aria-hidden="true">&#9679;&#9679;&#9679;</span></div>
+
+                  <div class="wn-pg is-on" data-p="home">
+                    <div class="wn-hi"><span>&#128075; Welcome, <b>Agent Ikpayong</b></span><span aria-hidden="true">&#128276;</span></div>
+                    <div class="wn-cc" id="wn-cc"><span>Commission earned today</span><b id="wn-com">&#8358;0</b><span>Produce collected today</span><b class="sm" id="wn-kg">0 kg</b></div>
+                    <p class="wn-qa">Quick actions</p>
+                    <div class="wn-tiles">
+                      <button type="button" class="wn-tile is-main" id="wn-rec"><i aria-hidden="true">&#43;</i>Record a collection from Terver</button>
+                      <button type="button" class="wn-tile" tabindex="-1" aria-disabled="true"><i aria-hidden="true">&#127806;</i>Update market prices</button>
+                      <button type="button" class="wn-tile" tabindex="-1" aria-disabled="true"><i aria-hidden="true">&#129489;&#8205;&#127806;</i>Register a new farmer</button>
+                    </div>
+                    <div class="wn-act" id="wn-act"><p>No collections yet today.</p></div>
+                  </div>
+
+                  <div class="wn-pg" data-p="add">
+                    <div class="wn-top"><button type="button" id="wn-back" aria-label="Back">&lsaquo;</button>Add product</div>
+                    <div class="wn-lbl">Farmer</div>
+                    <div class="wn-field"><span>Terver A.</span><span aria-hidden="true">&#10003;</span></div>
+                    <div class="wn-lbl">Produce</div>
+                    <div class="wn-chips" id="wn-crops" role="radiogroup" aria-label="Produce">
+                      <button type="button" class="wn-chip is-on" role="radio" aria-checked="true" data-c="0">Paddy rice</button>
+                      <button type="button" class="wn-chip" role="radio" aria-checked="false" data-c="1">Maize</button>
+                      <button type="button" class="wn-chip" role="radio" aria-checked="false" data-c="2">Soybean</button>
+                    </div>
+                    <div class="wn-lbl">Weight</div>
+                    <div class="wn-field"><span>Bags of 100 kg</span><span class="wn-step"><button type="button" id="wn-minus" aria-label="One bag fewer">&minus;</button><b id="wn-bags">5</b><button type="button" id="wn-plus" aria-label="One bag more">+</button></span></div>
+                    <div class="wn-sum"><span>Market price today</span><b id="wn-pp">&#8358;340/kg</b><span>Value</span><b id="wn-val">&#8358;170,000</b><span>Your commission</span><b id="wn-cm">&#8358;3,400</b></div>
+                    <button type="button" class="wn-btn" id="wn-sub">Submit</button>
+                  </div>
+
+                  <div class="wn-pg" data-p="ok">
+                    <div class="wn-ok">
+                      <div class="wn-tickmark" aria-hidden="true">&#10003;</div>
+                      <h4 id="wn-okh">Paddy rice added</h4>
+                      <p id="wn-okp">Linked to Terver&rsquo;s profile.</p>
+                      <div class="wn-q" id="wn-q">
+                        <small>One question for Terver</small>
+                        <p id="wn-qt"></p>
+                        <div class="wn-ans" id="wn-ans" role="radiogroup"></div>
+                      </div>
+                      <button type="button" class="wn-btn" id="wn-done" disabled>Save and finish</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wn-sim-side" aria-live="polite">
+              <p>Each collection adds to the agent&rsquo;s commission and to Terver&rsquo;s profile. No visit asks more than one extra question.</p>
+              <div class="wn-prof">
+                <div class="wn-prof-h"><div class="wn-ring" id="wn-ring"><b id="wn-pct">17%</b></div><div><b>Terver&rsquo;s profile</b><span id="wn-pst">Registered. Nothing else yet.</span></div></div>
+                <ul class="wn-rows" id="wn-rows">
+                  <li class="is-done" data-k="name"><i aria-hidden="true"></i><span>Name and phone<b>Terver A. &middot; registered</b></span></li>
+                  <li data-k="sales"><i aria-hidden="true"></i><span>What he sells<b id="wn-sales">No sales yet</b></span></li>
+                  <li data-k="land"><i aria-hidden="true"></i><span>Owns his land?<b id="wn-v-land">Not asked yet</b></span></li>
+                  <li data-k="share"><i aria-hidden="true"></i><span>Share of harvest sold<b id="wn-v-share">Not asked yet</b></span></li>
+                  <li data-k="bvn"><i aria-hidden="true"></i><span>Bank Verification Number<b id="wn-v-bvn">Not asked yet</b></span></li>
+                  <li data-k="bank"><i aria-hidden="true"></i><span>Bank account<b id="wn-v-bank">Not asked yet</b></span></li>
+                </ul>
+              </div>
+              <div class="wn-stats">
+                <div><span>Collections</span><b id="wn-n">0</b></div>
+                <div><span>Questions this visit</span><b id="wn-qn">0</b></div>
+                <div><span>Questions so far</span><b id="wn-qa">0</b></div>
+              </div>
+              <p class="wn-ready" id="wn-ready" hidden>Terver&rsquo;s profile is complete after four ordinary visits, and he never sat through a long form. He&rsquo;s ready for a credit score.</p>
+              <button type="button" class="wn-reset" id="wn-reset">Start again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="wn-c7" aria-labelledby="wn-h7">
+        <header class="cs-inter"><div><p class="cs-eye"><span>07</span> Buyers</p><h2 id="wn-h7">An order you can follow</h2></div><div><p>One buyer told us they switched to phoning because the app went quiet after their first order. In the redesign, every order has a page that shows where the produce is: picked up from the farm, moved on, then delivered. It can be shared or downloaded for their records.</p><p>Behind it, the workshop asked for order alerts by email and WhatsApp for Winich&rsquo;s sales team, and contact details in every app.</p></div></header>
+        <div class="cs-media">
+          <div class="wn-strip" role="list" aria-label="Buyer and order screens">
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-offtakers.webp" width="393" height="849" loading="lazy" alt="A list of buyers with an Add Off-taker button" data-zoom><figcaption>Buyers</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-orders.webp" width="393" height="849" loading="lazy" alt="A buyer's orders, each marked Order Dispatched, with a Create Order button" data-zoom><figcaption>Orders</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-orderdetail.webp" width="393" height="849" loading="lazy" alt="Order dispatched: paddy rice, with pickup, transfer and delivery stops, and Share and Download buttons" data-zoom><figcaption>Follow an order</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-createorder.webp" width="393" height="1037" loading="lazy" alt="Create order: category, quantity, order reference, shipping cost and date" data-zoom><figcaption>Create an order</figcaption></figure>
+            <figure class="wn-sp" role="listitem"><img src="img/winich/s-account.webp" width="393" height="849" loading="lazy" alt="Create account, step one: name and contact details" data-zoom><figcaption>Sign up</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-ch" id="wn-c8" aria-labelledby="wn-h8">
+        <div class="cs-media">
+          <div class="wn-pair">
+            <figure class="cs-plate flush"><img src="img/winich/team.webp" width="1600" height="1200" loading="lazy" alt="Winich Farms' team and the Bopinc researchers together outside the office in Lagos" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/winich/present.webp" width="1200" height="1600" loading="lazy" alt="A team member presenting the new app designs on a screen on the last day of the workshop" data-zoom></figure>
+          </div>
+          <p class="cs-cap">The last day of the workshop, Lagos, 9 February 2024.</p>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>08</span> Handover</p>
+          <h2 id="wn-h8">What happened next</h2>
+          <p>Winich got a report, the journey maps and the redesigned app in Figma: onboarding, the agent home, farmers and their produce, market prices, commission, buyers and orders.</p>
+          <p>In October 2024 Winich announced a $3 million pre-Series A round, with debt to lease regional distribution hubs: the fulfilment centres that came up in the workshop. Moving produce closer to buyers was one of the problems we had heard about in Ikpayong.</p>
+          <p>What I&rsquo;d take from it: when people work around your app, look at what the workaround gives them. Here it was a quick answer and no forms. The redesign tries to give them both.</p>
+        </div></div>
+      </section>
+
+      <footer class="cs-credits"><dl><div><dt>Client</dt><dd>Winich Farms, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Farmers and farmer agents in Ikpayong and a grain market in Makurdi, Benue State, and buyers by video call, February 2024</dd></div><div><dt>Delivered</dt><dd>Agent app and buyer app designs, journey maps, report</dd></div></dl></footer>
+    </div>
     <a class="next cs-next" href="/kaykav-lms"><span class="dim">Next project</span><b>KayKav Academy &rarr;</b></a>
   </article>
 </main>
@@ -6558,4 +6958,96 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
   });
   show('home');
   window.__jk = { show: show, note: note, get cur() { return cur; } };
+})();
+/* Winich (case 12): One sale, one question */
+(function () {
+  var sim = document.getElementById('wn-sim'); if (!sim) return;
+  function $(id) { return document.getElementById(id); }
+  var CROPS = [{ n: 'Paddy rice', p: 340 }, { n: 'Maize', p: 410 }, { n: 'Soybean', p: 560 }];
+  var RATE = 0.02; // sample commission rate for the demo
+  var QS = [
+    { k: 'land', q: 'Does Terver own the land he farms?', a: ['Yes, he owns it', 'No, he rents it'] },
+    { k: 'share', q: 'How much of his harvest does he sell?', a: ['Less than 50%', 'About 50%', '70 to 90%', 'All of it'] },
+    { k: 'bvn', q: 'Does Terver have a Bank Verification Number?', a: ['Yes, entered', 'Not yet'] },
+    { k: 'bank', q: 'Add Terver’s bank account so he can be paid by transfer?', a: ['Added', 'He prefers cash for now'] }
+  ];
+  var st;
+  function fmt(n) { return '₦' + Math.round(n).toLocaleString('en-NG'); }
+  function reset() {
+    st = { crop: 0, bags: 5, n: 0, com: 0, kg: 0, sales: [], ans: {}, qAll: 0, qVisit: 0, pick: null };
+    $('wn-com').textContent = fmt(0); $('wn-kg').textContent = '0 kg';
+    $('wn-act').innerHTML = '<p>No collections yet today.</p>';
+    QS.forEach(function (q) { var b = $('wn-v-' + q.k); b.textContent = 'Not asked yet'; b.parentNode.parentNode.classList.remove('is-done', 'is-new'); });
+    $('wn-sales').textContent = 'No sales yet'; $('wn-sales').parentNode.parentNode.classList.remove('is-done', 'is-new');
+    $('wn-ready').hidden = true; $('wn-rec').disabled = false;
+    $('wn-rec').lastChild.textContent = 'Record a collection from Terver';
+    setCrop(0); st.bags = 5; calc(); prof(); go('home');
+  }
+  function go(p) { sim.querySelectorAll('.wn-pg').forEach(function (el) { el.classList.toggle('is-on', el.getAttribute('data-p') === p); }); st.page = p; }
+  function setCrop(i) {
+    st.crop = i;
+    $('wn-crops').querySelectorAll('.wn-chip').forEach(function (b, j) { b.classList.toggle('is-on', j === i); b.setAttribute('aria-checked', j === i ? 'true' : 'false'); });
+    calc();
+  }
+  function calc() {
+    var c = CROPS[st.crop], kg = st.bags * 100, val = kg * c.p;
+    $('wn-bags').textContent = st.bags; $('wn-pp').textContent = fmt(c.p) + '/kg';
+    $('wn-val').textContent = fmt(val); $('wn-cm').textContent = fmt(val * RATE);
+  }
+  function done() { var d = 1; d += st.n ? 1 : 0; QS.forEach(function (q) { if (st.ans[q.k]) d++; }); return d; }
+  function prof() {
+    var d = done(), pct = Math.round(d / 6 * 100);
+    $('wn-ring').style.setProperty('--p', pct); $('wn-pct').textContent = pct + '%';
+    $('wn-n').textContent = st.n; $('wn-qn').textContent = st.qVisit; $('wn-qa').textContent = st.qAll;
+    var left = 6 - d;
+    $('wn-pst').textContent = left ? (st.n ? st.n + (st.n === 1 ? ' collection' : ' collections') + ' recorded. ' + left + ' to go.' : 'Registered. Nothing else yet.') : 'Complete.';
+    if (!left) { $('wn-ready').hidden = false; $('wn-rec').lastChild.textContent = 'Record another collection'; }
+  }
+  function mark(k, txt) {
+    var b = k === 'sales' ? $('wn-sales') : $('wn-v-' + k), li = b.parentNode.parentNode;
+    b.textContent = txt; li.classList.add('is-done'); li.classList.remove('is-new'); void li.offsetWidth; li.classList.add('is-new');
+  }
+  function nextQ() { for (var i = 0; i < QS.length; i++) if (!st.ans[QS[i].k]) return QS[i]; return null; }
+  function submit() {
+    var c = CROPS[st.crop], kg = st.bags * 100, com = kg * c.p * RATE;
+    st.n++; st.kg += kg; st.com += com; st.qVisit = 0;
+    st.sales.unshift({ n: c.n, kg: kg });
+    $('wn-com').textContent = fmt(st.com); $('wn-kg').textContent = st.kg.toLocaleString('en-NG') + ' kg';
+    var cc = $('wn-cc'); cc.classList.remove('is-tick'); void cc.offsetWidth; cc.classList.add('is-tick');
+    $('wn-act').innerHTML = st.sales.slice(0, 3).map(function (s) { return '<div><i aria-hidden="true">&#127806;</i>' + s.n + ', ' + s.kg.toLocaleString('en-NG') + ' kg<span>Terver</span></div>'; }).join('');
+    var kinds = {}; st.sales.forEach(function (s) { kinds[s.n] = (kinds[s.n] || 0) + s.kg; });
+    mark('sales', Object.keys(kinds).map(function (k) { return k + ' ' + kinds[k].toLocaleString('en-NG') + ' kg'; }).join(', '));
+    $('wn-okh').textContent = c.n + ', ' + kg.toLocaleString('en-NG') + ' kg added';
+    $('wn-okp').textContent = 'Linked to Terver’s profile. ' + fmt(com) + ' commission.';
+    var q = nextQ(), box = $('wn-q'), ans = $('wn-ans'), btn = $('wn-done');
+    st.pick = null;
+    if (q) {
+      box.hidden = false; $('wn-qt').textContent = q.q; ans.setAttribute('aria-label', q.q);
+      ans.innerHTML = q.a.map(function (a, i) { return '<button type="button" role="radio" aria-checked="false" data-i="' + i + '">' + a + '</button>'; }).join('');
+      btn.disabled = true; btn.textContent = 'Save and finish'; st.q = q;
+    } else {
+      box.hidden = true; btn.disabled = false; btn.textContent = 'Finish'; st.q = null;
+    }
+    prof(); go('ok');
+  }
+  function answer(i) {
+    st.pick = i;
+    $('wn-ans').querySelectorAll('button').forEach(function (b, j) { b.classList.toggle('is-on', j === i); b.setAttribute('aria-checked', j === i ? 'true' : 'false'); });
+    $('wn-done').disabled = false;
+  }
+  function finish() {
+    if (st.q && st.pick != null) { st.ans[st.q.k] = st.q.a[st.pick]; st.qAll++; st.qVisit = 1; mark(st.q.k, st.q.a[st.pick]); }
+    prof(); go('home');
+  }
+  $('wn-rec').addEventListener('click', function () { if (st.n === 0) { st.bags = 5; } calc(); go('add'); });
+  $('wn-back').addEventListener('click', function () { go('home'); });
+  $('wn-crops').addEventListener('click', function (e) { var b = e.target.closest('.wn-chip'); if (b) setCrop(+b.getAttribute('data-c')); });
+  $('wn-minus').addEventListener('click', function () { st.bags = Math.max(1, st.bags - 1); calc(); });
+  $('wn-plus').addEventListener('click', function () { st.bags = Math.min(40, st.bags + 1); calc(); });
+  $('wn-sub').addEventListener('click', submit);
+  $('wn-ans').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) answer(+b.getAttribute('data-i')); });
+  $('wn-done').addEventListener('click', finish);
+  $('wn-reset').addEventListener('click', reset);
+  reset();
+  window.__wn = { reset: reset, submit: submit, answer: answer, finish: finish, setCrop: setCrop, get st() { return st; } };
 })();</script>
