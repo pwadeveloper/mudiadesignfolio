@@ -1779,11 +1779,12 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .hx-bar .hx-prog { position: static; flex: 1; }
 @media (max-width: 860px) {
   .hx .hx-pin { justify-content: flex-start; padding: 64px 0 28px; }
-  .hx .hx-track { height: auto; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; width: auto; padding-bottom: 6px; }
-  .wk-intro { width: 78vw; scroll-snap-align: start; gap: 28px; }
+  .hx .hx-track { height: auto; gap: 14px; flex-direction: column; align-items: stretch; overflow: visible; scroll-snap-type: none; width: auto; padding-bottom: 6px; }
+  .wk-intro { width: auto; gap: 18px; padding: 0 0 10px; }
   .wk-intro h2 { font-size: clamp(40px, 12vw, 60px); }
   .wk-hint { display: none; }
-  .po { width: 80vw; height: min(132vw, 580px); scroll-snap-align: start; }
+  .po { width: auto; height: min(118vw, 540px); }
+  .po-end { height: auto; min-height: 260px; }
   .po:hover { transform: none; }
   .hx-bar { display: none; }
 }
