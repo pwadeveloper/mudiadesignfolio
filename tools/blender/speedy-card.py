@@ -12,8 +12,9 @@ os.makedirs(OUT, exist_ok=True)
 W, H, T, R = 8.56, 5.398, 0.08, 0.318
 
 def font(weight):
+    name = weight if '-' in weight else 'Inter-' + weight      # 'Bold' means Inter Bold; 'CourierPrime-Bold' is a file name
     for ext in ('otf', 'ttf'):
-        p = os.path.join(FONT_DIR, 'Inter-%s.%s' % (weight, ext))
+        p = os.path.join(FONT_DIR, '%s.%s' % (name, ext))
         if os.path.exists(p): return bpy.data.fonts.load(p, check_existing=True)
     raise FileNotFoundError(weight)
 
@@ -148,8 +149,9 @@ def text(body, weight, size, pos, align, m, back=False, depth=.0012, spacing=1.0
     if back: ob.rotation_euler = (0, math.pi, 0)
     return child(ob)
 
-# front: chip mid-left, etched wordmark bottom-left, contactless bottom-right
-CHIP = (.15, .4585); cx, cy = F(*CHIP); cw, ch = .1 * W, .117 * H
+# front, laid out like the live card in the case study: chip top-left with the contactless mark beside it,
+# wordmark top-right, the number across the middle, holder and expiry along the bottom
+CHIP = (.107, .1505); cx, cy = F(*CHIP); cw, ch = .1 * W, .117 * H
 chip = child(prism('Chip', rrect(cw, ch, .11, 10, cx, cy), T - .002, T + .012)); chip.data.materials.append(gold_m)
 cb = chip.modifiers.new('b', 'BEVEL'); cb.width = .02; cb.segments = 3
 def bar(x, y, w, h):
@@ -157,26 +159,34 @@ def bar(x, y, w, h):
     o.data.materials.append(groove_m); child(o)
 for yy in (.34, .66): bar(.5, yy, .96, .04)
 bar(.33, .5, .04, .3); bar(.67, .5, .04, .3); bar(.5, .18, .04, .32); bar(.5, .82, .04, .32)
-text('speedy', 'Bold', .5, F(.06, .93), 'LEFT', etch_m, spacing=.97)
-for i, r in enumerate((.13, .21, .29, .37)):
+for i, r in enumerate((.1, .16, .22, .28)):
     pts = [(math.cos(math.radians(a)) * r, math.sin(math.radians(a)) * r) for a in range(-38, 39, 4)]
     cu = bpy.data.curves.new('nfc%d' % i, 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
     for p, (x, y) in zip(sp.points, pts): p.co = (x, y, 0, 1)
-    cu.bevel_depth = .018; cu.bevel_resolution = 1; cu.use_fill_caps = True
-    o = link(bpy.data.objects.new('Contactless%d' % i, cu)); x, y = F(.86, .905); o.location = (x, y, T + .001); o.scale = (1, 1, .08)
+    cu.bevel_depth = .015; cu.bevel_resolution = 1; cu.use_fill_caps = True
+    o = link(bpy.data.objects.new('Contactless%d' % i, cu)); x, y = F(.19, .1505); o.location = (x, y, T + .001); o.scale = (1, 1, .08)
     o.data.materials.append(dim_m); child(o)
+text('speedy', 'Bold', .5, F(.945, .205), 'RIGHT', etch_m, spacing=.97)
 
-# back: magnetic stripe, signature panel, the sample details from the case study
+# the number: twelve etched dots in three groups, then 4821 in Courier, as on the live card
+NUM_SIZE, NUM_BASE = .52, .555
+adv = NUM_SIZE * .6                                         # Courier's advance is 0.6 em
+x0 = -W / 2 + .066 * W; ybase = H / 2 - NUM_BASE * H
+for gi in range(3):
+    for k in range(4):
+        dx = x0 + (gi * 5.6 + k + .5) * adv
+        dot = child(prism('Dot', rrect(.16, .16, .08, 6, dx, ybase + .15), T, T + .0024)); dot.data.materials.append(etch_m)
+text('4821', 'CourierPrime-Bold', NUM_SIZE, (x0 + 16.8 * adv, ybase), 'LEFT', etch_m)
+text('CARD HOLDER', 'Medium', .19, F(.06, .795), 'LEFT', dim_m, spacing=1.1)
+text('SANI A.', 'Bold', .3, F(.06, .885), 'LEFT', etch_m, spacing=1.04)
+text('EXPIRES', 'Medium', .19, F(.94, .795), 'RIGHT', dim_m, spacing=1.1)
+text('08/28', 'Bold', .3, F(.94, .885), 'RIGHT', etch_m, spacing=1.04)
+
+# back: just the magnetic stripe, the signature panel and the wordmark
 stripe = child(prism('Stripe', [(-W / 2 + .004, -.085 * H), (W / 2 - .004, -.085 * H), (W / 2 - .004, .085 * H), (-W / 2 + .004, .085 * H)], -.0025, .0002))
 stripe.location = (0, H / 2 - .2 * H, 0); stripe.data.materials.append(stripe_m)
 px, py = B(.06, .385); panel = child(prism('Panel', rrect(.56 * W, .12 * H, .03, 4, px - .28 * W, py - .06 * H), -.002, .0002)); panel.data.materials.append(panel_m)
-text('AUTHORISED SIGNATURE', 'Medium', .13, B(.06, .37), 'LEFT', dim_m, back=True, spacing=1.12)
 text('speedy', 'Bold', .36, B(.94, .48), 'RIGHT', etch_m, back=True, spacing=.97)
-text('5399  ••••  ••••  4821', 'Medium', .36, B(.06, .7), 'LEFT', etch_m, back=True)
-text('CARD HOLDER', 'Medium', .13, B(.06, .79), 'LEFT', dim_m, back=True, spacing=1.12)
-text('SANI A.', 'Bold', .27, B(.06, .875), 'LEFT', etch_m, back=True, spacing=1.04)
-text('VALID THRU', 'Medium', .13, B(.94, .79), 'RIGHT', dim_m, back=True, spacing=1.12)
-text('08/28', 'Bold', .27, B(.94, .875), 'RIGHT', etch_m, back=True, spacing=1.04)
 
 # curves and type become plain meshes, so the GLB carries them exactly as modelled
 dg = bpy.context.evaluated_depsgraph_get()
