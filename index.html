@@ -1733,6 +1733,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .po-paper { background: #fbf7f1; }
 .po-taupe { background: #b9a898; }
 .po-or { background: #f3b48f; }
+.po-soil { background: #ddc9a8; }
 .po-ink { background: #161514; --pi: #f1e9df; --pm: rgba(241,233,223,.62); --pr: rgba(241,233,223,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
 .po-end { background: linear-gradient(165deg, var(--sand) -25%, var(--or2) 28%, var(--red) 72%, #000 125%); --pi: #fff; --pm: rgba(255,255,255,.78); --pr: rgba(255,255,255,.25); }
 .po-h { display: flex; align-items: center; gap: 10px; }
@@ -1787,7 +1788,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 }
 @media (prefers-reduced-motion: reduce) { .po, .po-art img { transition: none; } }
 .hx .po, .hx .po .po-t, .hx .po .po-h b { color: var(--pi); }
-.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em { color: var(--or); }
+.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em { color: var(--or); }
 .hx .po-or .po-t em, .hx .po-end .po-t em { color: #161514; }
 
 /* ============ Hero: one sentence, with the work inside it ============ */
@@ -1868,6 +1869,155 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .st-card3d:not(.is-live) .c3-view { cursor: auto; }
 @media (max-width: 640px) { .st-card3d.is-live .c3-flip { position: static; display: block; margin: 4px auto 2px; } }
 .ccard .spec-num, .ccard .cc-meta { text-shadow: 0 1px 0 rgba(0,0,0,.28), 0 -1px 0 rgba(255,255,255,.12); }
+
+/* ============ Esoko (case 07): sun-dried paper, laterite earth, Esoko orange. The signature is a keypad phone running the USSD flow ============ */
+.ek-view { --c-bg: #f3ecdf; --c-ink: #1f1a13; --c-muted: #6b6153; --c-rule: #ddd1bc; --c-plate: #e6d7bd; --c-plate2: #2a1d12; --c-accent: #b4421a; --c-act: #d9561f; --c-act-ink: #fff; --c-display: "Instrument Serif", Georgia, serif; --c-title-w: 400; --c-title-ls: -.025em; --ek-or: #e8661f; --ek-earth: #2a1d12; --ek-soil: #6b4a2f; }
+.ek-view .glance { --g-bg-dot: #f3ecdf; --g-panel: #e9dcc4; }
+.ek-view .g-proof b { font-family: var(--c-display); font-weight: 400; }
+.ek-view .cs-text h2 em, .ek-view .cs-inter h2 em { font-style: italic; }
+
+/* chapter 01: the audit, as a paper note */
+.ek-audit { background: #fffaf1; border: 1px solid var(--c-rule); }
+.ek-audit-k { font: 600 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent); }
+.ek-audit-l { list-style: none; margin: 14px 0 0; padding: 0; }
+.ek-audit-l li { padding: 12px 0; border-top: 1px solid var(--c-rule); font-size: 16px; line-height: 1.55; }
+.ek-audit-l b { font-weight: 600; }
+
+/* chapter 02: three portraits */
+.ek-portraits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+.ek-portraits img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 4; }
+
+/* chapter 03: the scale, and the notes */
+.ek-scale { background: var(--ek-earth); color: #f3ecdf; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px clamp(14px, 3vw, 40px); padding: clamp(26px, 4.5vw, 72px) clamp(18px, 4vw, 64px); }
+.ek-scale-bag { text-align: center; }
+.ek-kg { display: block; font-family: var(--c-display); font-size: clamp(72px, 9.5vw, 168px); line-height: .85; letter-spacing: -.03em; }
+.ek-kg small { font-size: .32em; letter-spacing: 0; margin-left: .08em; }
+.ek-scale-bag.is-paid .ek-kg { color: var(--ek-or); }
+.ek-tag { display: inline-block; margin-top: 12px; font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.ek-scale-vs { font-family: var(--c-display); font-style: italic; font-size: clamp(20px, 2vw, 30px); opacity: .8; }
+.ek-scale-c { grid-column: 1 / -1; margin-top: clamp(18px, 2.6vw, 34px); padding-top: 18px; border-top: 1px solid rgba(243,236,223,.18); font-size: 16px; line-height: 1.6; color: rgba(243,236,223,.82); max-width: 60ch; }
+.ek-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); }
+.ek-note { background: #fffaf1; border: 1px solid var(--c-rule); border-top: 3px solid var(--ek-or); padding: 18px 18px 20px; }
+.ek-note b { display: block; font-family: var(--c-display); font-weight: 400; font-size: 23px; line-height: 1.1; letter-spacing: -.01em; }
+.ek-note p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--c-muted); }
+
+/* chapter 05: the workshop wall */
+.ek-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); }
+.ek-board figure { height: 100%; }
+.ek-board img { width: 100%; height: 100%; object-fit: cover; }
+.ek-b1, .ek-b3 { grid-column: span 2; }
+.ek-b2 { grid-row: span 2; }
+.ek-b4 img, .ek-b5 img, .ek-b6 img { aspect-ratio: 4 / 3; }
+
+/* chapter 06: the phone */
+.ek-sim { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: center; padding: clamp(28px, 5vw, 80px) clamp(18px, 5vw, 88px); background: radial-gradient(70% 90% at 30% 40%, #4a3320 0, var(--ek-earth) 70%); color: #f3ecdf; }
+.ek-sim-phone { display: flex; justify-content: center; }
+.ek-ph { width: 268px; padding: 18px 16px 24px; border-radius: 44px 44px 34px 34px; background: linear-gradient(160deg, #46443f 0%, #252421 46%, #171614 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.5), 0 40px 70px -30px rgba(0,0,0,.85), 0 10px 22px -12px rgba(0,0,0,.7); user-select: none; -webkit-user-select: none; }
+.ek-ph-top { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 12px; }
+.ek-ph-ear { width: 54px; height: 5px; border-radius: 3px; background: #0d0d0c; box-shadow: inset 0 1px 1px rgba(0,0,0,.8); }
+.ek-ph-brand { font: 700 10px/1 var(--sans); letter-spacing: .32em; color: rgba(255,255,255,.42); }
+.ek-lcd { height: 250px; display: flex; flex-direction: column; border-radius: 8px; padding: 7px 10px 6px; background: linear-gradient(180deg, #cdd9ac 0%, #bfcd99 100%); color: #1c2611; box-shadow: inset 0 0 0 2px #0f0f0e, inset 0 3px 10px rgba(0,0,0,.35); font: 500 12.5px/1.38 "JetBrains Mono", ui-monospace, monospace; }
+.ek-lcd-bar { display: flex; align-items: center; justify-content: space-between; font-size: 10px; opacity: .8; }
+.ek-sig { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 9px; }
+.ek-sig i { width: 2.5px; background: currentColor; }
+.ek-sig i:nth-child(1) { height: 3px; } .ek-sig i:nth-child(2) { height: 5px; } .ek-sig i:nth-child(3) { height: 7px; } .ek-sig i:nth-child(4) { height: 9px; }
+.ek-bat { width: 17px; height: 8px; border: 1.5px solid currentColor; border-radius: 1px; position: relative; background: linear-gradient(90deg, currentColor 70%, transparent 70%); }
+.ek-lcd-body { flex: 1; min-height: 0; overflow-y: auto; margin-top: 6px; scrollbar-width: none; }
+.ek-lcd-body::-webkit-scrollbar { display: none; }
+.ek-lcd-body p { margin: 0 0 5px; white-space: pre-line; }
+.ek-lcd-body .ek-dim { opacity: .7; }
+.ek-opt { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 1px 4px; margin: 0 -4px; border-radius: 2px; cursor: pointer; }
+.ek-opt:hover, .ek-opt.is-hot { background: #1c2611; color: #cdd9ac; }
+.ek-opt:focus-visible { outline: 2px solid #1c2611; outline-offset: 0; }
+.ek-busy::after { content: ""; display: inline-block; width: 1ch; animation: ek-dots 1s steps(4) infinite; overflow: hidden; vertical-align: bottom; }
+@keyframes ek-dots { 0% { width: 0; } 100% { width: 3ch; } }
+.ek-lcd-reply { display: flex; align-items: center; gap: 6px; border-top: 1px dashed rgba(28,38,17,.45); padding-top: 4px; margin-top: 4px; }
+.ek-lcd-reply b { font-weight: 700; min-width: 1ch; }
+.ek-caret { width: 7px; height: 13px; background: currentColor; animation: ek-blink 1s steps(2) infinite; }
+@keyframes ek-blink { 50% { opacity: 0; } }
+.ek-lcd-soft { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; padding-top: 4px; border-top: 1px solid rgba(28,38,17,.25); margin-top: 4px; }
+.ek-nav { display: grid; grid-template-columns: 1fr 64px 1fr; grid-template-rows: 28px 28px; gap: 6px 10px; align-items: center; margin: 16px 2px 12px; }
+.ek-k { appearance: none; border: 0; cursor: pointer; color: #ece8df; background: linear-gradient(180deg, #3b3a36, #262522); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 #0c0c0b; font-family: var(--sans); transition: transform .06s, filter .12s; touch-action: manipulation; }
+.ek-k:active, .ek-k.is-down { transform: translateY(1.5px); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 #0c0c0b; filter: brightness(1.25); }
+.ek-k:focus-visible { outline: 2px solid var(--ek-or); outline-offset: 2px; }
+.ek-soft { height: 22px; border-radius: 11px; font-size: 13px; line-height: 1; color: rgba(255,255,255,.75); }
+.ek-nav .ek-soft:first-child { grid-column: 1; grid-row: 1; }
+.ek-nav .ek-soft:nth-child(3) { grid-column: 3; grid-row: 1; }
+.ek-ok { grid-column: 2; grid-row: 1 / span 2; height: 62px; border-radius: 18px; }
+.ek-call, .ek-end { height: 24px; border-radius: 12px; display: grid; place-items: center; }
+.ek-call { grid-column: 1; grid-row: 2; }
+.ek-end { grid-column: 3; grid-row: 2; }
+.ek-call svg, .ek-end svg { width: 16px; height: 16px; }
+.ek-call svg { fill: #6fd46a; } .ek-end svg { fill: #ff5a4a; }
+.ek-call.is-ready { animation: ek-ring 1.6s ease-in-out infinite; }
+@keyframes ek-ring { 0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 #0c0c0b, 0 0 0 0 rgba(111,212,106,.6); } 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 #0c0c0b, 0 0 0 6px rgba(111,212,106,0); } }
+.ek-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px 9px; }
+.ek-pad .ek-k { height: 34px; border-radius: 12px 12px 14px 14px; display: flex; align-items: baseline; justify-content: center; gap: 5px; padding-top: 6px; }
+.ek-pad .ek-k b { font-size: 16px; font-weight: 600; }
+.ek-pad .ek-k small { font-size: 9px; opacity: .55; letter-spacing: .04em; }
+
+.ek-sim-side { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.ek-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ek-try span { width: 100%; font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: rgba(243,236,223,.6); margin-bottom: 4px; }
+.ek-try button { font: 500 14px/1 var(--sans); color: #f3ecdf; background: rgba(243,236,223,.08); border: 1px solid rgba(243,236,223,.22); border-radius: 999px; padding: 10px 14px; cursor: pointer; transition: background .2s, border-color .2s; }
+.ek-try button:hover { background: rgba(232,102,31,.22); border-color: var(--ek-or); }
+.ek-try button:focus-visible { outline: 2px solid var(--ek-or); outline-offset: 2px; }
+.ek-map, .ek-map ol { list-style: none; margin: 0; padding: 0; }
+.ek-map > li { padding: 10px 0; border-top: 1px solid rgba(243,236,223,.14); font-size: 17px; color: rgba(243,236,223,.58); transition: color .25s; }
+.ek-map li b { display: inline-block; width: 1.6em; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: .86em; opacity: .7; }
+.ek-map > li > span { display: block; margin: 3px 0 0 1.85em; font-size: 13px; opacity: .8; }
+.ek-map ol { margin: 6px 0 0 1.85em; }
+.ek-map ol li { padding: 3px 0; font-size: 15px; }
+.ek-map li.is-on { color: #f3ecdf; }
+.ek-map li.is-on > b { color: var(--ek-or); opacity: 1; }
+.ek-map li.is-here { color: var(--ek-or); }
+.ek-why { padding: 18px 20px; border-radius: 2px; background: rgba(243,236,223,.07); border-left: 3px solid var(--ek-or); }
+.ek-why-k { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ek-or); }
+#ek-why { margin-top: 10px; font-size: 16px; line-height: 1.6; min-height: 4.8em; }
+.ek-steps { margin-top: 12px; font: 500 13px/1 "JetBrains Mono", monospace; color: rgba(243,236,223,.6); }
+.ek-steps span { color: #f3ecdf; }
+.ek-flowboard { background: #fff; }
+.ek-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+@media (max-width: 600px) { .ek-boards { grid-template-columns: minmax(0, 1fr); } }
+
+/* chapter 07: tablet screens */
+.ek-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px); align-items: start; }
+.ek-tab { margin: 0; }
+.ek-tab:nth-child(1) { grid-column: 1 / -1; }
+.ek-tab:nth-child(2) { grid-column: 1; grid-row: 2; }
+.ek-tab:nth-child(4) { grid-column: 2; grid-row: 2; }
+.ek-tab:nth-child(3) { grid-column: 1; grid-row: 3; }
+.ek-tab:nth-child(5) { grid-column: 2; grid-row: 3; }
+.ek-tab-i { background: #1b1916; padding: clamp(8px, 1vw, 12px); border-radius: 20px; box-shadow: 0 22px 40px -26px rgba(42,29,18,.7); }
+.ek-tab-i img { display: block; width: 100%; height: auto; border-radius: 10px; cursor: zoom-in; }
+.ek-tab figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--c-muted); }
+.ek-tab figcaption b { font-family: "JetBrains Mono", monospace; font-weight: 500; color: var(--c-accent); margin-right: 6px; }
+
+@media (max-width: 1100px) {
+  .ek-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .ek-sim { grid-template-columns: minmax(0, 1fr); }
+  .ek-sim-side { gap: 18px; }
+  .ek-why { order: -1; }
+}
+@media (max-width: 600px) {
+  .ek-portraits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ek-scale { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .ek-scale-c { text-align: left; }
+  .ek-notes { grid-template-columns: minmax(0, 1fr); }
+  .ek-board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+  .ek-b1, .ek-b3 { grid-column: 1 / -1; }
+  .ek-b2 { grid-row: auto; }
+  .ek-b2 img, .ek-b4 img, .ek-b5 img, .ek-b6 img { aspect-ratio: 1 / 1; }
+  .ek-tabs { grid-template-columns: minmax(0, 1fr); }
+  .ek-tab:nth-child(n) { grid-column: 1; grid-row: auto; }
+  .ek-sim { padding: 28px 14px; }
+  .ek-map ol li { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ek-caret, .ek-call.is-ready, .ek-busy::after { animation: none; }
+}
 </style>
 
 <!-- ============================== HOME ============================== -->
@@ -2018,12 +2168,12 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 
   <section class="hx" id="work" aria-label="Selected work">
     <div class="hx-pin">
-      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 06</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
-      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 06</span></div></div>
+      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 07</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
+      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 07</span></div></div>
   </section>
 
   <ul id="hx-sr" hidden></ul><div id="preview" hidden></div>
-  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}]</script>
+  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}]</script>
 </main>
 
 <!-- ============================== CASE 01 ============================== -->
@@ -3254,6 +3404,226 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
       </section>
       <footer class="cs-credits"><dl><div><dt>Client</dt><dd>Gova Pay, a mobile wallet for Nigerians</dd></div><div><dt>Role</dt><dd>Product design</dd></div><div><dt>Scope</dt><dd>Onboarding and verification, login, transfers, airtime and bills, virtual dollar card, components</dd></div><div><dt>Handoff</dt><dd>Annotated flows, a developer's note on every screen</dd></div></dl></footer>
     </div>
+    <a class="next cs-next" href="/esoko"><span class="dim">Next project</span><b>Esoko &rarr;</b></a>
+  </article>
+</main>
+<main data-view="esoko" class="cs-view ek-view" hidden>
+  <article class="cs frame" id="ek">
+    <header class="topbar">
+      <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
+      <div class="stack dim"><span>Project No. 07</span><span>Agritech</span></div>
+      <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
+      <a class="contact" href="#contact">Get in Touch</a>
+    </header>
+    <header class="cs-head">
+      <h1 class="cs-title">Esoko</h1>
+      <div class="cs-sub">
+        <p class="cs-lede">Esoko has sent market prices, weather and farming advice to more than a million farmers in Ghana since 2008, always through the NGOs and partners who paid for it. In November 2023 it wanted to reach farmers directly, and it had no designer. For Bopinc and the GSMA AgriTech Accelerator, I went to the farms around Techiman, ran a three-day workshop with the Esoko team, and designed two products from scratch: a USSD service any phone can dial, and a tablet app for the agents who visit farmers.</p>
+        <div class="cs-meta"><ul class="cs-tags" aria-label="Project type"><li>UX research</li><li>Workshop facilitation</li><li>Product design</li><li>USSD</li></ul></div>
+      </div>
+    </header>
+    <figure class="cs-hero bleed"><div class="cs-plate" style="background:#6b4a2f"><img src="img/esoko/interview.webp" alt="Farmers and the research team sitting in a circle of plastic chairs under a tree near Techiman, talking" width="1600" height="899" decoding="async" data-zoom></div></figure>
+    <section class="glance" aria-labelledby="g-esoko"><div class="g-top"><h2 id="g-esoko">At a glance</h2><p>8 min read &middot; 8 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Esoko wanted farmers to sign up and pay for its services themselves. But many of its farmers can&rsquo;t read, their phones aren&rsquo;t smartphones, and the agents who sign them up do it on paper, in villages with little or no internet.</p></li><li><span class="k">What I did</span><p>Two days of interviews with farmers and farmer agents near Techiman, then a three-day workshop in Accra: user journeys, ideas, wireframes and, on the last days, the final designs for a USSD service and an agent tablet app.</p></li><li><span class="k">The result</span><p>A farmer can sign up from any phone, without typing a word, and ask for every service by SMS or by voice. Agents get one app to register farmers with consent, record their farms and file reports, even offline.</p></li></ol><div class="g-proof"><span class="k">Answers from dialling to a saved farm profile</span><b>6</b><p>on a keypad phone, with every choice read back before it is saved.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>For</dt><dd>Esoko, through Bopinc and the GSMA AgriTech Accelerator</dd></div><div><dt>Where</dt><dd>Techiman and Accra, Ghana</dd></div><div><dt>Products</dt><dd>USSD service and agent tablet app</dd></div></dl><nav class="g-jump" aria-label="Chapters"><span>Jump to a chapter</span><a href="#ek-c1" data-jump="ek-c1"><b>01</b>The brief</a><a href="#ek-c2" data-jump="ek-c2"><b>02</b>Field research</a><a href="#ek-c3" data-jump="ek-c3"><b>03</b>Farmers</a><a href="#ek-c4" data-jump="ek-c4"><b>04</b>Agents</a><a href="#ek-c5" data-jump="ek-c5"><b>05</b>Workshop</a><a href="#ek-c6" data-jump="ek-c6"><b>06</b>USSD service</a><a href="#ek-c7" data-jump="ek-c7"><b>07</b>Agent app</a><a href="#ek-c8" data-jump="ek-c8"><b>08</b>Handover</a></nav></div></section>
+    <div class="cs-body">
+
+      <section class="cs-ch" id="ek-c1" aria-labelledby="ek-h1">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/esoko/office.webp" width="1600" height="1200" loading="lazy" alt="The Esoko office in Accra: a wall printed with green crops and the words Esoko Farmer Helpline, with the team working at a table below it" data-zoom></figure>
+          <figure class="cs-plate ek-audit">
+            <p class="ek-audit-k">From the UX audit, before the workshop</p>
+            <ul class="ek-audit-l">
+              <li><b>Digimarket</b>, the web platform for partners: clear and consistent, but English only, and it needs an internet connection.</li>
+              <li><b>Insyt</b>, the survey tool: basic but easy to follow, used mostly by Esoko&rsquo;s own staff.</li>
+              <li><b>Design capacity:</b> no design team. Both new products had to be designed from scratch.</li>
+            </ul>
+          </figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>01</span> The brief</p>
+          <h2 id="ek-h1">Fifteen years of farmers, all met through someone else</h2>
+          <p>Esoko is one of the oldest agritech companies in Africa. Its content reaches farmers by SMS, voice calls and a call centre, and its agents carry it into villages. But every one of those farmers came through a partner project, and when a project ended, so did the relationship.</p>
+          <p>Esoko wanted to change that: sell to farmers directly and make the service worth paying for. It joined the GSMA AgriTech Accelerator, where Bopinc ran the design support for ten agritech startups. I led Bopinc&rsquo;s work with Esoko.</p>
+          <p>The audit set the brief. Two products, from scratch: something any farmer could sign up to on their own phone, and a tool for the agents who do the signing up today. Both had to work for people who can&rsquo;t read, and in places with little or no internet.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="ek-c2" aria-labelledby="ek-h2">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/esoko/village.webp" width="1600" height="899" loading="lazy" alt="The research team and farmers standing together in a village near Techiman" data-zoom></figure>
+          <div class="ek-portraits">
+            <figure class="cs-plate flush"><img src="img/esoko/farmer-woman.webp" width="1152" height="1600" loading="lazy" alt="A woman farmer in an Esoko t-shirt and a red head wrap, listening" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/esoko/farmer-elder.webp" width="968" height="1600" loading="lazy" alt="An older farmer in an Esoko t-shirt, looking at the camera" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/esoko/farmer-seated.webp" width="1068" height="1600" loading="lazy" alt="A farmer seated on a green plastic chair during an interview" data-zoom></figure>
+          </div>
+          <p class="cs-cap">Farmers and farmer agents near Techiman, Bono East. Everyone photographed signed a consent form for the research and its publication.</p>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>02</span> Field research</p>
+          <h2 id="ek-h2">Two days in Bono, with the people who would use it</h2>
+          <p>We flew into Accra and drove north to Techiman. Over two days we interviewed smallholder farmers and Esoko&rsquo;s farmer agents, and watched how they used the services they already had.</p>
+          <p>I wrote the research plan and both interview guides before we left. For farmers: how they plant, harvest and sell, whether they trust the market prices they hear, and what the SMS and voice messages are actually worth to them. For agents: what the role really involves, how often they see farmers, what farmers ask them, and how they are paid.</p>
+          <p>Each evening the team sat down with a field reflection sheet: what we heard, what we saw, what surprised us, and what we would change. That way, by the workshop, the insights were already written down.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="ek-c3" aria-labelledby="ek-h3">
+        <div class="cs-media">
+          <figure class="cs-plate ek-scale" aria-labelledby="ek-scale-c">
+            <div class="ek-scale-bag" aria-hidden="true"><span class="ek-kg">150<small>kg</small></span><span class="ek-tag">The bag</span></div>
+            <div class="ek-scale-vs" aria-hidden="true">paid as</div>
+            <div class="ek-scale-bag is-paid" aria-hidden="true"><span class="ek-kg">100<small>kg</small></span><span class="ek-tag">The price</span></div>
+            <p id="ek-scale-c" class="ek-scale-c">Aggregators had strong men lift a bag of grain, declared a 150&nbsp;kg bag to be 100&nbsp;kg, and paid for 100. The farmers wanted a proper scale, and they wanted Esoko to buy their grain instead.</p>
+          </figure>
+          <div class="ek-notes">
+            <div class="ek-note"><b>Inputs arrive late</b><p>A tractor to till the ground is needed in the first two weeks of the rains. It comes four weeks later. Fertiliser arrives near harvest.</p></div>
+            <div class="ek-note"><b>Many can&rsquo;t read</b><p>That makes SMS close to useless. Farmers prefer a phone call, and they prefer talking to an agent most of all.</p></div>
+            <div class="ek-note"><b>Wrong weather breaks trust</b><p>One wrong forecast at planting time and farmers stop believing the service.</p></div>
+            <div class="ek-note"><b>Storage and bagging</b><p>Storage keeps the harvest safe and lets it gain value. Farmers asked to be taught to bag grain the way premium buyers want.</p></div>
+            <div class="ek-note"><b>Ready for more</b><p>At least three in ten farmers we spoke to would use a smartphone, and some already did after an earlier Esoko project.</p></div>
+            <div class="ek-note"><b>Prices, ahead of time</b><p>Farmers want to know current market prices so they can plan when and where to sell.</p></div>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>03</span> What farmers told us</p>
+          <h2 id="ek-h3">The problem wasn&rsquo;t information. It was trust.</h2>
+          <p>Esoko&rsquo;s services were built to tell farmers things: prices, weather, advice. The farmers told us about being cheated, being too late and being left out.</p>
+          <p>The story everyone remembered was the scale. With no standard way to weigh grain, the person buying decided what a bag weighed, and paid for that.</p>
+          <p>Two findings shaped the design more than any other. A lot of the farmers can&rsquo;t read, so a text-only service shuts them out. And the agent, not the phone, is who they trust. Every product decision after this tried to respect both.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="ek-c4" aria-labelledby="ek-h4">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/esoko/agents.webp" width="1600" height="899" loading="lazy" alt="Two Esoko farmer agents in orange shirts working at a table" data-zoom></figure>
+          <figure class="cs-plate flush"><img src="img/esoko/agent.webp" width="1600" height="1195" loading="lazy" alt="A farmer agent holding a tablet, mid-conversation" data-zoom></figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>04</span> What agents told us</p>
+          <h2 id="ek-h4">The agents are the face of Esoko</h2>
+          <p>Esoko hires agents with a farming background, and it shows. They teach good practice beyond Esoko&rsquo;s own services, and they are the first call when a pest arrives. They also do the selling: winning farmers&rsquo; trust is their work.</p>
+          <ul>
+            <li><strong>No history.</strong> Agents had no record of their visits to each farmer, which made follow-up hard. One kept his own log in Google Docs.</li>
+            <li><strong>Several farmers, one number.</strong> Farmers without a phone wanted to sign up under someone else&rsquo;s.</li>
+            <li><strong>Long sign-ups.</strong> Agents asked so many questions at once that farmers refused to answer some of them.</li>
+            <li><strong>Distance.</strong> The villages are remote, the roads are hard, and transport is the agents&rsquo; biggest cost.</li>
+          </ul>
+        </div></div>
+      </section>
+
+      <section class="cs-wide" id="ek-c5" aria-labelledby="ek-h5">
+        <header class="cs-inter"><div><p class="cs-eye"><span>05</span> The workshop</p><h2 id="ek-h5">Three days, from sticky notes to screens</h2></div><div><p>Back in Accra I ran a product iteration workshop with the Esoko team. Day one turned the research into insights and user journeys, one for farmers and one for agents, each with its pain points and opportunities. Day two refined the strongest ideas and wireframed them on flip charts. On day three I designed the key screens in Figma while the team picked up open questions, and we closed with a roadmap.</p><p>The opportunities on those boards became the brief for the designs:</p><ul><li><strong>Link the farmer&rsquo;s account to their Ghana ID</strong>, so nobody has to type their name.</li><li><strong>Make sign-up short and instant</strong>, so the farmer sees the account exist on their phone.</li><li><strong>A voice version of every SMS service</strong>, delivered as a call.</li><li><strong>Let farmers sign up themselves</strong>, and still reach an agent in one step.</li><li><strong>Give agents an ID, visit reports and offline profiling</strong> that syncs when the internet returns.</li></ul></div></header>
+        <div class="cs-media">
+          <div class="ek-board">
+            <figure class="cs-plate flush ek-b1"><img src="img/esoko/journey-farmers.webp" width="1600" height="1023" loading="lazy" alt="User journey mapping worksheet for the USSD service and farmers, covered in yellow, orange and pink sticky notes" data-zoom></figure>
+            <figure class="cs-plate flush ek-b2"><img src="img/esoko/ws-sketch.webp" width="1306" height="1600" loading="lazy" alt="A workshop participant sketching wireframes on paper" data-zoom></figure>
+            <figure class="cs-plate flush ek-b3"><img src="img/esoko/journey-agents.webp" width="1600" height="1180" loading="lazy" alt="User journey mapping worksheet for the field agent app, with pain points in pink and opportunities in green" data-zoom></figure>
+            <figure class="cs-plate flush ek-b4"><img src="img/esoko/ws-wall.webp" width="1600" height="1200" loading="lazy" alt="Two people at a whiteboard covered in sticky notes during the workshop" data-zoom></figure>
+            <figure class="cs-plate flush ek-b5"><img src="img/esoko/learnings.webp" width="1600" height="1200" loading="lazy" alt="Worksheet titled our learnings from the field, filled with yellow and pink sticky notes" data-zoom></figure>
+            <figure class="cs-plate flush ek-b6"><img src="img/esoko/ws-room.webp" width="1600" height="1200" loading="lazy" alt="The Esoko team at laptops around the workshop table" data-zoom></figure>
+          </div>
+          <p class="cs-cap">The worksheets are Bopinc&rsquo;s, designed for the accelerator. Every board here was filled in by the Esoko team.</p>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="ek-c6" aria-labelledby="ek-h6">
+        <header class="cs-inter"><div><p class="cs-eye"><span>06</span> The USSD service</p><h2 id="ek-h6">A service any phone can dial</h2></div><div><p>Most of the farmers we met carry keypad phones, not smartphones. USSD works on all of them, with no data and no app to install: dial a code, and a menu comes back.</p><p>The constraint shaped everything. A USSD screen holds a few short lines and a numbered list, and the farmer answers with one digit. So the service never asks anyone to type a word, and every choice is read back before it is saved. Every service offers a voice call as well as an SMS, and a person is always one option away.</p><p>Try it below. This is the flow from my Figma file, screen for screen.</p></div></header>
+        <div class="cs-media">
+          <div class="ek-sim" id="ek-sim">
+            <div class="ek-sim-phone">
+              <div class="ek-ph" role="group" aria-label="Keypad phone running the Esoko USSD service">
+                <div class="ek-ph-top"><span class="ek-ph-ear" aria-hidden="true"></span><span class="ek-ph-brand" aria-hidden="true">ESOKO</span></div>
+                <div class="ek-lcd">
+                  <div class="ek-lcd-bar" aria-hidden="true"><span>6:34</span><span class="ek-sig"><i></i><i></i><i></i><i></i></span><span class="ek-bat"></span></div>
+                  <div class="ek-lcd-body" id="ek-screen" aria-live="polite"></div>
+                  <div class="ek-lcd-reply" id="ek-reply" hidden><span>Reply:</span><b id="ek-digit"></b><i class="ek-caret" aria-hidden="true"></i></div>
+                  <div class="ek-lcd-soft" aria-hidden="true"><span id="ek-soft-l">Send</span><span id="ek-soft-r">Cancel</span></div>
+                </div>
+                <div class="ek-nav">
+                  <button type="button" class="ek-k ek-soft" data-k="send" aria-label="Send">&#8212;</button>
+                  <button type="button" class="ek-k ek-ok" data-k="send" aria-label="OK, send reply"></button>
+                  <button type="button" class="ek-k ek-soft" data-k="clear" aria-label="Clear or cancel">&#8212;</button>
+                  <button type="button" class="ek-k ek-call" data-k="call" aria-label="Call, dial the Esoko code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button>
+                  <button type="button" class="ek-k ek-end" data-k="end" aria-label="End session"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1a1 1 0 0 1-.56.9 11.5 11.5 0 0 0-2.66 1.85 1 1 0 0 1-1.41 0L.29 13.08a1 1 0 0 1 0-1.41A16.9 16.9 0 0 1 12 7c4.4 0 8.4 1.7 11.71 4.67a1 1 0 0 1 0 1.41l-2.48 2.49a1 1 0 0 1-1.41 0 11.3 11.3 0 0 0-2.67-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z"/></svg></button>
+                </div>
+                <div class="ek-pad">
+                  <button type="button" class="ek-k" data-k="1"><b>1</b><small>&#8734;</small></button>
+                  <button type="button" class="ek-k" data-k="2"><b>2</b><small>abc</small></button>
+                  <button type="button" class="ek-k" data-k="3"><b>3</b><small>def</small></button>
+                  <button type="button" class="ek-k" data-k="4"><b>4</b><small>ghi</small></button>
+                  <button type="button" class="ek-k" data-k="5"><b>5</b><small>jkl</small></button>
+                  <button type="button" class="ek-k" data-k="6"><b>6</b><small>mno</small></button>
+                  <button type="button" class="ek-k" data-k="7"><b>7</b><small>pqrs</small></button>
+                  <button type="button" class="ek-k" data-k="8"><b>8</b><small>tuv</small></button>
+                  <button type="button" class="ek-k" data-k="9"><b>9</b><small>wxyz</small></button>
+                  <button type="button" class="ek-k" data-k="*"><b>*</b><small>+</small></button>
+                  <button type="button" class="ek-k" data-k="0"><b>0</b><small>&#9251;</small></button>
+                  <button type="button" class="ek-k" data-k="#"><b>#</b><small>&#8679;</small></button>
+                </div>
+              </div>
+            </div>
+            <div class="ek-sim-side">
+              <div class="ek-try"><span>Try a journey</span><button type="button" data-run="signup">Sign up as a farmer</button><button type="button" data-run="market">Market prices</button><button type="button" data-run="voice">Weather by voice call</button><button type="button" data-run="agent">Ask for an agent</button></div>
+              <ol class="ek-map" id="ek-map" aria-label="Menu map">
+                <li data-m="signup"><b>1</b>Sign up<span>Region &middot; consent &middot; farmer type &middot; crops</span></li>
+                <li data-m="service"><b>2</b>Esoko services
+                  <ol>
+                    <li data-m="market"><b>1</b>Market prices</li>
+                    <li data-m="weather"><b>2</b>Weather info</li>
+                    <li data-m="agro"><b>3</b>Agronomic advice</li>
+                    <li data-m="climate"><b>4</b>Climate smart advisory</li>
+                    <li data-m="bids"><b>5</b>Bids and offers</li>
+                  </ol>
+                </li>
+                <li data-m="agent"><b>3</b>Request an agent</li>
+                <li data-m="addcrops"><b>4</b>Add crops or livestock</li>
+              </ol>
+              <div class="ek-why" aria-live="polite"><p class="ek-why-k">Why this screen</p><p id="ek-why"></p><p class="ek-steps"><span id="ek-steps">0</span> answers so far</p></div>
+            </div>
+          </div>
+          <p class="cs-cap">Tap the keys, or press a number and Enter on your keyboard. The call key dials, the red key ends the session. Every screen follows the Figma file, with Kofi Annan as the sample farmer. Only the lists behind Next/More and the livestock list are filled in for this demo.</p>
+          <figure class="fig cs-fig"><div class="ek-boards"><div class="shot ek-flowboard"><img src="img/esoko/u-onboard.webp" alt="The farmer onboarding flow in Figma: keypad-phone screens joined by dotted arrows, with the design notes beside them" width="1691" height="1921" loading="lazy" decoding="async" data-zoom></div><div class="shot ek-flowboard"><img src="img/esoko/u-market.webp" alt="The market prices flow in Figma: from the services menu to choosing a crop and a market, ending with a confirmation" width="1647" height="1921" loading="lazy" decoding="async" data-zoom></div></div><figcaption>Two of the eight flows as they were handed over in Figma, onboarding and market prices: every screen, the arrow between each one and a note on what it does. Click either to see it full size.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="cs-ch" id="ek-c7" aria-labelledby="ek-h7">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/esoko/ideation-agent.webp" width="1600" height="1200" loading="lazy" alt="Ideation worksheet titled field agent app features: a row of yellow sticky notes from agent sign-in to partner services, with the steps for each in orange below" data-zoom></figure>
+          <div class="ek-tabs">
+            <figure class="ek-tab"><div class="ek-tab-i"><img src="img/esoko/a-dashboard.webp" width="1194" height="936" loading="lazy" alt="Agent dashboard: reminders to meet and call back farmers, available credit, counts of registered farmers, reports and subscriptions, and four quick actions" data-zoom></div><figcaption><b>01</b> The day at a glance: who to visit, who to call back, and the four jobs an agent does most.</figcaption></figure>
+            <figure class="ek-tab"><div class="ek-tab-i"><img src="img/esoko/a-consent.webp" width="1194" height="834" loading="lazy" alt="Add new farmer: a four-digit consent verification code sent to the farmer's phone" data-zoom></div><figcaption><b>02</b> Consent first. The farmer&rsquo;s phone receives a code, and reading it back to the agent is their agreement. No code? The farmer dials one, or the agent enters the details by hand.</figcaption></figure>
+            <figure class="ek-tab"><div class="ek-tab-i"><img src="img/esoko/a-form.webp" width="658" height="1200" loading="lazy" alt="Farmer details form: name, date of birth, farm size, farmer type, crops as chips, and a map pin for the farm location" data-zoom></div><figcaption><b>03</b> The farm, not just the farmer: size, type, crops as one-tap chips, and a pin dropped while standing on the land.</figcaption></figure>
+            <figure class="ek-tab"><div class="ek-tab-i"><img src="img/esoko/a-services.webp" width="1194" height="958" loading="lazy" alt="Farmer profile with a list of services to subscribe to: market prices, weather information, agronomic advice, climate smart advisory, bids and offers" data-zoom></div><figcaption><b>04</b> Subscriptions on the farmer&rsquo;s profile, the same five services the farmer can ask for on USSD.</figcaption></figure>
+            <figure class="ek-tab"><div class="ek-tab-i"><img src="img/esoko/a-pest.webp" width="758" height="1200" loading="lazy" alt="Pest and disease report form: title, diagnosis, treatment and recommendation, and photo upload including a photo of the agent with the farmer" data-zoom></div><figcaption><b>05</b> Every visit leaves a record: pest and disease, farmer education or technical advice, with photos. The history agents told us they were missing.</figcaption></figure>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>07</span> The agent app</p>
+          <h2 id="ek-h7">Everything an agent did on paper, on one tablet</h2>
+          <p>Esoko planned to give every agent an Android tablet. What was missing was software built around an agent&rsquo;s day. In the workshop the team listed every job an agent does, from signing in to managing a warehouse, and broke each one into steps. That board became the app&rsquo;s structure almost one sticky note to one screen.</p>
+          <p>Registering a farmer used to take a long interview. Now it starts with the farmer&rsquo;s phone number, linked to their Ghana ID, and a consent code, so the name and date of birth arrive already filled in. Farmers can be registered one by one or as a group, which also solves the family that shares one phone.</p>
+          <p>The rest follows the research. Reports on each visit, so agents finally have a history. A &ldquo;Get help&rdquo; request with photos, for problems an agent can&rsquo;t solve in the field. And the whole app works offline, then syncs when it finds a connection again.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="ek-c8" aria-labelledby="ek-h8">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/esoko/tab-profile.webp" width="1600" height="1066" loading="lazy" alt="The farmer profile screen on a tablet" data-zoom></figure>
+          <div class="cs-pair">
+            <figure class="cs-plate flush"><img src="img/esoko/tab-list.webp" width="1600" height="1066" loading="lazy" alt="The all farmers list on a tablet" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/esoko/tab-added.webp" width="1600" height="1066" loading="lazy" alt="The farmer added successfully screen on a tablet" data-zoom></figure>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>08</span> Handover</p>
+          <h2 id="ek-h8">A starting point for Esoko&rsquo;s pivot</h2>
+          <p>Esoko left the week with a report of the research, the user journeys, both products designed in Figma with notes on every flow, and a roadmap for what to build first.</p>
+          <p>The USSD service gives farmers a way in that doesn&rsquo;t depend on reading, data or a partner&rsquo;s project. The agent app gives the people farmers trust most a record of every visit. Both are built on what farmers and agents told us in Bono.</p>
+          <p>My recommendation was the one from the audit: Esoko should hire a designer of its own and keep talking to farmers. The workshop showed the team how much they learn when they do.</p>
+        </div></div>
+      </section>
+
+      <footer class="cs-credits"><dl><div><dt>Client</dt><dd>Esoko, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Farmers and farmer agents near Techiman, Bono East, November 2023</dd></div><div><dt>Delivered</dt><dd>USSD service, agent tablet app, user journeys, roadmap</dd></div></dl></footer>
+    </div>
     <a class="next cs-next" href="/kaykav-lms"><span class="dim">Next project</span><b>KayKav Academy &rarr;</b></a>
   </article>
 </main>
@@ -4415,5 +4785,165 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
     import('/js/card3d.js').then(function (m) { return m.mount(fig); }).catch(function (e) { console.warn('card3d', e); fig.classList.remove('is-live'); });
   }, { rootMargin: '600px 0px' });
   io.observe(fig);
+})();
+</script>
+<script>
+/* ============ Esoko: a keypad phone running the USSD flow from the Figma file ============ */
+(function () {
+  var sim = document.getElementById('ek-sim'); if (!sim) return;
+  var body = document.getElementById('ek-screen'), reply = document.getElementById('ek-reply'), digitEl = document.getElementById('ek-digit');
+  var softL = document.getElementById('ek-soft-l'), softR = document.getElementById('ek-soft-r'), why = document.getElementById('ek-why'), stepsEl = document.getElementById('ek-steps');
+  var callKey = sim.querySelector('.ek-call'), view = sim.closest('[data-view]');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 'idle', stack = [], ctx = {}, digit = '', busy = false, steps = 0, timers = [], script = null;
+
+  var WHY = {
+    idle: 'USSD works on every phone, with no data and nothing to install. The farmer dials Esoko&rsquo;s code and a menu comes back. Press the green key.',
+    main: 'Four doors, one for each thing a farmer comes to do: sign up, use a service, reach a person, or update the farm. Exit is always on the list.',
+    region: 'Region first, so the prices, weather and advice that follow are local. Back and Exit are on every list, so nobody gets stuck.',
+    activate: 'The phone number is linked to the farmer&rsquo;s Ghana ID, so the service already knows their name. Nobody types it; the farmer is asked whether they agree. Consent comes before anything is saved.',
+    ftype: 'Crop or livestock. One answer decides every list that comes after it.',
+    crops: 'Crops are picked from a list, never typed. Next/More pages through the rest, so the screen stays short.',
+    stock: 'The same pattern for animals: pick, don&rsquo;t type.',
+    confirm: 'Every choice is read back before it is saved. On a keypad, one wrong digit is easy to press.',
+    done: 'Sign-up is instant. The farmer sees the account exist on their own phone, the opportunity we wrote down on day one of the workshop.',
+    addtype: 'Farms change. A farmer can add a crop or an animal at any time, without an agent.',
+    services: 'The five Esoko services, one digit each.',
+    mcrop: 'Prices are asked for one crop at a time, from the farmer&rsquo;s own list.',
+    mconfirm: 'Read back again before anything is sent.',
+    madded: 'Add more crops, or choose the market. Farmers wanted prices for the market they actually sell in.',
+    mmarket: 'A specific market, by name. The farmers told us aggregators paid them badly; knowing the price in Kintampo or Makola is how they push back.',
+    mdone: 'The answer comes later by message, so the farmer isn&rsquo;t kept waiting on a USSD screen that times out.',
+    channel: 'SMS or a voice call, for every service. Many farmers we met can&rsquo;t read, so SMS alone would shut them out. This screen is the research talking.',
+    sent: 'A plain confirmation, and a way back.',
+    sentcall: 'The advice will arrive as a phone call. Esoko already records its voice messages in local languages, so a farmer who can&rsquo;t read still gets all of it.',
+    climate: 'Climate-smart advice is personal, so it goes through an agent, who calls the farmer back.',
+    bids: 'Bids and offers go to an agent too. In the field, the agent is the person farmers trust to broker a deal.',
+    agent: 'A person is always one option away. It is usually a phone call, and if the farmer needs a visit, the agent plans it on that call. Agents are the face of Esoko to farmers.',
+    exit: 'The session closes cleanly, with a word of thanks.'
+  };
+
+  function S(key, text, opts, go, map, here) { return { key: key, text: text, opts: opts || [], go: go, map: map, here: here }; }
+  function screen(k) {
+    var X = ctx.item, M = ctx.market, kind = ctx.kind === 'stock' ? 'livestock' : 'crops';
+    switch (k) {
+      case 'main': return S('main', 'Welcome to Esoko DIGMKT Service.', ['Sign Up', 'Esoko Service', 'Request Agent', 'Add Crops/Livestock', 'Exit'], function (n) { return [['region', 'signup'], ['services', 'service'], ['agent', 'agent'], ['addtype', 'addcrops'], 'EXIT'][n - 1]; });
+      case 'region': return S('region', 'Select Region', ['Bono West', 'Bono East', 'Bono South', 'Back', 'Exit'], function (n) { if (n <= 3) { ctx.region = ['Bono West', 'Bono East', 'Bono South'][n - 1]; return 'activate'; } return ['BACK', 'EXIT'][n - 4]; }, 'signup');
+      case 'activate': return S('activate', 'Hello Kofi Annan, would you like to activate an Esoko account with us? This gives you access to all of our services. To learn more about Esoko call 1900 toll free.', ['Activate', 'Back', 'Exit'], function (n) { return ['ftype', 'BACK', 'EXIT'][n - 1]; }, 'signup');
+      case 'ftype': return S('ftype', 'What type of farmer are you?', ['Crop', 'Livestock', 'Exit'], function (n) { return ['crops', 'stock', 'EXIT'][n - 1]; }, 'signup');
+      case 'addtype': return S('addtype', 'Select what you want to add', ['Crop', 'Livestock', 'Back', 'Exit'], function (n) { return ['crops', 'stock', 'BACK', 'EXIT'][n - 1]; }, 'addcrops');
+      case 'crops': ctx.kind = 'crop'; return S('crops', 'Add Crops', ['Maize', 'Rice', 'Yam', 'Beans', 'Next/More', 'Exit'], function (n) { if (n <= 4) { ctx.item = ['Maize', 'Rice', 'Yam', 'Beans'][n - 1]; return 'confirm'; } return n === 5 ? 'crops2' : 'EXIT'; });
+      case 'crops2': ctx.kind = 'crop'; return S('crops', 'Add Crops', ['Cassava', 'Cocoa', 'Cashew', 'Cocoyam', 'Back', 'Exit'], function (n) { if (n <= 4) { ctx.item = ['Cassava', 'Cocoa', 'Cashew', 'Cocoyam'][n - 1]; return 'confirm'; } return n === 5 ? 'BACK' : 'EXIT'; });
+      case 'stock': ctx.kind = 'stock'; return S('stock', 'Add Livestock', ['Cattle', 'Goats', 'Sheep', 'Poultry', 'Back', 'Exit'], function (n) { if (n <= 4) { ctx.item = ['Cattle', 'Goats', 'Sheep', 'Poultry'][n - 1]; return 'confirm'; } return n === 5 ? 'BACK' : 'EXIT'; });
+      case 'confirm': return S('confirm', 'You have selected\n' + X, ['Confirm & Save', 'Back'], function (n) { return ['done', 'BACK'][n - 1]; });
+      case 'done': return S('done', 'Congratulations, ' + X + ' has been added.', ['Add more ' + kind, 'Back to main menu', 'Exit'], function (n) { return [ctx.kind === 'stock' ? 'stock' : 'crops', 'MAIN', 'EXIT'][n - 1]; });
+      case 'services': return S('services', 'Esoko Services', ['Market prices', 'Weather info', 'Agronomic advice', 'Climate smart advisor', 'Bids and offers', 'Back', 'Exit'], function (n) { return [['mcrop', 'market'], ['wchannel', 'weather'], ['achannel', 'agro'], ['climate', 'climate'], ['bids', 'bids'], 'BACK', 'EXIT'][n - 1]; }, 'service');
+      case 'mcrop': return S('mcrop', 'Select a crop to find their market prices', ['Maize', 'Cashew', 'Yam', 'Cassava', 'Next/More'], function (n) { if (n <= 4) { ctx.item = ['Maize', 'Cashew', 'Yam', 'Cassava'][n - 1]; return 'mconfirm'; } return 'mcrop2'; }, 'service', 'market');
+      case 'mcrop2': return S('mcrop', 'Select a crop to find their market prices', ['Rice', 'Cocoa', 'Beans', 'Cocoyam', 'Back'], function (n) { if (n <= 4) { ctx.item = ['Rice', 'Cocoa', 'Beans', 'Cocoyam'][n - 1]; return 'mconfirm'; } return 'BACK'; }, 'service', 'market');
+      case 'mconfirm': return S('mconfirm', 'You have selected ' + X + '. Are you sure?', ['Confirm and save', 'Back'], function (n) { return ['madded', 'BACK'][n - 1]; }, 'service', 'market');
+      case 'madded': return S('madded', X + ' has been added.', ['Add another crop', 'Select Market', 'Exit'], function (n) { return ['mcrop', 'mmarket', 'EXIT'][n - 1]; }, 'service', 'market');
+      case 'mmarket': return S('mmarket', 'Select market', ['Mallam market', 'Kintampo market', 'Makola market', 'More', 'Exit'], function (n) { if (n <= 3) { ctx.market = ['Mallam market', 'Kintampo market', 'Makola market'][n - 1]; return 'mdone'; } return n === 4 ? 'mmarket2' : 'EXIT'; }, 'service', 'market');
+      case 'mmarket2': return S('mmarket', 'Select market', ['Techiman market', 'Kumasi Central market', 'Back', 'Exit'], function (n) { if (n <= 2) { ctx.market = ['Techiman market', 'Kumasi Central market'][n - 1]; return 'mdone'; } return n === 3 ? 'BACK' : 'EXIT'; }, 'service', 'market');
+      case 'mdone': return S('mdone', 'Your request to know the current prices of ' + X + ' from ' + M + ' has been received. We will give you the information soon.', ['Exit'], function () { return 'EXIT'; }, 'service', 'market');
+      case 'wchannel': return S('channel', 'Select channel for receiving weather information', ['SMS', 'Voice', 'Back', 'Exit'], function (n) { ctx.svc = 'w'; return ['sms', 'call', 'BACK', 'EXIT'][n - 1]; }, 'service', 'weather');
+      case 'achannel': return S('channel', 'Select channel for receiving agronomic advice', ['SMS', 'Voice', 'Back', 'Exit'], function (n) { ctx.svc = 'a'; return ['sms', 'call', 'BACK', 'EXIT'][n - 1]; }, 'service', 'agro');
+      case 'sms': return S('sent', 'We have received your request. You will receive an SMS shortly.', ['Back', 'Exit'], function (n) { return ['BACK', 'EXIT'][n - 1]; }, 'service', ctx.svc === 'a' ? 'agro' : 'weather');
+      case 'call': return ctx.svc === 'a'
+        ? S('sentcall', 'We have received your request. You will receive a call shortly.', ['Exit'], function () { return 'EXIT'; }, 'service', 'agro')
+        : S('sentcall', 'We have received your request. You will receive a call shortly.', ['Back', 'Exit'], function (n) { return ['BACK', 'EXIT'][n - 1]; }, 'service', 'weather');
+      case 'climate': return S('climate', 'We have received your request, an agent will contact you shortly.', ['Back', 'Exit'], function (n) { return ['BACK', 'EXIT'][n - 1]; }, 'service', 'climate');
+      case 'bids': return S('bids', 'We have received your bid/offer an agent will contact you shortly.', ['Exit'], function () { return 'EXIT'; }, 'service', 'bids');
+      case 'agent': return S('agent', 'We have received your request.\nAn agent will call you shortly.', ['Exit'], function () { return 'EXIT'; }, 'agent');
+    }
+  }
+
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function lines(t) { var p = document.createElement('p'); p.textContent = t; return p; }
+  function setMap(branch, here) {
+    sim.querySelectorAll('.ek-map li').forEach(function (li) { li.classList.toggle('is-on', !!branch && li.getAttribute('data-m') === branch); li.classList.toggle('is-here', !!here && li.getAttribute('data-m') === here); });
+  }
+  function setWhy(k) { why.innerHTML = WHY[k] || ''; }
+  function setDigit(d) { digit = d; digitEl.textContent = d; }
+
+  function paint(k) {
+    cur = k; body.innerHTML = ''; setDigit('');
+    if (k === 'idle') {
+      body.appendChild(lines('Esoko')); var p = lines('Press the green key to dial the Esoko service.'); p.className = 'ek-dim'; body.appendChild(p);
+      reply.hidden = true; softL.textContent = 'Menu'; softR.textContent = 'Names'; callKey.classList.add('is-ready'); setMap(null); setWhy('idle'); return;
+    }
+    callKey.classList.remove('is-ready');
+    var s = screen(k); body.appendChild(lines(s.text));
+    s.opts.forEach(function (o, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ek-opt'; b.textContent = (i + 1) + '. ' + o; b.setAttribute('data-n', i + 1); body.appendChild(b);
+    });
+    reply.hidden = false; softL.textContent = 'Send'; softR.textContent = 'Cancel';
+    var branch = s.map || ctx.branch; setMap(branch, s.here); setWhy(s.key); body.scrollTop = 0;
+  }
+  function wait(text, then, ms) {
+    busy = true; body.innerHTML = ''; var p = lines(text); p.className = 'ek-busy'; body.appendChild(p); reply.hidden = true;
+    later(function () { busy = false; then(); }, reduce ? 120 : (ms || 520));
+  }
+  function dial() { if (cur !== 'idle' || busy) return; stack = []; ctx = {}; steps = 0; stepsEl.textContent = '0'; wait('USSD code running', function () { paint('main'); }, 700); }
+  function end(msg) {
+    stack = []; busy = true; body.innerHTML = ''; body.appendChild(lines(msg || 'Session ended.')); reply.hidden = true; softL.textContent = 'OK'; softR.textContent = '';
+    setWhy('exit'); setMap(null); later(function () { busy = false; paint('idle'); }, reduce ? 900 : 2000);
+  }
+  function invalid() {
+    busy = true; var k = cur; body.innerHTML = ''; body.appendChild(lines('Invalid input. Please try again.')); reply.hidden = true;
+    later(function () { busy = false; paint(k); }, reduce ? 500 : 900);
+  }
+  function send() {
+    if (busy) return; if (cur === 'idle') { dial(); return; }
+    var n = parseInt(digit, 10), s = screen(cur);
+    if (!n || n > s.opts.length) { if (digit) invalid(); return; }
+    var hot = body.querySelector('.ek-opt[data-n="' + n + '"]'); if (hot) hot.classList.add('is-hot');
+    var to = s.go(n); steps++; stepsEl.textContent = String(steps);
+    if (Array.isArray(to)) { ctx.branch = to[1]; to = to[0]; }
+    if (to === 'EXIT') { wait('Please wait', function () { end('Thank you for using Esoko.'); }); return; }
+    if (to === 'BACK') { var prev = stack.pop() || 'main'; wait('Please wait', function () { paint(prev); }); return; }
+    if (to === 'MAIN') { stack = []; ctx = { }; wait('Please wait', function () { paint('main'); }); return; }
+    stack.push(cur); wait('Please wait', function () { paint(to); });
+  }
+  function key(k) {
+    if (k === 'call') { dial(); return; }
+    if (k === 'end') { if (cur !== 'idle' || busy) { clear(); busy = false; end('Session ended.'); } return; }
+    if (k === 'send') { send(); return; }
+    if (k === 'clear') { if (busy) return; if (digit) setDigit(''); else if (cur !== 'idle') { clear(); end('Session ended.'); } return; }
+    if (/^[0-9]$/.test(k) && cur !== 'idle' && !busy) setDigit(k);
+  }
+  function press(el) { if (!el) return; el.classList.add('is-down'); setTimeout(function () { el.classList.remove('is-down'); }, 140); }
+  function stopScript() { if (script) { clearTimeout(script); script = null; } }
+
+  sim.addEventListener('click', function (e) {
+    var k = e.target.closest('.ek-k'); if (k) { stopScript(); key(k.getAttribute('data-k')); return; }
+    var o = e.target.closest('.ek-opt'); if (o && !busy) { stopScript(); setDigit(o.getAttribute('data-n')); setTimeout(send, reduce ? 0 : 160); return; }
+    var r = e.target.closest('[data-run]'); if (r) run(r.getAttribute('data-run'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (view && view.hidden) return; if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    var r = sim.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+    var k = /^[0-9]$/.test(e.key) ? e.key : e.key === 'Enter' ? (t && t.closest && t.closest('button') && !t.closest('.ek-k') ? null : 'send') : e.key === 'Backspace' ? 'clear' : e.key === 'Escape' ? 'end' : null;
+    if (!k) return; e.preventDefault(); stopScript();
+    press(sim.querySelector('.ek-k[data-k="' + (k === 'send' ? 'send' : k) + '"]' + (k === 'send' ? '.ek-ok' : '')));
+    key(k);
+  });
+
+  var RUNS = { signup: ['1', '2', '1', '1', '1', '1'], market: ['2', '1', '1', '1', '2', '2'], voice: ['2', '2', '2'], agent: ['3'] };
+  function run(name) {
+    stopScript(); clear(); busy = false; paint('idle');
+    var seq = RUNS[name].slice(), gap = reduce ? 250 : 700;
+    function step() {
+      if (busy) { script = setTimeout(step, 120); return; }
+      if (cur === 'idle') { press(callKey); dial(); script = setTimeout(step, gap + 300); return; }
+      var d = seq.shift(); if (d == null) { script = null; return; }
+      var kb = sim.querySelector('.ek-pad .ek-k[data-k="' + d + '"]'); press(kb); setDigit(d);
+      script = setTimeout(function () { press(sim.querySelector('.ek-ok')); send(); script = setTimeout(step, gap); }, reduce ? 150 : 420);
+    }
+    script = setTimeout(step, 250);
+  }
+  paint('idle');
+  window.__ek = { key: key, run: run, get cur() { return cur; }, get steps() { return steps; } };
 })();
 </script>
