@@ -17,6 +17,7 @@ const PAGES = [
   { slug: 'eprod', title: 'eProd', desc: 'Case study: two rounds of research with eleven agribusinesses in Kenya, and a clearer farm ERP: collections and payments on the desktop, and a field app with training built in.' },
   { slug: 'farmspeak', title: 'FarmSpeak', desc: 'Case study: field research on poultry farms in Ogun State, Nigeria, and an offline-first farm app built around a two-minute daily record that returns mortality, feed and egg numbers.' },
   { slug: 'jokalante', title: 'Jokalante', desc: 'Case study: research with customers in Dakar, Thies and Kebemer and farmers in Thies, Senegal, and a redesign of a voice and SMS platform so its features can be found.' },
+  { slug: 'agritech', title: 'AgriTech Accelerator', desc: 'Six agritech startups in Ghana, Kenya, Nigeria and Senegal: field research, workshops and product design for the GSMA AgriTech Accelerator with Bopinc.' },
   { slug: 'winich', title: 'Winich Farms', desc: 'Case study: research with farmers and farmer agents in Benue State and a workshop in Lagos, Nigeria, and an agent app that builds each farmer\'s profile one sale at a time.' },
 ];
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

@@ -16,9 +16,10 @@ CASES = [
   ('eprod', 'eProd', 'Farm ERP, desktop &amp; field app &middot; Kenya', '#eef0ee', '#13202a', '#8cc63f', 'DM Serif Display', 400, 'img/eprod/interview.webp', '#13202a', 'cover'),
   ('farmspeak', 'FarmSpeak', 'Offline poultry farm app &middot; Nigeria', '#f5f0e4', '#132417', '#f3b531', 'Bricolage Grotesque', 800, 'img/farmspeak/egg-team.webp', '#0d4a22', 'cover'),
   ('jokalante', 'Jokalante', 'Voice &amp; SMS platform redesign &middot; Senegal', '#f6f0ea', '#1f1629', '#d0188f', 'Delight', 800, 'img/jokalante/interview-laptop.webp', '#3a2a3d', 'cover'),
+  ('agritech', 'AgriTech<br><i>Accelerator</i>', 'Six startups &middot; four countries &middot; 2023 to 2024', '#f4eedf', '#1c1a14', '#e85002', 'Instrument Serif', 400, 'img/winich/team.webp', '#7a4a2c', 'cover'),
   ('winich', 'Winich<br>Farms', 'Agent app &amp; field research &middot; Nigeria', '#f5f0e3', '#17231c', '#1c6b2e', 'Fraunces', 800, 'img/winich/hero.webp', '#7a4a2c', 'cover'),
 ]
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Encode+Sans:wght@700;800&family=Inter:wght@600&family=Playfair+Display:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Fraunces:opsz,wght@9..144,800&display=swap"><style>@font-face{font-family:Delight;src:url(%sfonts/delight.woff2) format("woff2");font-weight:100 900}@font-face{font-family:Fat;src:url(%sfonts/fat.woff2) format("woff2");font-weight:900}</style>' % (B, B)
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Serif:ital@0;1&family=Encode+Sans:wght@700;800&family=Inter:wght@600&family=Playfair+Display:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Fraunces:opsz,wght@9..144,800&display=swap"><style>@font-face{font-family:Delight;src:url(%sfonts/delight.woff2) format("woff2");font-weight:100 900}@font-face{font-family:Fat;src:url(%sfonts/fat.woff2) format("woff2");font-weight:900}</style>' % (B, B)
 def card(c):
     slug, t, sub, bg, ink, acc, font, w, img, ibg, fit = c
     return FONTS + f'''<style>

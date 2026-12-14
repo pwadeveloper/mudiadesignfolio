@@ -2434,6 +2434,64 @@ html:has(.fs-sim:hover) #cur { opacity: 0; }
   .fs-in.is-on b::after { animation: none; }
 }
 
+/* ============ AgriTech Accelerator collection: the six Bopinc projects as one field kit. The signature is the route: eight field trips on one line, each lighting up its project ============ */
+.po-agri { background: #ebe1c4; }
+.hx .po-agri .po-t em { color: var(--or); }
+.po-fan { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 2px 4px; margin: 12px -4px 0; align-items: center; justify-items: center; }
+.po-fan img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; transform: rotate(calc((var(--i) - 2.5) * 2.4deg)); transition: transform .9s cubic-bezier(.16,1,.3,1); }
+.po-agri:hover .po-fan img { transform: rotate(calc((var(--i) - 2.5) * -3deg)) scale(1.05); }
+.ag-view { --c-bg: #f4eedf; --c-ink: #1c1a14; --c-muted: #615b4e; --c-rule: #ddd3bd; --c-plate: #e9dfc6; --c-plate2: #1f2a1f; --c-accent: #b4520f; --c-act: #c2560c; --c-act-ink: #fff; --c-display: "Instrument Serif", "DM Serif Display", Georgia, serif; --c-title-w: 400; --c-title-ls: -.02em; }
+.ag-view .cs-title em { font-style: italic; color: var(--or); }
+.ag-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: clamp(24px, 3vw, 40px); background: var(--c-rule); border: 1px solid var(--c-rule); }
+.ag-stats div { background: var(--c-bg); padding: clamp(14px, 1.8vw, 22px); }
+.ag-stats b { display: block; font: 400 clamp(40px, 4.6vw, 72px)/1 var(--c-display); letter-spacing: -.02em; }
+.ag-stats span { display: block; margin-top: 8px; font-size: 14px; color: var(--c-muted); }
+.ag-sec { margin-top: clamp(48px, 7vw, 100px); }
+.ag-eye { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); }
+.ag-sec h2 { margin-top: 14px; font: 400 clamp(32px, 3.6vw, 56px)/1.02 var(--c-display); letter-spacing: -.015em; max-width: 22ch; }
+.ag-sec > p { margin-top: 14px; font-size: 17px; line-height: 1.7; max-width: 62ch; }
+.ag-route { list-style: none; margin: clamp(22px, 3vw, 36px) 0 0; padding: 0 0 6px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); position: relative; }
+.ag-route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 15px; border-top: 1.5px dashed var(--c-ink); opacity: .35; }
+.ag-route li { position: relative; text-align: center; padding: 0 4px; }
+.ag-route button { all: unset; cursor: pointer; display: block; width: 100%; border-radius: 6px; }
+.ag-route button:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+.ag-route i { position: relative; display: block; width: 30px; height: 30px; margin: 0 auto; border-radius: 50%; background: var(--c-bg); border: 1.5px solid var(--c-ink); font: 600 11px/27px var(--mono); font-style: normal; transition: background .25s, color .25s, transform .25s; }
+.ag-route b { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; }
+.ag-route span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--c-muted); line-height: 1.35; }
+.ag-route li.is-on i { background: var(--or); border-color: var(--or); color: #fff; transform: scale(1.12); }
+.ag-method { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(20px, 2.6vw, 32px); counter-reset: ag; }
+.ag-method div { padding: 18px 18px 20px; background: #fbf7ec; border: 1px solid var(--c-rule); border-radius: 2px; }
+.ag-method div::before { counter-increment: ag; content: "0" counter(ag); font: 500 12px/1 var(--mono); color: var(--or); }
+.ag-method b { display: block; margin-top: 12px; font: 400 26px/1.05 var(--c-display); }
+.ag-method span { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--c-muted); }
+.ag-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin-top: clamp(22px, 3vw, 36px); }
+.ag-card.po { width: auto; height: auto; flex: initial; }
+.ag-card { position: relative; display: flex; flex-direction: column; min-height: clamp(460px, 40vw, 560px); padding: 16px 18px 20px; border-radius: 14px; color: #141210; text-decoration: none; transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s; outline-offset: 4px; }
+.ag-card:hover { transform: translateY(-6px); }
+.ag-card.is-on { box-shadow: 0 0 0 3px var(--or); }
+.ag-card .po-h p span { color: rgba(20,18,16,.76); }
+.ag-card .po-av { color: var(--or); background: #141210; }
+.ag-card .po-t { margin-top: 18px; font-size: clamp(28px, 2.3vw, 38px); }
+.ag-card .po-t em { color: var(--or); }
+.ag-card .po-art { min-height: 160px; overflow: hidden; }
+.ag-card .po-art img { width: 100%; height: 100%; object-fit: contain; }
+.ag-card .po-f { color: rgba(20,18,16,.78); }
+.ag-card dl { margin: 12px 0 0; display: flex; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid rgba(20,18,16,.16); font-size: 12.5px; }
+.ag-card dt { color: rgba(20,18,16,.6); }
+.ag-card dd { margin: 2px 0 0; font-weight: 600; }
+@media (max-width: 1000px) { .ag-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .ag-stats, .ag-method { grid-template-columns: 1fr 1fr; }
+  .ag-route { grid-template-columns: 1fr; gap: 0; padding-left: 4px; }
+  .ag-route::before { left: 18px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 1.5px dashed var(--c-ink); }
+  .ag-route li { text-align: left; padding: 0 0 14px; }
+  .ag-route button { display: grid; grid-template-columns: 30px 1fr; column-gap: 14px; align-items: center; }
+  .ag-route i { margin: 0; grid-row: span 2; }
+  .ag-route b { margin-top: 0; }
+}
+@media (max-width: 600px) { .ag-grid { grid-template-columns: minmax(0, 1fr); } .ag-card { min-height: 0; } .ag-card .po-art { height: 240px; flex: none; } .ag-card .po-art img { max-height: 240px; } }
+@media (prefers-reduced-motion: reduce) { .po-fan img, .ag-card, .ag-route i { transition: none; } }
+
 /* ============ Winich Farms (case 12): Benue laterite and harvest straw, Winich's leaf green and the deep forest of its commission card. The signature is One sale, one question: the farmer's profile fills in a little with every collection ============ */
 .wn-view { --c-bg: #f5f0e3; --c-ink: #17231c; --c-muted: #5c6157; --c-rule: #ded5c0; --c-plate: #ebe2cc; --c-plate2: #1e2e2c; --c-accent: #1c6b2e; --c-act: #1c6b2e; --c-act-ink: #fff; --c-display: "Fraunces", "DM Serif Display", Georgia, serif; --c-title-w: 800; --c-title-ls: -.035em; --wn-green: #1c6b2e; --wn-leaf: #2f9a47; --wn-forest: #1e2e2c; --wn-straw: #efe4c4; --wn-gold: #b7820b; --wn-clay: #b5532e; }
 .wn-view .glance { --g-bg-dot: #f5f0e3; --g-panel: #ece3cd; }
@@ -2861,8 +2919,8 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
   <section class="hx" id="work" aria-label="Selected work">
     <div class="hx-pin">
-      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 12</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-jute" href="/traderex" data-cur="Open" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p></a><a class="po po-mist" href="/eprod" data-cur="Open" aria-label="eProd, case study 09"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>eProd</b><span>Case 09 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Every feature was there. Nobody could <em>find</em> them.</h3><div class="po-art"><img src="img/work/receipt.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two rounds in Kenya: a farm ERP&rsquo;s desktop and field app, made clear.</p></a><a class="po po-yolk" href="/farmspeak" data-cur="Open" aria-label="FarmSpeak, case study 10"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>FarmSpeak</b><span>Case 10 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Two minutes in the pen, <em>no signal</em> needed.</h3><div class="po-art"><img src="img/work/egg.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research on poultry farms in Ogun, and an app that works offline.</p></a><a class="po po-plum" href="/jokalante" data-cur="Open" aria-label="Jokalante, case study 11"><div class="po-h"><span class="po-av" aria-hidden="true">J</span><p><b>Jokalante</b><span>Case 11 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">They asked for features it <em>already</em> had.</h3><div class="po-art"><img src="img/work/radio.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research in Senegal, and a voice and SMS platform made easy to find your way around.</p></a><a class="po po-leaf" href="/winich" data-cur="Open" aria-label="Winich Farms, case study 12"><div class="po-h"><span class="po-av" aria-hidden="true">W</span><p><b>Winich Farms</b><span>Case 12 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">One sale, <em>one question</em>.</h3><div class="po-art"><img src="img/work/lorry.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research in Benue and an agent app that builds each farmer&rsquo;s profile over time.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &darr;</span></p></a></div>
-      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 12</span></div></div>
+      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 12</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-agri" href="/agritech" data-cur="Open" aria-label="AgriTech Accelerator: six case studies"><div class="po-h"><span class="po-av" aria-hidden="true">6</span><p><b>AgriTech Accelerator</b><span>Collection &middot; 6 case studies</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Six startups, <em>four countries</em>, one field kit.</h3><div class="po-fan" aria-hidden="true"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900" style="--i:0"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900" style="--i:1"><img src="img/work/receipt.webp" alt="" loading="lazy" width="900" height="900" style="--i:2"><img src="img/work/egg.webp" alt="" loading="lazy" width="900" height="900" style="--i:3"><img src="img/work/radio.webp" alt="" loading="lazy" width="900" height="900" style="--i:4"><img src="img/work/lorry.webp" alt="" loading="lazy" width="900" height="900" style="--i:5"></div><p class="po-f">Esoko, Traderex, eProd, FarmSpeak, Jokalante and Winich Farms.<span class="po-go">Open the collection &rarr;</span></p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &darr;</span></p></a></div>
+      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 07</span></div></div>
   </section>
 
   <ul id="hx-sr" hidden></ul><div id="preview" hidden></div>
@@ -5115,6 +5173,57 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
   </article>
 </main>
 
+<main data-view="agritech" class="cs-view ag-view" hidden>
+  <article class="cs frame" id="ag">
+    <header class="topbar">
+      <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
+      <div class="stack dim"><span>Collection</span><span>6 case studies</span></div>
+      <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
+      <a class="contact" href="#contact">Get in Touch</a>
+    </header>
+    <header class="cs-head">
+      <h1 class="cs-title">AgriTech <em>Accelerator</em></h1>
+      <div class="cs-sub">
+        <p class="cs-lede">Between 2023 and 2024, as a Senior Global UX Designer at Bopinc, I led the design support for six startups in the GSMA AgriTech Accelerator. Each one got the same field kit: go and meet the farmers, agents and customers, bring the team into a workshop, then design the product the research pointed to.</p>
+        <div class="cs-meta"><ul class="cs-tags" aria-label="What I did"><li>UX research</li><li>Workshop facilitation</li><li>Product design</li><li>Field trips</li></ul></div>
+      </div>
+    </header>
+    <div class="ag-stats" role="list">
+      <div role="listitem"><b>6</b><span>agritech startups</span></div>
+      <div role="listitem"><b>4</b><span>countries: Ghana, Kenya, Nigeria, Senegal</span></div>
+      <div role="listitem"><b>8</b><span>field trips in 15 months</span></div>
+      <div role="listitem"><b>1</b><span>method, from farm to Figma</span></div>
+    </div>
+
+    <section class="ag-sec" aria-labelledby="ag-h1">
+      <p class="ag-eye">The route</p>
+      <h2 id="ag-h1">Eight trips, from Tamale to Kenya and back</h2>
+      <p>Two of the startups got a second round a year later, so I could see what had changed. Tap a trip to find its project below.</p>
+      <ol class="ag-route" id="ag-route"><li data-s="traderex"><button type="button" aria-label="Traderex, Tamale, Ghana, Sep 2023"><i>1</i><b>Sep 2023</b><span>Traderex<br>Tamale, Ghana</span></button></li><li data-s="farmspeak"><button type="button" aria-label="FarmSpeak, Ogun, Nigeria, Sep 2023"><i>2</i><b>Sep 2023</b><span>FarmSpeak<br>Ogun, Nigeria</span></button></li><li data-s="eprod"><button type="button" aria-label="eProd, Kenya, Oct 2023"><i>3</i><b>Oct 2023</b><span>eProd<br>Kenya</span></button></li><li data-s="esoko"><button type="button" aria-label="Esoko, Techiman, Ghana, Nov 2023"><i>4</i><b>Nov 2023</b><span>Esoko<br>Techiman, Ghana</span></button></li><li data-s="jokalante"><button type="button" aria-label="Jokalante, Senegal, Jan 2024"><i>5</i><b>Jan 2024</b><span>Jokalante<br>Senegal</span></button></li><li data-s="winich"><button type="button" aria-label="Winich Farms, Benue, Nigeria, Feb 2024"><i>6</i><b>Feb 2024</b><span>Winich Farms<br>Benue, Nigeria</span></button></li><li data-s="traderex"><button type="button" aria-label="Traderex, Wa, Ghana, Aug 2024"><i>7</i><b>Aug 2024</b><span>Traderex<br>Wa, Ghana</span></button></li><li data-s="eprod"><button type="button" aria-label="eProd, Kenya, Nov 2024"><i>8</i><b>Nov 2024</b><span>eProd<br>Kenya</span></button></li></ol>
+    </section>
+
+    <section class="ag-sec" aria-labelledby="ag-h2">
+      <p class="ag-eye">The field kit</p>
+      <h2 id="ag-h2">The same four steps, every time</h2>
+      <div class="ag-method">
+        <div><b>Go there</b><span>Interviews and focus groups with farmers, agents and customers, where they work.</span></div>
+        <div><b>Map it</b><span>Journey maps and personas from what we heard, not from what the app assumed.</span></div>
+        <div><b>Workshop</b><span>Three days with the startup&rsquo;s team: what stood out, ideas, priorities, paper prototypes.</span></div>
+        <div><b>Design it</b><span>The product in Figma, built around one job people actually do every day.</span></div>
+      </div>
+    </section>
+
+    <section class="ag-sec" aria-labelledby="ag-h3">
+      <p class="ag-eye">The six</p>
+      <h2 id="ag-h3">Pick a startup</h2>
+      <div class="ag-grid" id="ag-grid"><a class="po ag-card po-soil" href="/esoko" data-s="esoko" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Ghana</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research near Techiman, a workshop in Accra, and a USSD service and agent app for farmers.</p><dl><div><dt>When</dt><dd>Nov 2023</dd></div><div><dt>My role</dt><dd>Research, workshop, product design</dd></div></dl></a><a class="po ag-card po-jute" href="/traderex" data-s="traderex" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Ghana</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p><dl><div><dt>When</dt><dd>Sep 2023 &middot; Aug 2024</dd></div><div><dt>My role</dt><dd>Research, workshop, product design</dd></div></dl></a><a class="po ag-card po-mist" href="/eprod" data-s="eprod" aria-label="eProd, case study 09"><div class="po-h"><span class="po-av" aria-hidden="true">e</span><p><b>eProd</b><span>Case 09 &middot; Kenya</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Every feature was there. Nobody could <em>find</em> them.</h3><div class="po-art"><img src="img/work/receipt.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two rounds in Kenya: a farm ERP&rsquo;s desktop and field app, made clear.</p><dl><div><dt>When</dt><dd>Oct 2023 &middot; Nov 2024</dd></div><div><dt>My role</dt><dd>Research, workshop, product design</dd></div></dl></a><a class="po ag-card po-yolk" href="/farmspeak" data-s="farmspeak" aria-label="FarmSpeak, case study 10"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>FarmSpeak</b><span>Case 10 &middot; Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Two minutes in the pen, <em>no signal</em> needed.</h3><div class="po-art"><img src="img/work/egg.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research on poultry farms in Ogun State, and an app that works offline.</p><dl><div><dt>When</dt><dd>Sep 2023</dd></div><div><dt>My role</dt><dd>Research, workshop, product design</dd></div></dl></a><a class="po ag-card po-plum" href="/jokalante" data-s="jokalante" aria-label="Jokalante, case study 11"><div class="po-h"><span class="po-av" aria-hidden="true">J</span><p><b>Jokalante</b><span>Case 11 &middot; Senegal</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">They asked for features it <em>already</em> had.</h3><div class="po-art"><img src="img/work/radio.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research in Dakar, Thi&egrave;s and K&eacute;b&eacute;mer, and a voice and SMS platform made easy to find your way around.</p><dl><div><dt>When</dt><dd>Jan 2024</dd></div><div><dt>My role</dt><dd>Research, workshop, product design</dd></div></dl></a><a class="po ag-card po-leaf" href="/winich" data-s="winich" aria-label="Winich Farms, case study 12"><div class="po-h"><span class="po-av" aria-hidden="true">W</span><p><b>Winich Farms</b><span>Case 12 &middot; Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">One sale, <em>one question</em>.</h3><div class="po-art"><img src="img/work/lorry.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research in Benue, a workshop in Lagos, and an agent app that builds each farmer&rsquo;s profile over time.</p><dl><div><dt>When</dt><dd>Feb 2024</dd></div><div><dt>My role</dt><dd>Research, workshop, product direction</dd></div></dl></a></div>
+    </section>
+
+    <footer class="cs-credits"><dl><div><dt>Programme</dt><dd>GSMA AgriTech Accelerator</dd></div><div><dt>With</dt><dd>Bopinc, as Senior Global UX Designer</dd></div><div><dt>When</dt><dd>September 2023 to November 2024</dd></div><div><dt>Where</dt><dd>Ghana, Kenya, Nigeria and Senegal</dd></div></dl></footer>
+    <a class="next cs-next" href="/esoko"><span class="dim">Start with</span><b>Esoko &rarr;</b></a>
+  </article>
+</main>
+
 <main data-view="winich" class="cs-view wn-view" hidden>
   <article class="cs frame" id="wn">
     <header class="topbar">
@@ -6257,7 +6366,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
     /* scroll-driven: statement words, pinned reel */
     var words = [].slice.call(document.querySelectorAll('#stmt-t .w')), stmt = document.getElementById('stmt-t');
-    var hx = document.getElementById('work'), track = document.getElementById('hx-track'), prog = document.getElementById('hx-prog'), hxN = document.getElementById('hx-n'), cards = [].slice.call(track.children);
+    var hx = document.getElementById('work'), track = document.getElementById('hx-track'), prog = document.getElementById('hx-prog'), hxN = document.getElementById('hx-n'), cards = [].slice.call(track.children), HN = track.querySelectorAll('.po:not(.po-end)').length;
     var wide = window.matchMedia('(min-width: 861px)'), txC = 0, txT = 0;
     function onScroll() {
       if (!isHome()) return; var vh = window.innerHeight;
@@ -6265,7 +6374,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       words.forEach(function (w, i) { w.classList.toggle('on', reduce || i < n); }); }
       if (wide.matches) {
         var hr = hx.getBoundingClientRect(), hp = clamp(-hr.top / (hr.height - vh), 0, 1), max = Math.max(0, track.scrollWidth - window.innerWidth);
-        txT = -max * hp; prog.style.transform = 'scaleX(' + hp + ')'; hxN.textContent = ('0' + clamp(Math.round(hp * (N - 1)) + 1, 1, N)).slice(-2);
+        txT = -max * hp; prog.style.transform = 'scaleX(' + hp + ')'; hxN.textContent = ('0' + clamp(Math.round(hp * (HN - 1)) + 1, 1, HN)).slice(-2);
       }
     }
     window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); window.addEventListener('route', function () { setTimeout(onScroll, 30); }); onScroll();
@@ -6977,6 +7086,18 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
   });
   show('home');
   window.__jk = { show: show, note: note, get cur() { return cur; } };
+})();
+/* AgriTech collection: the route lights up its project */
+(function () {
+  var route = document.getElementById('ag-route'), grid = document.getElementById('ag-grid'); if (!route || !grid) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  route.addEventListener('click', function (e) {
+    var li = e.target.closest('li[data-s]'); if (!li) return;
+    var s = li.getAttribute('data-s');
+    route.querySelectorAll('li').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-s') === s); });
+    grid.querySelectorAll('.ag-card').forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-s') === s); });
+    var c = grid.querySelector('.ag-card[data-s="' + s + '"]'); if (c) c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
 })();
 /* Winich (case 12): One sale, one question */
 (function () {
