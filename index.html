@@ -1735,6 +1735,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .po-or { background: #f3b48f; }
 .po-soil { background: #ddc9a8; }
 .po-jute { background: #cdb98a; }
+.po-mist { background: #c9d2cc; }
 .po-ink { background: #161514; --pi: #f1e9df; --pm: rgba(241,233,223,.62); --pr: rgba(241,233,223,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
 .po-end { background: linear-gradient(165deg, var(--sand) -25%, var(--or2) 28%, var(--red) 72%, #000 125%); --pi: #fff; --pm: rgba(255,255,255,.78); --pr: rgba(255,255,255,.25); }
 .po-h { display: flex; align-items: center; gap: 10px; }
@@ -1789,7 +1790,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 }
 @media (prefers-reduced-motion: reduce) { .po, .po-art img { transition: none; } }
 .hx .po, .hx .po .po-t, .hx .po .po-h b { color: var(--pi); }
-.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em, .hx .po-jute .po-t em { color: var(--or); }
+.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em, .hx .po-jute .po-t em, .hx .po-mist .po-t em { color: var(--or); }
 .hx .po-or .po-t em, .hx .po-end .po-t em { color: #161514; }
 
 /* ============ Hero: one sentence, with the work inside it ============ */
@@ -2190,6 +2191,131 @@ html:has(.ek-sim:hover) #cur { opacity: 0; }
 .tx-sp figcaption { margin-top: 12px; font-size: 14px; color: var(--c-muted); padding-left: 4px; }
 @media (max-width: 700px) { .tx-web { grid-template-columns: minmax(0, 1fr); } }
 
+/* ============ eProd (case 09): cool office paper, eProd blue and leaf green, a serif with a ledger's calm. The signature is "Same job": the old app and the new one, step by step ============ */
+.ep-view { --c-bg: #eef0ee; --c-ink: #13202a; --c-muted: #56626a; --c-rule: #d3d8d4; --c-plate: #dfe5e1; --c-plate2: #13202a; --c-accent: #1f68a8; --c-act: #1f68a8; --c-act-ink: #fff; --c-display: "DM Serif Display", Georgia, serif; --c-title-w: 400; --c-title-ls: -.02em; --ep-blue: #1f68a8; --ep-leaf: #8cc63f; --ep-ink: #13202a; }
+.ep-view .glance { --g-bg-dot: #eef0ee; --g-panel: #e1e7e3; }
+.ep-view .g-proof b { font-family: var(--c-display); font-weight: 400; }
+
+.ep-chain { margin-top: clamp(10px, 1.4vw, 18px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--ep-ink); color: #eef0ee; }
+.ep-chain div { padding: clamp(14px, 1.8vw, 22px) clamp(12px, 1.6vw, 20px); position: relative; }
+.ep-chain div + div { border-left: 1px solid rgba(238,240,238,.16); }
+.ep-chain b { display: block; font: 400 clamp(20px, 1.9vw, 26px)/1 var(--c-display); }
+.ep-chain div:nth-child(2) b { color: var(--ep-leaf); }
+.ep-chain span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.4; opacity: .7; }
+
+.ep-pair { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr); gap: clamp(8px, 1.1vw, 14px); }
+.ep-pair img { width: 100%; height: 100%; object-fit: cover; }
+.ep-firms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--c-rule); margin-top: clamp(8px, 1.1vw, 14px); border: 1px solid var(--c-rule); }
+.ep-firms div { background: #f7f8f6; padding: 14px 14px 16px; }
+.ep-firms b { display: block; font: 400 19px/1.1 var(--c-display); }
+.ep-firms span { display: block; margin-top: 6px; font-size: 13px; color: var(--c-muted); }
+
+.ep-half { background: var(--ep-ink); color: #eef0ee; display: grid; grid-template-columns: auto 1fr; gap: clamp(16px, 3vw, 44px); align-items: center; padding: clamp(24px, 4vw, 60px); }
+.ep-half-n { font: 400 clamp(110px, 13vw, 210px)/.8 var(--c-display); color: var(--ep-leaf); }
+.ep-half-t { font: 400 clamp(21px, 2.1vw, 32px)/1.2 var(--c-display); }
+.ep-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.ep-note { background: #f7f8f6; border: 1px solid var(--c-rule); padding: 18px 18px 20px; border-left: 3px solid var(--ep-blue); }
+.ep-note b { display: block; font: 400 20px/1.15 var(--c-display); }
+.ep-note p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--c-muted); }
+
+.ep-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); }
+.ep-board figure { height: 100%; }
+.ep-board img { width: 100%; height: 100%; object-fit: cover; }
+.ep-b1 { grid-column: span 2; grid-row: span 2; }
+.ep-b2 img, .ep-b3 img, .ep-b4 img, .ep-b5 img { aspect-ratio: 3 / 2; }
+.ep-b4 { grid-column: span 1; }
+.ep-b5 { grid-column: span 2; }
+.ep-b5 img { aspect-ratio: 3 / 1.1; }
+
+.ep-ver { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 34px) clamp(12px, 1.8vw, 24px); }
+.ep-win { margin: 0; }
+.ep-win-bar { display: flex; align-items: center; height: 30px; padding: 0 12px; background: #d6ddd8; border-radius: 8px 8px 0 0; font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--c-accent); }
+.ep-win img { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 0 0 1px var(--c-rule), 0 28px 44px -32px rgba(19,32,42,.5); border-radius: 0 0 8px 8px; cursor: zoom-in; }
+.ep-win figcaption { margin-top: 14px; padding-left: 14px; border-left: 2px solid var(--ep-leaf); font: 400 17px/1.4 var(--c-display); color: var(--c-ink); }
+
+.ep-seven { background: var(--ep-ink); color: #eef0ee; padding: clamp(24px, 3.6vw, 52px); }
+.ep-k { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ep-leaf); }
+.ep-seven ol { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: c; }
+.ep-seven li { counter-increment: c; display: grid; grid-template-columns: 2.4em 1fr auto; align-items: baseline; gap: 10px; padding: 12px 0; border-top: 1px solid rgba(238,240,238,.14); }
+.ep-seven li::before { content: "0" counter(c); font: 500 12px/1 "JetBrains Mono", monospace; opacity: .55; }
+.ep-seven b { font: 400 clamp(20px, 1.9vw, 26px)/1.1 var(--c-display); }
+.ep-seven span { font-size: 14px; opacity: .7; text-align: right; }
+
+/* 07: same job */
+.ep-sj { background: var(--ep-ink); color: #eef0ee; padding: clamp(18px, 3.4vw, 56px); }
+.ep-sj-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.ep-sj-steps button { appearance: none; text-align: left; border: 0; border-top: 2px solid rgba(238,240,238,.2); background: none; color: rgba(238,240,238,.6); font: 500 14px/1.3 var(--sans); padding: 12px 4px 4px 0; cursor: pointer; transition: color .2s, border-color .2s; }
+.ep-sj-steps button b { display: block; font: 500 12px/1 "JetBrains Mono", monospace; margin-bottom: 6px; }
+.ep-sj-steps button:hover { color: #eef0ee; }
+.ep-sj-steps button[aria-selected="true"] { color: #eef0ee; border-top-color: var(--ep-leaf); }
+.ep-sj-steps button[aria-selected="true"] b { color: var(--ep-leaf); }
+.ep-sj-steps button:focus-visible { outline: 2px solid var(--ep-leaf); outline-offset: 2px; }
+.ep-sj-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 48px); align-items: center; margin-top: clamp(24px, 3.4vw, 46px); }
+.ep-sj-side { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.ep-sj-k { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; color: rgba(238,240,238,.55); }
+.is-new .ep-sj-k { color: var(--ep-leaf); }
+.ep-tab { width: min(100%, 270px); aspect-ratio: 375 / 760; padding: 14px 10px; background: #2c3439; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); display: flex; }
+.ep-tab img { width: 100%; height: 100%; object-fit: contain; object-position: top; background: #fff; display: block; }
+.ep-ph { width: min(100%, 270px); padding: 9px; background: #050607; border-radius: 34px; box-shadow: 0 30px 50px -30px rgba(0,0,0,.8); }
+.ep-ph img { display: block; width: 100%; height: auto; border-radius: 26px; }
+.ep-sj-stage img { transition: opacity .18s; }
+.ep-sj-stage.is-swap img { opacity: 0; }
+.ep-sj-n { font: 500 12px/1 "JetBrains Mono", monospace; color: var(--ep-leaf); }
+.ep-sj-note h3 { margin-top: 14px; font: 400 clamp(28px, 2.8vw, 42px)/1.05 var(--c-display); }
+#ep-why { margin-top: 16px; font-size: 16px; line-height: 1.6; color: rgba(238,240,238,.82); min-height: 9.6em; }
+.ep-sj-nav { display: flex; gap: 8px; margin-top: 18px; }
+.ep-sj-nav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(238,240,238,.3); background: none; color: #eef0ee; font-size: 18px; cursor: pointer; transition: background .2s, border-color .2s; }
+.ep-sj-nav button:hover { background: rgba(140,198,63,.18); border-color: var(--ep-leaf); }
+.ep-sj-nav button:focus-visible, .ep-sj-flip button:focus-visible { outline: 2px solid var(--ep-leaf); outline-offset: 2px; }
+.ep-sj-nav button[disabled] { opacity: .3; cursor: default; background: none; border-color: rgba(238,240,238,.3); }
+.ep-sj-flip { display: none; }
+html:has(.ep-sj:hover) #cur { opacity: 0; }
+
+.ep-train { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: clamp(14px, 2.4vw, 36px); align-items: center; margin-top: clamp(16px, 2.4vw, 32px); padding: clamp(20px, 3vw, 44px); background: #e2e8e3; }
+.ep-trp { margin: 0; }
+.ep-train .ep-ph { width: clamp(170px, 16vw, 232px); }
+.ep-train-t .ep-k { color: var(--c-accent); }
+.ep-train-t h3 { margin-top: 12px; font: 400 clamp(24px, 2.3vw, 34px)/1.1 var(--c-display); }
+.ep-train-t p:last-child { margin-top: 14px; font-size: 16px; line-height: 1.6; color: var(--c-muted); }
+
+@media (max-width: 1100px) {
+  .ep-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ep-sj-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .ep-sj-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .ep-sj-note { order: -1; width: 100%; }
+  #ep-why { min-height: 0; }
+  .ep-sj-side.is-old { display: none; }
+  .ep-sj.is-before .ep-sj-side.is-old { display: flex; }
+  .ep-sj.is-before .ep-sj-side.is-new { display: none; }
+  .ep-sj-flip { display: flex; justify-content: center; margin-top: 18px; }
+  .ep-sj-flip button { font: 500 14px/1 var(--sans); color: #eef0ee; background: rgba(238,240,238,.08); border: 1px solid rgba(238,240,238,.25); border-radius: 999px; padding: 12px 18px; cursor: pointer; }
+  .ep-ver { grid-template-columns: minmax(0, 1fr); }
+  .ep-train { grid-template-columns: 1fr 1fr; }
+  .ep-train-t { grid-column: 1 / -1; }
+  .ep-train .ep-ph { width: 100%; }
+}
+@media (max-width: 600px) {
+  .ep-chain, .ep-firms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ep-chain div:nth-child(3) { border-left: 0; }
+  .ep-chain div:nth-child(n+3) { border-top: 1px solid rgba(238,240,238,.16); }
+  .ep-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ep-half { grid-template-columns: minmax(0, 1fr); }
+  .ep-notes { grid-template-columns: minmax(0, 1fr); }
+  .ep-board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+  .ep-b1, .ep-b5 { grid-column: 1 / -1; grid-row: auto; }
+  .ep-b2 img, .ep-b3 img, .ep-b4 img { aspect-ratio: 1 / 1; }
+  .ep-b4 { grid-column: 1 / -1; }
+  .ep-b4 img { aspect-ratio: 3 / 2; }
+  .ep-seven span { display: none; }
+  .ep-seven li { grid-template-columns: 2.4em 1fr; }
+  .ep-sj { padding: 22px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ep-sj-stage img { transition: none; }
+}
+
 html:has(.tx-sim:hover) #cur { opacity: 0; }
 </style>
 
@@ -2341,12 +2467,12 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
   <section class="hx" id="work" aria-label="Selected work">
     <div class="hx-pin">
-      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 08</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-jute" href="/traderex" data-cur="Open" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
-      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 08</span></div></div>
+      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 09</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-jute" href="/traderex" data-cur="Open" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p></a><a class="po po-mist" href="/eprod" data-cur="Open" aria-label="eProd, case study 09"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>eProd</b><span>Case 09 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Every feature was there. Nobody could <em>find</em> them.</h3><div class="po-art"><img src="img/work/receipt.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two rounds in Kenya: a farm ERP&rsquo;s desktop and field app, made clear.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
+      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 09</span></div></div>
   </section>
 
   <ul id="hx-sr" hidden></ul><div id="preview" hidden></div>
-  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}, {"slug": "traderex", "name": "Traderex", "cat": "Agritech \u00b7 Aggregator & Field Agent Apps", "img": "traderex/women"}]</script>
+  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}, {"slug": "traderex", "name": "Traderex", "cat": "Agritech \u00b7 Aggregator & Field Agent Apps", "img": "traderex/women"}, {"slug": "eprod", "name": "eProd", "cat": "Agritech \u00b7 Farm ERP, Desktop & Field App", "img": "eprod/interview"}]</script>
 </main>
 
 <!-- ============================== CASE 01 ============================== -->
@@ -4037,9 +4163,185 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
       <footer class="cs-credits"><dl><div><dt>Client</dt><dd>Traderex, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Tamale and Accra, September 2023; Wa and Accra, July to August 2024</dd></div><div><dt>Delivered</dt><dd>Aggregator app, field agent app, journey maps, personas, two reports</dd></div></dl></footer>
     </div>
+    <a class="next cs-next" href="/eprod"><span class="dim">Next project</span><b>eProd &rarr;</b></a>
+  </article>
+</main>
+
+<main data-view="eprod" class="cs-view ep-view" hidden>
+  <article class="cs frame" id="ep">
+    <header class="topbar">
+      <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
+      <div class="stack dim"><span>Project No. 09</span><span>Agritech</span></div>
+      <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
+      <a class="contact" href="#contact">Get in Touch</a>
+    </header>
+    <header class="cs-head">
+      <h1 class="cs-title">eProd</h1>
+      <div class="cs-sub">
+        <p class="cs-lede">eProd is the software agribusinesses across Africa use to run their supply chain: register farmers, record what they deliver, pay them and trace every kilo. It does almost everything, and its customers told us they used about half of it. I worked with eProd twice in Kenya, a year apart: first on the desktop software, where we redesigned collections and payments, then on the mobile app field officers carry to the collection point.</p>
+        <div class="cs-meta"><ul class="cs-tags" aria-label="Project type"><li>UX research</li><li>Workshop facilitation</li><li>Product design</li><li>Two rounds</li></ul></div>
+      </div>
+    </header>
+    <figure class="cs-hero bleed"><div class="cs-plate" style="background:#1c2b36"><img src="img/eprod/interview.webp" alt="An eProd customer being interviewed across a desk, a laptop showing the eProd logo in front of him" width="1600" height="1276" decoding="async" data-zoom></div></figure>
+    <section class="glance" aria-labelledby="g-eprod"><div class="g-top"><h2 id="g-eprod">At a glance</h2><p>9 min read &middot; 8 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>A powerful ERP that had grown feature by feature. Customers found it hard to navigate, re-keyed data into other tools, and needed eProd&rsquo;s team to help with everyday tasks.</p></li><li><span class="k">What I did</span><p>Two rounds of research and workshops: interviews with eleven agribusinesses, journey maps, ideation and paper sketches with eProd&rsquo;s team, then the designs in Figma.</p></li><li><span class="k">The result</span><p>A cleaner collections and payments flow for the desktop, built on Microsoft&rsquo;s Fluent 2 kit so eProd could afford to ship it, and a mobile app where every button says what it does, with training built in.</p></li></ol><div class="g-proof"><span class="k">Agribusinesses interviewed</span><b>11</b><p>Four in 2023, seven in 2024: potatoes, dairy, coconut, macadamia, cashew, pyrethrum, honey and almonds.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>For</dt><dd>eProd, through Bopinc and the GSMA AgriTech Accelerator</dd></div><div><dt>Where</dt><dd>Kenya, October 2023 and November 2024</dd></div><div><dt>Products</dt><dd>Desktop ERP and field app</dd></div></dl><nav class="g-jump" aria-label="Chapters"><span>Jump to a chapter</span><a href="#ep-c1" data-jump="ep-c1"><b>01</b>The brief</a><a href="#ep-c2" data-jump="ep-c2"><b>02</b>Four customers</a><a href="#ep-c3" data-jump="ep-c3"><b>03</b>Half of it</a><a href="#ep-c4" data-jump="ep-c4"><b>04</b>The workshop</a><a href="#ep-c5" data-jump="ep-c5"><b>05</b>Collect and pay</a><a href="#ep-c6" data-jump="ep-c6"><b>06</b>A year later</a><a href="#ep-c7" data-jump="ep-c7"><b>07</b>Same job</a><a href="#ep-c8" data-jump="ep-c8"><b>08</b>Handover</a></nav></div></section>
+    <div class="cs-body">
+
+      <section class="cs-ch" id="ep-c1" aria-labelledby="ep-h1">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/eprod/laptop.webp" width="1600" height="1200" loading="lazy" alt="Over the shoulder of an eProd customer, a laptop showing the eProd logo" data-zoom></figure>
+          <div class="ep-chain" role="img" aria-label="What eProd covers: register farmers, record collections, pay, trace">
+            <div><b>Register</b><span>farmers, groups, fields</span></div>
+            <div><b>Collect</b><span>weigh and record produce</span></div>
+            <div><b>Pay</b><span>Mpesa, bank or cash</span></div>
+            <div><b>Trace</b><span>every kilo, farm to buyer</span></div>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>01</span> The brief</p>
+          <h2 id="ep-h1">Software that does everything, for people who need it to do one thing at a time</h2>
+          <p>eProd is based in Kenya and sells a complete, affordable ERP to agribusinesses: a desktop application for the office and a mobile app for registering farmers and collections in the field. Few competitors can build that much into one product.</p>
+          <p>eProd knew the logic was sound. What they heard from customers was that it was hard to find their way through it. They joined the GSMA AgriTech Accelerator, where Bopinc ran the design support, and asked us to make it more intuitive. I led that work across both rounds.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="ep-c2" aria-labelledby="ep-h2">
+        <div class="cs-media">
+          <div class="ep-pair">
+            <figure class="cs-plate flush"><img src="img/eprod/plant-manager.webp" width="900" height="1600" loading="lazy" alt="A processing plant manager in a hair net at her desk during the interview" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/eprod/factory.webp" width="1600" height="900" loading="lazy" alt="Workers in white coats at stainless steel vats on a processing floor" data-zoom></figure>
+          </div>
+          <div class="ep-firms">
+            <div><b>Sereni Fries</b><span>Fresh and frozen cut potatoes</span></div>
+            <div><b>Browns</b><span>Dairy and cheese</span></div>
+            <div><b>Kentaste</b><span>Coconut, on the coast</span></div>
+            <div><b>Motherland</b><span>Regenerative farming</span></div>
+          </div>
+          <p class="cs-cap">Interviews and a plant visit, 5 and 6 October 2023. Everyone photographed signed a consent form.</p>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>02</span> Round one: four customers</p>
+          <h2 id="ep-h2">We went to the people who use it every day</h2>
+          <p>Before any design, I spent a day learning the software inside out with eProd&rsquo;s team. Then two days of interviews and observation with four of their corporate customers: what they used eProd for, what they did around it, and where they gave up.</p>
+          <p>Some of it happened at a desk, some on a processing floor, and one interview over a video call. The four businesses could hardly be more different, which was the point: an ERP for agribusiness has to work for potatoes and for milk.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="ep-c3" aria-labelledby="ep-h3">
+        <div class="cs-media">
+          <figure class="cs-plate ep-half"><p class="ep-half-n">&frac12;</p><p class="ep-half-t">Most customers estimated they used about half of what eProd has. Too many buttons, tabs and options, and much of it they had never found.</p></figure>
+          <div class="ep-notes">
+            <div class="ep-note"><b>A steep learning curve</b><p>Payments, farmer registration, collections and reports were all hard. Even long-time users struggled with some tasks.</p></div>
+            <div class="ep-note"><b>Data typed in twice</b><p>Three of the four still keyed data into other tools by hand, and some turned to other software to process payments.</p></div>
+            <div class="ep-note"><b>Icons with no labels</b><p>Users couldn&rsquo;t tell what many buttons did without trying them.</p></div>
+            <div class="ep-note"><b>Hours to sync</b><p>On a poor network, syncing field data could take hours, and it had to be started by hand.</p></div>
+            <div class="ep-note"><b>No time stamps</b><p>Entries didn&rsquo;t show when they were made or changed, which leaves room for fraud.</p></div>
+            <div class="ep-note"><b>Locked out</b><p>Nobody could recover a username or password without calling eProd.</p></div>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>03</span> What we heard</p>
+          <h2 id="ep-h3">The structure had got lost under everything eProd does</h2>
+          <p>eProd covers a supply chain from end to end, and that is rare. But over the years, features had been added for one customer&rsquo;s needs and made the screens harder for everyone else. The collection details screen, which should give an overview, showed every piece of data at once.</p>
+          <p>Our conclusion in the report was plain: without a redesign, customers would keep needing a lot of support from eProd&rsquo;s own team, which is exactly what eProd needed to get away from.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-wide" id="ep-c4" aria-labelledby="ep-h4">
+        <header class="cs-inter"><div><p class="cs-eye"><span>04</span> The workshop</p><h2 id="ep-h4">Three journeys, then one decision about money</h2></div><div><p>Over three days in Kenya we worked with eProd&rsquo;s team on three journeys: sending SMS to farmers, collections and payments, and reports. Each got its pain points, its opportunities and a long list of ideas, then the teams sketched screens on paper.</p><p>eProd is a big product, and one workshop couldn&rsquo;t redesign all of it. We chose collections and payments, because that is where a farmer actually gets paid for what they delivered. And we made a call about cost with eProd&rsquo;s management: build the new screens on Microsoft&rsquo;s Fluent 2 kit, so eProd could put a new skin on the software it already had instead of rebuilding it.</p></div></header>
+        <div class="cs-media">
+          <div class="ep-board">
+            <figure class="cs-plate flush ep-b1"><img src="img/eprod/journey.webp" width="1600" height="1067" loading="lazy" alt="A user journey worksheet covered in coloured sticky notes, with a facilitator smiling at the table" data-zoom></figure>
+            <figure class="cs-plate flush ep-b2"><img src="img/eprod/pointing.webp" width="1600" height="1067" loading="lazy" alt="A workshop participant presenting the journey map, others listening" data-zoom></figure>
+            <figure class="cs-plate flush ep-b3"><img src="img/eprod/sketching.webp" width="1600" height="1067" loading="lazy" alt="Four people bent over a table sketching screens on paper" data-zoom></figure>
+            <figure class="cs-plate flush ep-b4"><img src="img/eprod/paper.webp" width="1600" height="1067" loading="lazy" alt="Close-up of paper wireframes and sticky notes" data-zoom></figure>
+            <figure class="cs-plate flush ep-b5"><img src="img/eprod/ideation-wall.webp" width="1600" height="1067" loading="lazy" alt="Ideation worksheets on a whiteboard being presented" data-zoom></figure>
+          </div>
+          <p class="cs-cap">The product iteration workshop, 9 to 11 October 2023.</p>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="ep-c5" aria-labelledby="ep-h5">
+        <header class="cs-inter"><div><p class="cs-eye"><span>05</span> Collect and pay</p><h2 id="ep-h5">From a list you double-click to rows that open in place</h2></div><div><p>The first version kept eProd&rsquo;s logic: a list of collections, click once to select, double-click to see the groups inside, then the farmers inside each group. It was clearer, but still a lot of clicking through screens. So we simplified again: one page, with each collection opening in place to show what&rsquo;s inside it, and a Review button on each part.</p><p>Payments followed the same idea. All collection payments, with filters, then one screen to pay a whole collection or just part of it, with the account balance always shown, so it&rsquo;s clear how much can go out before anyone presses Pay.</p></div></header>
+        <div class="cs-media">
+          <div class="ep-ver">
+            <figure class="ep-win"><div class="ep-win-bar" aria-hidden="true"><span>Version 1</span></div><img src="img/eprod/web-c1a.webp" width="1600" height="898" loading="lazy" alt="Version 1: All Collections, a short list with a Review Collection button on each row" data-zoom><figcaption>&ldquo;This is a list of all collections, the user clicks once to highlight and can double click to view the groups in that collection.&rdquo;</figcaption></figure>
+            <figure class="ep-win"><div class="ep-win-bar" aria-hidden="true"><span>Version 2</span></div><img src="img/eprod/web-c2b.webp" width="1600" height="898" loading="lazy" alt="Version 2: All Collections with one group's row opened to show its sub-collections and a Review button" data-zoom><figcaption>&ldquo;We decided to simplify it further by making most of the actions happen in one page.&rdquo;</figcaption></figure>
+            <figure class="ep-win"><div class="ep-win-bar" aria-hidden="true"><span>Review</span></div><img src="img/eprod/web-c2c.webp" width="1600" height="898" loading="lazy" alt="Collection review: farmers, amounts delivered and traceability, with Make ready for payment" data-zoom><figcaption>&ldquo;This collection can be edited if any correction needs to be made, but if everything checks out, the user can make it ready for payment.&rdquo;</figcaption></figure>
+            <figure class="ep-win"><div class="ep-win-bar" aria-hidden="true"><span>Pay</span></div><img src="img/eprod/web-p2b.webp" width="1600" height="898" loading="lazy" alt="Group payment: pay each collection or all of them, with an insufficient balance warning beside the total" data-zoom><figcaption>&ldquo;The account balance is always reflected, so it is clear how much can be sent out.&rdquo;</figcaption></figure>
+          </div>
+          <p class="cs-cap">The quotes are my notes beside the screens in Figma. Sample groups, farmers and amounts.</p>
+        </div>
+      </section>
+
+      <section class="cs-ch" id="ep-c6" aria-labelledby="ep-h6">
+        <div class="cs-media">
+          <figure class="cs-plate ep-seven">
+            <p class="ep-k">Seven companies, round two</p>
+            <ol>
+              <li><b>Fresh Crop</b><span>Potato outgrowers</span></li>
+              <li><b>Motherland</b><span>Beans and sweet potatoes</span></li>
+              <li><b>Tropical Mac</b><span>Macadamia for export</span></li>
+              <li><b>Nuts Processing</b><span>Cashew</span></li>
+              <li><b>Pyrethrum</b><span>About 15,000 farmers</span></li>
+              <li><b>Upendo Honey</b><span>Honey and beekeepers</span></li>
+              <li><b>Talmond</b><span>Tropical almonds, Ghana</span></li>
+            </ol>
+          </figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>06</span> A year later</p>
+          <h2 id="ep-h6">The features were fine. Nobody had shown people how to use them.</h2>
+          <p>In November 2024 we went back, this time for the mobile app. eProd had shipped new features since: reactivating a PIN without losing unsynced data, safer polygon mapping of fields, consent for sharing data, SMS from reports, soil advice and a new stock module. We interviewed seven companies about how they were going.</p>
+          <p>The answer surprised everyone. Most users didn&rsquo;t know the PIN reactivation existed. Few understood what consent sharing was for. The features worked; the problem was a training gap. So the redesign had two jobs: make the everyday flow obvious, and put training inside the app.</p>
+          <p>We picked collections and surveys as the flows to redesign, because they set the pattern for everything else in the app.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-wide" id="ep-c7" aria-labelledby="ep-h7">
+        <header class="cs-inter"><div><p class="cs-eye"><span>07</span> Same job</p><h2 id="ep-h7">Recording a collection, on the old app and the new one</h2></div><div><p>A field officer at a collection point does the same thing many times a day: choose the group, open the collection, pick the produce and the farmer, weigh it, save, and close the collection at the end. Here is each step as it looked in eProd&rsquo;s app, and as I redesigned it.</p><p>Step through it with the buttons, or your arrow keys.</p></div></header>
+        <div class="cs-media">
+          <div class="ep-sj" id="ep-sj">
+            <div class="ep-sj-steps" role="tablist" aria-label="Steps in recording a collection">
+              <button type="button" role="tab" aria-selected="true" data-i="0"><b>1</b>Pick the group</button>
+              <button type="button" role="tab" aria-selected="false" data-i="1"><b>2</b>Open the collection</button>
+              <button type="button" role="tab" aria-selected="false" data-i="2"><b>3</b>Choose produce</button>
+              <button type="button" role="tab" aria-selected="false" data-i="3"><b>4</b>Weigh</button>
+              <button type="button" role="tab" aria-selected="false" data-i="4"><b>5</b>Save, then what?</button>
+              <button type="button" role="tab" aria-selected="false" data-i="5"><b>6</b>Close it</button>
+            </div>
+            <div class="ep-sj-stage" role="tabpanel" aria-live="polite">
+              <figure class="ep-sj-side is-old"><p class="ep-sj-k">Before</p><div class="ep-tab"><img id="ep-old" src="img/eprod/old-1.webp" alt="" width="437" height="922"></div></figure>
+              <div class="ep-sj-note"><p class="ep-sj-n" id="ep-n">1 / 6</p><h3 id="ep-t">Pick the group</h3><p id="ep-why"></p><div class="ep-sj-nav"><button type="button" id="ep-prev" aria-label="Previous step">&larr;</button><button type="button" id="ep-next" aria-label="Next step">&rarr;</button></div></div>
+              <figure class="ep-sj-side is-new"><p class="ep-sj-k">After</p><div class="ep-ph"><img id="ep-new" src="img/eprod/new-1.webp" alt="" width="375" height="808"></div></figure>
+            </div>
+            <div class="ep-sj-flip"><button type="button" id="ep-flip" aria-pressed="false">Show before</button></div>
+          </div>
+          <div class="ep-train">
+            <figure class="ep-trp"><div class="ep-ph"><img src="img/eprod/home.webp" width="375" height="808" loading="lazy" alt="New home screen: farmers, groups, collections, surveys and trainings as tiles, with a Video Tutorials card" data-zoom></div></figure>
+            <figure class="ep-trp"><div class="ep-ph"><img src="img/eprod/train.webp" width="375" height="808" loading="lazy" alt="Trainings: playlists for learning the basics and new features, with short videos such as How collections work and Consent management" data-zoom></div></figure>
+            <div class="ep-train-t"><p class="ep-k">Training, built in</p><h3>The fix for a training gap lives on the home screen</h3><p>The new home puts counts on everything a field officer looks after, a badge when something needs syncing, and a Video Tutorials card. Inside are short playlists: the basics, and every new feature, from resetting a PIN to consent management, each a few minutes long. The next time eProd ships a feature, the explanation ships with it.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-ch" id="ep-c8" aria-labelledby="ep-h8">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/eprod/wireframes.webp" width="1600" height="1298" loading="lazy" alt="Wireframe sketches on a whiteboard with sticky notes from the ideation session" data-zoom></figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>08</span> Handover</p>
+          <h2 id="ep-h8">Two reports, two sets of designs, and a way of working</h2>
+          <p>Each round ended with a report and view-only Figma files eProd&rsquo;s developers could build from. The 2024 round also included a masterclass on user-centred design for eProd&rsquo;s team, and recommendations beyond the screens: regular feedback loops with customers, in-app guides for complex features, and error messages that say how to fix the problem.</p>
+          <p>What I&rsquo;d take from it: a product can have the right features and still fail the people using it. The most useful finding in round two wasn&rsquo;t a design problem at all, and the design got better because we didn&rsquo;t pretend it was.</p>
+        </div></div>
+      </section>
+
+      <footer class="cs-credits"><dl><div><dt>Client</dt><dd>eProd, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Kenya, October 2023 and November 2024</dd></div><div><dt>Delivered</dt><dd>Desktop collections and payments, mobile collections, surveys and training, two reports</dd></div></dl></footer>
+    </div>
     <a class="next cs-next" href="/kaykav-lms"><span class="dim">Next project</span><b>KayKav Academy &rarr;</b></a>
   </article>
 </main>
+
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
   <div class="lb-bar"><span id="lb-cap"></span><button type="button" id="lb-close">Close</button></div>
@@ -5430,4 +5732,48 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
   });
   paint();
   window.__tx = { key: key, pick: pick, record: record, reset: reset, get v() { return v; }, get balance() { return balance; } };
+})();</script>
+<script>(function () {
+  /* eProd "Same job": each step of recording a collection, eProd's old app beside the redesign. */
+  var root = document.getElementById('ep-sj'); if (!root) return;
+  var S = [
+    { t: 'Pick the group', why: 'The list was already there, but the search was a thin line easy to miss and the way back was an arrow alone. The new screen keeps the same list and the same codes, puts a proper search box at the top, and says Back in words.', o: 'The old app: a long grey list of groups with their codes', n: 'The new app: Select Group, a search box and the list of groups' },
+    { t: 'Open the collection', why: 'Delete sat as a big button next to Collect, one tap away by accident. Now the collection opens to what matters: its ID, the group, the status in a green Open label, and one main action, Collect for this group. Delete and View moved into an Actions menu.', o: 'The old app: Delete, Collect and View as three large icon buttons above the details', n: 'The new app: the collection ID card, details, an Open status and one Collect for this group button' },
+    { t: 'Choose produce', why: 'Choosing a variety of potato is a search, not a scroll. Each row keeps eProd’s code and whether collection is possible, under a search box. The farmer is chosen the same way on the next screen.', o: 'The old app: a list of potato varieties and codes', n: 'The new app: Select Produce with search' },
+    { t: 'Weigh', why: 'The old keypad had icon-only keys for save, undo and exit, the unlabelled icons customers told us they couldn’t read. The new one shows the produce and the weight large at the top, keeps the half-kilo key, and saves with a button that says Save Amount.', o: 'The old app: a weight keypad with icon-only keys', n: 'The new app: Chulu Basic in kilograms, 20.00, a keypad and Save Amount' },
+    { t: 'Save, then what?', why: 'After saving, the old app offered four grey boxes of long sentences side by side. The new one asks one question, Select next action, with four short answers in a list: weigh more of this produce, print and weigh another, print, or weigh for another farmer.', o: 'The old app: four grey buttons with long labels, plus Clear and print toggles', n: 'The new app: Select Next Action with four short choices' },
+    { t: 'Close it', why: 'Closing a collection is the end of a day’s work at a collection point. The old app asked in a small desktop dialog over the screen. The new one asks in a sheet at the bottom, Yes and No where a thumb can reach, and the collection stays visible behind it.', o: 'The old app: a small Confirm dialog asking to close the collection', n: 'The new app: a bottom sheet asking Do you want to close this collection, with Yes and No' }
+  ];
+  var tabs = [].slice.call(root.querySelectorAll('[role="tab"]')), stage = root.querySelector('.ep-sj-stage');
+  var old = document.getElementById('ep-old'), nw = document.getElementById('ep-new'), t = document.getElementById('ep-t'), why = document.getElementById('ep-why'), n = document.getElementById('ep-n');
+  var prev = document.getElementById('ep-prev'), next = document.getElementById('ep-next'), flip = document.getElementById('ep-flip'), cur = -1, timer;
+  /* warm the cache so a step change never shows a blank frame */
+  S.forEach(function (s, i) { [new Image(), new Image()].forEach(function (im, k) { im.src = 'img/eprod/' + (k ? 'new-' : 'old-') + (i + 1) + '.webp'; }); });
+  function go(i, focus) {
+    i = Math.max(0, Math.min(S.length - 1, i)); if (i === cur) return; var s = S[i], first = cur < 0; cur = i;
+    tabs.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    t.textContent = s.t; why.textContent = s.why; n.textContent = (i + 1) + ' / ' + S.length;
+    prev.disabled = i === 0; next.disabled = i === S.length - 1;
+    function swap() { old.src = 'img/eprod/old-' + (i + 1) + '.webp'; old.alt = s.o; nw.src = 'img/eprod/new-' + (i + 1) + '.webp'; nw.alt = s.n; stage.classList.remove('is-swap'); }
+    clearTimeout(timer);
+    if (first || matchMedia('(prefers-reduced-motion: reduce)').matches) swap();
+    else { stage.classList.add('is-swap'); timer = setTimeout(swap, 170); }
+  }
+  tabs.forEach(function (b, k) {
+    b.addEventListener('click', function () { go(k); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); go(cur + 1, true); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); go(cur - 1, true); }
+      else if (e.key === 'Home') { e.preventDefault(); go(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); go(S.length - 1, true); }
+    });
+  });
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  flip.addEventListener('click', function () {
+    var on = root.classList.toggle('is-before'); flip.setAttribute('aria-pressed', on ? 'true' : 'false'); flip.textContent = on ? 'Show after' : 'Show before';
+  });
+  go(0);
+  window.__ep = { go: go, get cur() { return cur; } };
 })();</script>
