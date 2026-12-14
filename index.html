@@ -2456,6 +2456,7 @@ html:has(.fs-sim:hover) #cur { opacity: 0; }
 /* 02/03/04: photo grids and notes */
 .wn-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
 .wn-trio img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1; }
+.wn-tall img { aspect-ratio: 3 / 4; object-position: 50% 20%; }
 .wn-pair { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(8px, 1.1vw, 14px); }
 .wn-pair img { width: 100%; height: 100%; object-fit: cover; }
 .wn-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
@@ -5125,12 +5126,12 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
     <header class="cs-head">
       <h1 class="cs-title">Winich Farms</h1>
       <div class="cs-sub">
-        <p class="cs-lede">Winich Farms buys grain from smallholder farmers through thousands of local agents and sells it on to processors and food businesses. The apps were meant to hold it all together, yet most of the business ran on phone calls and notebooks. I led a week of research in Benue State and a workshop in Lagos, then redesigned the app agents use every day, so a farmer&rsquo;s record gets a little fuller with every sale.</p>
-        <div class="cs-meta"><ul class="cs-tags" aria-label="Project type"><li>UX research</li><li>Workshop facilitation</li><li>Product design</li><li>Mobile app</li></ul></div>
+        <p class="cs-lede">Winich Farms buys grain from smallholder farmers through thousands of local agents and sells it on to processors and food businesses. The apps were meant to hold it all together, yet most of the business ran on phone calls and notebooks. I led a week of research in Benue State and a workshop in Lagos, then set the product direction for the app agents use every day, so a farmer&rsquo;s record gets a little fuller with every sale. Praise Nnamdi, Winich&rsquo;s product designer, designed the app in full.</p>
+        <div class="cs-meta"><ul class="cs-tags" aria-label="Project type"><li>UX research</li><li>Workshop facilitation</li><li>Product direction</li><li>Mobile app</li></ul></div>
       </div>
     </header>
     <figure class="cs-hero bleed"><div class="cs-plate" style="background:#7a4a2c"><img src="img/winich/hero.webp" alt="A focus group of women farmers seated in the shade of a tree in a village in Ikpayong, Benue State" width="1600" height="1200" decoding="async" data-zoom></div></figure>
-    <section class="glance" aria-labelledby="g-winich"><div class="g-top"><h2 id="g-winich">At a glance</h2><p>8 min read &middot; 8 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Winich had a mobile app for the businesses that buy its grain and a web platform for the agents who collect it. Buyers ordered by phone instead, agents kept few records, and farmers knew the agent, not Winich.</p></li><li><span class="k">What I did</span><p>Focus groups with farmers and interviews with farmer agents in Ikpayong, a visit to a grain market in Makurdi, calls with five buyers, a three-day workshop in Lagos, then a new agent app in Figma.</p></li><li><span class="k">The result</span><p>An agent app built around one collection, where each sale asks one more question about the farmer. Within months Winich was seeing better registrations and fewer drop-offs, and in October 2024 it raised $3 million.</p></li></ol><div class="g-proof"><span class="k">Farmer agents on Winich at the start of 2024</span><b>4,000+</b><p>The people the new app was designed for, by the company&rsquo;s own count.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>For</dt><dd>Winich Farms, through Bopinc and the GSMA AgriTech Accelerator</dd></div><div><dt>Where</dt><dd>Ikpayong and Makurdi, Benue State, and Lagos, February 2024</dd></div><div><dt>Product</dt><dd>Agent app and buyer app</dd></div></dl></div></section>
+    <section class="glance" aria-labelledby="g-winich"><div class="g-top"><h2 id="g-winich">At a glance</h2><p>8 min read &middot; 8 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Winich had a mobile app for the businesses that buy its grain and a web platform for the agents who collect it. Buyers ordered by phone instead, agents kept few records, and farmers knew the agent, not Winich.</p></li><li><span class="k">What I did</span><p>Focus groups with farmers and interviews with farmer agents in Ikpayong, a visit to a grain market in Makurdi, calls with five buyers, a three-day workshop in Lagos, then the product direction and first screens of a new agent app.</p></li><li><span class="k">The result</span><p>An agent app built around one collection, where each sale asks one more question about the farmer. Within months Winich was seeing better registrations and fewer drop-offs, and in October 2024 it raised $3 million.</p></li></ol><div class="g-proof"><span class="k">Farmer agents on Winich at the start of 2024</span><b>4,000+</b><p>The people the new app was designed for, by the company&rsquo;s own count.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UX research, workshop facilitation, product direction</dd></div><div><dt>For</dt><dd>Winich Farms, through Bopinc and the GSMA AgriTech Accelerator</dd></div><div><dt>Where</dt><dd>Ikpayong and Makurdi, Benue State, and Lagos, February 2024</dd></div><div><dt>Product</dt><dd>Agent app and buyer app</dd></div></dl></div></section>
     <div class="cs-body">
 
       <section class="cs-ch" id="wn-c1" aria-labelledby="wn-h1">
@@ -5159,8 +5160,8 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
         <div class="cs-media">
           <figure class="cs-plate flush"><img src="img/winich/men-group.webp" width="1600" height="1200" loading="lazy" alt="A focus group of male farmers seated in a half circle under the trees in Ikpayong" data-zoom></figure>
           <div class="wn-trio">
-            <figure class="cs-plate flush"><img src="img/winich/interview-tree.webp" width="1600" height="1200" loading="lazy" alt="Researchers interviewing farmer agents around a wooden table outside a mud-brick house" data-zoom></figure>
-            <figure class="cs-plate flush"><img src="img/winich/table.webp" width="1600" height="1200" loading="lazy" alt="A researcher with his notes listening to a farmer agent across a small table" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/winich/me-listen.webp" width="1600" height="1200" loading="lazy" alt="Mudia, in a purple shirt, listening to a farmer agent under the trees in Ikpayong, his camera on the table" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/winich/me-camera.webp" width="1600" height="1200" loading="lazy" alt="Mudia with his camera between interviews in Ikpayong" data-zoom></figure>
             <figure class="cs-plate flush"><img src="img/winich/chickens.webp" width="1600" height="1200" loading="lazy" alt="Farmers and the research team talking in a village clearing, one farmer holding a chicken" data-zoom></figure>
           </div>
           <div class="wn-who">
@@ -5168,7 +5169,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
             <div><b>5</b><span>farmer agents interviewed in Ikpayong</span></div>
             <div><b>5</b><span>buyers, large and medium, interviewed by video call</span></div>
           </div>
-          <p class="cs-cap">Ikpayong, Benue State, 5 February 2024. Everyone photographed signed a consent form.</p>
+          <p class="cs-cap">That&rsquo;s me in the purple shirt, interviewing farmer agents. Ikpayong, Benue State, 5 February 2024. Everyone photographed signed a consent form.</p>
         </div>
         <div class="cs-text"><div class="cs-sticky">
           <p class="cs-eye"><span>02</span> Ikpayong</p>
@@ -5220,12 +5221,17 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
             <div><b>Operations</b><span>Order tracking for buyers, the cost of moving produce, and fulfilment centres near the farms for storage.</span></div>
             <div><b>Design and digital</b><span>An order flow the sales team sees, contact details in every app, and an agent app simple enough to use daily.</span></div>
           </div>
-          <p class="cs-cap">Lagos, 7 to 9 February 2024.</p>
+          <div class="wn-trio wn-tall">
+            <figure class="cs-plate flush"><img src="img/winich/wall.webp" width="1200" height="1600" loading="lazy" alt="Mudia presenting the research findings at the sticky-note wall" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/winich/me-present.webp" width="1200" height="1600" loading="lazy" alt="Mudia talking the room through the user flows on the last day" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/winich/me-lean.webp" width="1200" height="1600" loading="lazy" alt="Mudia leaning over the table to look at a group's journey map" data-zoom></figure>
+          </div>
+          <p class="cs-cap">Me at the wall, the head of the table and over the journey maps. Lagos, 7 to 9 February 2024.</p>
         </div>
       </section>
 
       <section class="cs-wide" id="wn-c5" aria-labelledby="wn-h5">
-        <header class="cs-inter"><div><p class="cs-eye"><span>05</span> The agent app</p><h2 id="wn-h5">Built around one collection</h2></div><div><p>The redesign started with the agents. The home screen shows what they have earned and the three things they do most: update the market price for their area, record produce they&rsquo;ve bought, and register a farmer.</p><p>Every collection is linked to the farmer who sold it, so recording a sale also builds that farmer&rsquo;s history. Clear labels and plain words throughout, because many agents are not comfortable with forms.</p></div></header>
+        <header class="cs-inter"><div><p class="cs-eye"><span>05</span> The agent app</p><h2 id="wn-h5">Built around one collection</h2></div><div><p>The redesign started with the agents. The home screen shows what they have earned and the three things they do most: update the market price for their area, record produce they&rsquo;ve bought, and register a farmer.</p><p>Every collection is linked to the farmer who sold it, so recording a sale also builds that farmer&rsquo;s history. Clear labels and plain words throughout, because many agents are not comfortable with forms.</p><p>I set that direction and designed the first screens. Praise Nnamdi, Winich&rsquo;s product designer, took it from there and designed the app you see below.</p></div></header>
         <div class="cs-media">
           <div class="wn-strip" role="list" aria-label="Agent app screens">
             <figure class="wn-sp" role="listitem"><img src="img/winich/s-home.webp" width="393" height="849" loading="lazy" alt="Agent home: commission earned, aggregated products, and quick actions to update market prices, add a product or register a farmer" data-zoom><figcaption>Home</figcaption></figure>
@@ -5238,7 +5244,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
             <figure class="wn-sp" role="listitem"><img src="img/winich/s-commission.webp" width="393" height="867" loading="lazy" alt="Commission: total earned, paid commission and a history of earnings and withdrawals" data-zoom><figcaption>Commission</figcaption></figure>
             <figure class="wn-sp" role="listitem"><img src="img/winich/s-activity.webp" width="393" height="867" loading="lazy" alt="Activities: groundnut, potato and paddy rice added successfully" data-zoom><figcaption>Activity</figcaption></figure>
           </div>
-          <p class="cs-cap">Scroll the strip sideways. Every name and number in the designs is sample data.</p>
+          <p class="cs-cap">Visual design by Praise Nnamdi, Winich Farms. Scroll the strip sideways. Every name and number in the designs is sample data.</p>
         </div>
       </section>
 
@@ -5330,6 +5336,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
             <figure class="wn-sp" role="listitem"><img src="img/winich/s-createorder.webp" width="393" height="1037" loading="lazy" alt="Create order: category, quantity, order reference, shipping cost and date" data-zoom><figcaption>Create an order</figcaption></figure>
             <figure class="wn-sp" role="listitem"><img src="img/winich/s-account.webp" width="393" height="849" loading="lazy" alt="Create account, step one: name and contact details" data-zoom><figcaption>Sign up</figcaption></figure>
           </div>
+          <p class="cs-cap">Visual design by Praise Nnamdi, Winich Farms.</p>
         </div>
       </section>
 
@@ -5339,12 +5346,12 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
             <figure class="cs-plate flush"><img src="img/winich/team.webp" width="1600" height="1200" loading="lazy" alt="Winich Farms' team and the Bopinc researchers together outside the office in Lagos" data-zoom></figure>
             <figure class="cs-plate flush"><img src="img/winich/present.webp" width="1200" height="1600" loading="lazy" alt="A team member presenting the new app designs on a screen on the last day of the workshop" data-zoom></figure>
           </div>
-          <p class="cs-cap">The last day of the workshop, Lagos, 9 February 2024.</p>
+          <p class="cs-cap">Winich&rsquo;s team and ours on the last day of the workshop. I&rsquo;m in the white T-shirt, holding the camera. Lagos, 9 February 2024.</p>
         </div>
         <div class="cs-text"><div class="cs-sticky">
           <p class="cs-eye"><span>08</span> Handover</p>
           <h2 id="wn-h8">What happened next</h2>
-          <p>Winich got a report, the journey maps and the redesigned app in Figma: onboarding, the agent home, farmers and their produce, market prices, commission, buyers and orders.</p>
+          <p>Winich got a report, the journey maps and the product direction for the new app. Praise Nnamdi then designed it in full in Figma: onboarding, the agent home, farmers and their produce, market prices, commission, buyers and orders.</p>
           <p>The week changed more than the screens. It led Winich to rethink parts of its business model: why agents should bother recording data, how to support farmers with inputs and advice, and where produce should be stored.</p>
           <p>By May 2024, word came back that Winich was getting good results with registrations and drop-off rates, the onboarding problem it had brought to the accelerator.</p>
           <p>In October 2024, eight months after the workshop, Winich announced a $3 million pre-Series A round. Part of it, in debt, goes to leasing regional distribution hubs: the fulfilment centres that came up in the workshop.</p>
@@ -5352,7 +5359,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
         </div></div>
       </section>
 
-      <footer class="cs-credits"><dl><div><dt>Client</dt><dd>Winich Farms, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Farmers and farmer agents in Ikpayong and a grain market in Makurdi, Benue State, and buyers by video call, February 2024</dd></div><div><dt>Delivered</dt><dd>Agent app and buyer app designs, journey maps, report</dd></div></dl></footer>
+      <footer class="cs-credits"><dl><div><dt>Client</dt><dd>Winich Farms, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product direction</dd></div><div><dt>Visual design</dt><dd>Praise Nnamdi, Winich Farms</dd></div><div><dt>Research</dt><dd>Farmers and farmer agents in Ikpayong and a grain market in Makurdi, Benue State, and buyers by video call, February 2024</dd></div><div><dt>Delivered</dt><dd>Product direction and first screens, journey maps, report</dd></div></dl></footer>
     </div>
     <a class="next cs-next" href="/kaykav-lms"><span class="dim">Next project</span><b>KayKav Academy &rarr;</b></a>
   </article>
