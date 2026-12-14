@@ -14,17 +14,17 @@ CASES = [
   ('esoko', 'Esoko', 'USSD service &amp; agent app &middot; Ghana', '#f3ecdf', '#1f1a13', '#e8661f', 'DM Serif Display', 400, 'img/esoko/interview.webp', '#6b4a2f', 'cover'),
   ('traderex', 'Traderex', 'Aggregator &amp; field agent apps &middot; Ghana', '#f1ead6', '#17211a', '#e5ad2b', 'Encode Sans', 800, 'img/traderex/women.webp', '#17301f', 'cover'),
   ('eprod', 'eProd', 'Farm ERP, desktop &amp; field app &middot; Kenya', '#eef0ee', '#13202a', '#8cc63f', 'DM Serif Display', 400, 'img/eprod/interview.webp', '#13202a', 'cover'),
-  ('farmspeak', 'FarmSpeak', 'Offline poultry farm app &middot; Nigeria', '#f5f0e4', '#132417', '#f3b531', 'Fat', 900, 'img/farmspeak/egg-team.webp', '#0d4a22', 'cover'),
+  ('farmspeak', 'FarmSpeak', 'Offline poultry farm app &middot; Nigeria', '#f5f0e4', '#132417', '#f3b531', 'Bricolage Grotesque', 800, 'img/farmspeak/egg-team.webp', '#0d4a22', 'cover'),
   ('jokalante', 'Jokalante', 'Voice &amp; SMS platform redesign &middot; Senegal', '#f6f0ea', '#1f1629', '#d0188f', 'Delight', 800, 'img/jokalante/interview-laptop.webp', '#3a2a3d', 'cover'),
 ]
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Encode+Sans:wght@700;800&family=Inter:wght@600&family=Playfair+Display:ital@1&display=swap"><style>@font-face{font-family:Delight;src:url(%sfonts/delight.woff2) format("woff2");font-weight:100 900}@font-face{font-family:Fat;src:url(%sfonts/fat.woff2) format("woff2");font-weight:900}</style>' % (B, B)
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Encode+Sans:wght@700;800&family=Inter:wght@600&family=Playfair+Display:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap"><style>@font-face{font-family:Delight;src:url(%sfonts/delight.woff2) format("woff2");font-weight:100 900}@font-face{font-family:Fat;src:url(%sfonts/fat.woff2) format("woff2");font-weight:900}</style>' % (B, B)
 def card(c):
     slug, t, sub, bg, ink, acc, font, w, img, ibg, fit = c
     return FONTS + f'''<style>
 *{{margin:0;box-sizing:border-box}} body{{width:1200px;height:630px;background:{bg};color:{ink};font-family:Delight,sans-serif;overflow:hidden;position:relative}}
 .l{{position:absolute;left:64px;top:56px;bottom:56px;width:560px;display:flex;flex-direction:column;justify-content:space-between}}
 .k{{font-size:20px;font-weight:600;letter-spacing:.02em}} .k b{{display:inline-block;width:12px;height:12px;background:{acc};margin-right:10px;vertical-align:1px}}
-h1{{font-family:"{font}",Delight,sans-serif;font-weight:{w};font-size:{ {'film-school':78,'farmspeak':66}.get(slug,96) }px;line-height:.9;letter-spacing:{'-.05em' if font!='DM Serif Display' else '-.02em'}}}
+h1{{font-family:"{font}",Delight,sans-serif;font-weight:{w};font-size:{ {'film-school':78}.get(slug,96) }px;line-height:.9;letter-spacing:{'-.05em' if font!='DM Serif Display' else '-.02em'}}}
 h1 i{{font-family:"Playfair Display",serif;font-weight:400}}
 .s{{font-size:22px;opacity:.78}} .s span{{display:block;margin-top:8px;font-size:18px;opacity:.8}}
 .r{{position:absolute;right:0;top:0;bottom:0;width:520px;background:{ibg} url({B}{img}) {'center top' if slug == 'kaykav-lms' else ('84% 45%' if slug == 'film-school' else 'center')}/{fit} no-repeat}}

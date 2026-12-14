@@ -16,7 +16,7 @@ const PAGES = [
   { slug: 'traderex', title: 'Traderex', desc: 'Case study: two rounds of field research in northern Ghana, workshops in Accra, and two apps for the grain trade: a new aggregator app and a redesigned field agent app.' },
   { slug: 'eprod', title: 'eProd', desc: 'Case study: two rounds of research with eleven agribusinesses in Kenya, and a clearer farm ERP: collections and payments on the desktop, and a field app with training built in.' },
   { slug: 'farmspeak', title: 'FarmSpeak', desc: 'Case study: field research on poultry farms in Ogun State, Nigeria, and an offline-first farm app built around a two-minute daily record that returns mortality, feed and egg numbers.' },
-  { slug: 'jokalante', title: 'Jokalante', desc: 'Case study: research with businesses in Dakar and farmers in Thies, Senegal, and a redesign of a voice and SMS platform so its features can be found.' },
+  { slug: 'jokalante', title: 'Jokalante', desc: 'Case study: research with customers in Dakar, Thies and Kebemer and farmers in Thies, Senegal, and a redesign of a voice and SMS platform so its features can be found.' },
 ];
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const meta = (p) => `<!--meta-->
