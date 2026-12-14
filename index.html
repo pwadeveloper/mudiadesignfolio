@@ -1931,6 +1931,10 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .ek-opt:focus-visible { outline: 2px solid #1c2611; outline-offset: 0; }
 .ek-busy::after { content: ""; display: inline-block; width: 1ch; animation: ek-dots 1s steps(4) infinite; overflow: hidden; vertical-align: bottom; }
 @keyframes ek-dots { 0% { width: 0; } 100% { width: 3ch; } }
+.ek-lcd-reply[hidden] { display: none; }
+.ek-lcd-body { transition: opacity .12s; }
+.ek-lcd.is-wait .ek-lcd-body { opacity: .35; }
+html:has(.ek-sim:hover) #cur { opacity: 0; }
 .ek-lcd-reply { display: flex; align-items: center; gap: 6px; border-top: 1px dashed rgba(28,38,17,.45); padding-top: 4px; margin-top: 4px; }
 .ek-lcd-reply b { font-weight: 700; min-width: 1ch; }
 .ek-caret { width: 7px; height: 13px; background: currentColor; animation: ek-blink 1s steps(2) infinite; }
@@ -3577,7 +3581,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
                 <li data-m="agent"><b>3</b>Request an agent</li>
                 <li data-m="addcrops"><b>4</b>Add crops or livestock</li>
               </ol>
-              <div class="ek-why" aria-live="polite"><p class="ek-why-k">Why this screen</p><p id="ek-why"></p><p class="ek-steps"><span id="ek-steps">0</span> answers so far</p></div>
+              <div class="ek-why" aria-live="polite"><p class="ek-why-k">Why this screen</p><p id="ek-why"></p><p class="ek-steps"><span id="ek-steps">0</span> <span id="ek-steps-w">answers</span> so far</p></div>
             </div>
           </div>
           <p class="cs-cap">Tap the keys, or press a number and Enter on your keyboard. The call key dials, the red key ends the session. Every screen follows the Figma file, with Kofi Annan as the sample farmer. Only the lists behind Next/More and the livestock list are filled in for this demo.</p>
@@ -4793,7 +4797,8 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
   var sim = document.getElementById('ek-sim'); if (!sim) return;
   var body = document.getElementById('ek-screen'), reply = document.getElementById('ek-reply'), digitEl = document.getElementById('ek-digit');
   var softL = document.getElementById('ek-soft-l'), softR = document.getElementById('ek-soft-r'), why = document.getElementById('ek-why'), stepsEl = document.getElementById('ek-steps');
-  var callKey = sim.querySelector('.ek-call'), view = sim.closest('[data-view]');
+  var callKey = sim.querySelector('.ek-call'), view = sim.closest('[data-view]'), lcd = sim.querySelector('.ek-lcd'), stepsW = document.getElementById('ek-steps-w');
+  function setSteps(n) { steps = n; stepsEl.textContent = String(n); stepsW.textContent = n === 1 ? 'answer' : 'answers'; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cur = 'idle', stack = [], ctx = {}, digit = '', busy = false, steps = 0, timers = [], script = null;
 
@@ -4867,7 +4872,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
   function setDigit(d) { digit = d; digitEl.textContent = d; }
 
   function paint(k) {
-    cur = k; body.innerHTML = ''; setDigit('');
+    cur = k; lcd.classList.remove('is-wait'); body.innerHTML = ''; setDigit('');
     if (k === 'idle') {
       body.appendChild(lines('Esoko')); var p = lines('Press the green key to dial the Esoko service.'); p.className = 'ek-dim'; body.appendChild(p);
       reply.hidden = true; softL.textContent = 'Menu'; softR.textContent = 'Names'; callKey.classList.add('is-ready'); setMap(null); setWhy('idle'); return;
@@ -4881,12 +4886,14 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
     var branch = s.map || ctx.branch; setMap(branch, s.here); setWhy(s.key); body.scrollTop = 0;
   }
   function wait(text, then, ms) {
-    busy = true; body.innerHTML = ''; var p = lines(text); p.className = 'ek-busy'; body.appendChild(p); reply.hidden = true;
-    later(function () { busy = false; then(); }, reduce ? 120 : (ms || 520));
+    busy = true;
+    if (text) { body.innerHTML = ''; var p = lines(text); p.className = 'ek-busy'; body.appendChild(p); reply.hidden = true; }
+    else { lcd.classList.add('is-wait'); softL.textContent = 'Sending'; }
+    later(function () { busy = false; then(); }, reduce ? 80 : (ms || 280));
   }
-  function dial() { if (cur !== 'idle' || busy) return; stack = []; ctx = {}; steps = 0; stepsEl.textContent = '0'; wait('USSD code running', function () { paint('main'); }, 700); }
+  function dial() { if (cur !== 'idle' || busy) return; stack = []; ctx = {}; setSteps(0); wait('USSD code running', function () { paint('main'); }, 600); }
   function end(msg) {
-    stack = []; busy = true; body.innerHTML = ''; body.appendChild(lines(msg || 'Session ended.')); reply.hidden = true; softL.textContent = 'OK'; softR.textContent = '';
+    stack = []; busy = true; lcd.classList.remove('is-wait'); body.innerHTML = ''; body.appendChild(lines(msg || 'Session ended.')); reply.hidden = true; softL.textContent = 'OK'; softR.textContent = '';
     setWhy('exit'); setMap(null); later(function () { busy = false; paint('idle'); }, reduce ? 900 : 2000);
   }
   function invalid() {
@@ -4898,12 +4905,12 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
     var n = parseInt(digit, 10), s = screen(cur);
     if (!n || n > s.opts.length) { if (digit) invalid(); return; }
     var hot = body.querySelector('.ek-opt[data-n="' + n + '"]'); if (hot) hot.classList.add('is-hot');
-    var to = s.go(n); steps++; stepsEl.textContent = String(steps);
+    var to = s.go(n); setSteps(steps + 1);
     if (Array.isArray(to)) { ctx.branch = to[1]; to = to[0]; }
-    if (to === 'EXIT') { wait('Please wait', function () { end('Thank you for using Esoko.'); }); return; }
-    if (to === 'BACK') { var prev = stack.pop() || 'main'; wait('Please wait', function () { paint(prev); }); return; }
-    if (to === 'MAIN') { stack = []; ctx = { }; wait('Please wait', function () { paint('main'); }); return; }
-    stack.push(cur); wait('Please wait', function () { paint(to); });
+    if (to === 'EXIT') { wait(null, function () { end('Thank you for using Esoko.'); }); return; }
+    if (to === 'BACK') { var prev = stack.pop() || 'main'; wait(null, function () { paint(prev); }); return; }
+    if (to === 'MAIN') { stack = []; ctx = { }; wait(null, function () { paint('main'); }); return; }
+    stack.push(cur); wait(null, function () { paint(to); });
   }
   function key(k) {
     if (k === 'call') { dial(); return; }
@@ -4932,7 +4939,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 
   var RUNS = { signup: ['1', '2', '1', '1', '1', '1'], market: ['2', '1', '1', '1', '2', '2'], voice: ['2', '2', '2'], agent: ['3'] };
   function run(name) {
-    stopScript(); clear(); busy = false; paint('idle');
+    stopScript(); clear(); busy = false; cur = 'idle'; lcd.classList.remove('is-wait');
     var seq = RUNS[name].slice(), gap = reduce ? 250 : 700;
     function step() {
       if (busy) { script = setTimeout(step, 120); return; }
