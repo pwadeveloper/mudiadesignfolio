@@ -1736,6 +1736,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .po-soil { background: #ddc9a8; }
 .po-jute { background: #cdb98a; }
 .po-mist { background: #c9d2cc; }
+.po-yolk { background: #e8d29a; }
 .po-ink { background: #161514; --pi: #f1e9df; --pm: rgba(241,233,223,.62); --pr: rgba(241,233,223,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
 .po-end { background: linear-gradient(165deg, var(--sand) -25%, var(--or2) 28%, var(--red) 72%, #000 125%); --pi: #fff; --pm: rgba(255,255,255,.78); --pr: rgba(255,255,255,.25); }
 .po-h { display: flex; align-items: center; gap: 10px; }
@@ -1790,7 +1791,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 }
 @media (prefers-reduced-motion: reduce) { .po, .po-art img { transition: none; } }
 .hx .po, .hx .po .po-t, .hx .po .po-h b { color: var(--pi); }
-.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em, .hx .po-jute .po-t em, .hx .po-mist .po-t em { color: var(--or); }
+.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em, .hx .po-jute .po-t em, .hx .po-mist .po-t em, .hx .po-yolk .po-t em { color: var(--or); }
 .hx .po-or .po-t em, .hx .po-end .po-t em { color: #161514; }
 
 /* ============ Hero: one sentence, with the work inside it ============ */
@@ -2316,6 +2317,125 @@ html:has(.ep-sj:hover) #cur { opacity: 0; }
   .ep-sj-stage img { transition: none; }
 }
 
+/* ============ FarmSpeak (case 10): eggshell paper, FarmSpeak green, yolk yellow, a fat friendly display face. The signature is Today's record: data in on the phone, the pen's numbers out beside it ============ */
+.fs-view { --c-bg: #f5f0e4; --c-ink: #132417; --c-muted: #5d6356; --c-rule: #ddd5c2; --c-plate: #e9e1cc; --c-plate2: #0d4a22; --c-accent: #0b7a2a; --c-act: #0b8f2a; --c-act-ink: #fff; --c-display: "Delight", system-ui, sans-serif; --c-title-w: 800; --c-title-ls: -.035em; --fs-green: #0aa52a; --fs-deep: #0d4a22; --fs-yolk: #f3b531; --fs-shell: #fbf7ee; }
+.fs-view .glance { --g-bg-dot: #f5f0e4; --g-panel: #ebe3cf; }
+.fs-view .g-proof b { font-family: "Fat", "Delight", sans-serif; font-weight: 900; }
+.fs-view .cs-text h2, .fs-view .cs-inter h2 { letter-spacing: -.01em; }
+.fs-view .cs-title { font-family: "Fat", "Delight", sans-serif; font-weight: 900; letter-spacing: -.02em; font-size: clamp(42px, 11vw, 190px); }
+
+.fs-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.fs-prod { background: var(--fs-deep); color: var(--fs-shell); padding: clamp(16px, 2vw, 24px); border-radius: 2px; }
+.fs-prod b { display: block; font: 800 clamp(20px, 1.9vw, 26px)/1 var(--c-display); color: var(--fs-yolk); }
+.fs-prod span { display: block; margin-top: 10px; font-size: 14px; line-height: 1.5; opacity: .85; }
+
+.fs-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.fs-trio img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1; }
+
+.fs-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(8px, 1.1vw, 14px); }
+.fs-split img { width: 100%; height: 100%; object-fit: cover; }
+.fs-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.fs-note { background: var(--fs-shell); border: 1px solid var(--c-rule); border-radius: 18px 18px 2px 2px; padding: 18px 18px 20px; }
+.fs-note b { display: block; font: 800 18px/1.2 var(--c-display); letter-spacing: -.01em; }
+.fs-note p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--c-muted); }
+
+.fs-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); }
+.fs-board img { width: 100%; height: 100%; object-fit: cover; }
+.fs-b1 { grid-column: span 2; grid-row: span 2; }
+.fs-b2 img, .fs-b3 img { aspect-ratio: 3 / 2; }
+
+.fs-strip, .fs-real { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(170px, 15vw, 230px); gap: clamp(12px, 1.6vw, 22px); overflow-x: auto; padding: 4px 2px 18px; scroll-snap-type: x mandatory; scrollbar-width: thin; align-items: start; }
+.fs-real { margin-top: clamp(18px, 2.4vw, 32px); }
+.fs-sp { margin: 0; scroll-snap-align: start; }
+.fs-sp img { display: block; width: calc(100% - 10px); height: auto; margin: 5px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 5px #111, 0 22px 34px -24px rgba(0,0,0,.6); cursor: zoom-in; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+.fs-sp figcaption { margin-top: 12px; font-size: 14px; color: var(--c-muted); padding-left: 4px; }
+
+/* 06: today's record */
+.fs-sim { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4.5vw, 80px); align-items: center; padding: clamp(28px, 5vw, 84px) clamp(18px, 5vw, 92px); background: var(--fs-deep); background-image: radial-gradient(110% 80% at 85% 10%, #13612f 0%, transparent 60%); color: var(--fs-shell); }
+.fs-sim-ph { display: flex; justify-content: center; }
+.fs-ph { width: 300px; padding: 10px; border-radius: 44px; background: #0b0d0b; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.08), 0 40px 60px -30px rgba(0,0,0,.8); }
+.fs-scr { position: relative; height: 620px; border-radius: 34px; overflow: hidden; background: #fff; color: #142016; font-family: "Inter", var(--sans); display: flex; flex-direction: column; }
+.fs-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 22px 4px; font-size: 13px; font-weight: 600; }
+.fs-off { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: #8a4b00; background: #fff1d6; padding: 3px 8px; border-radius: 999px; }
+.fs-off i { width: 10px; height: 8px; border-radius: 8px 8px 0 0; border: 2px solid currentColor; border-bottom: 0; position: relative; }
+.fs-off i::after { content: ""; position: absolute; left: -3px; top: 2px; width: 14px; height: 2px; background: currentColor; transform: rotate(40deg); }
+.fs-top { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; padding: 8px 16px; }
+.fs-back { width: 26px; height: 26px; border-radius: 7px; border: 1px solid #e3e3e3; display: grid; place-items: center; font-size: 18px; line-height: 1; }
+.fs-top b { text-align: center; font-size: 15px; font-weight: 700; }
+.fs-pen { font-size: 12px; font-weight: 600; color: #0b7a2a; }
+.fs-stepbar { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; background: #e8f7e8; font-size: 13px; }
+.fs-stepbar b { font-weight: 700; }
+.fs-stepbar span { color: #0aa52a; font-weight: 700; }
+.fs-body { flex: 1; min-height: 0; padding: 12px 16px 6px; overflow: hidden; }
+.fs-st[hidden], .fs-done[hidden], .fs-more[hidden] { display: none; }
+.fs-q { font-size: 13px; font-weight: 600; margin: 8px 0 7px; }
+.fs-in { width: 100%; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: #fff; border: 1px solid #e2e2e2; border-radius: 10px; font: 500 13px/1 "Inter", var(--sans); color: #6a6f68; cursor: pointer; }
+.fs-in b { font-size: 16px; font-weight: 600; color: #142016; }
+.fs-in.is-on { border-color: #0aa52a; box-shadow: 0 0 0 1px #0aa52a; }
+.fs-in.is-on b::after { content: ""; display: inline-block; width: 1.5px; height: 16px; margin-left: 2px; vertical-align: -2px; background: #0aa52a; animation: fs-blink 1s steps(2) infinite; }
+@keyframes fs-blink { 50% { opacity: 0; } }
+.fs-yn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fs-yn button { height: 40px; border-radius: 999px; border: 1px solid #e2e2e2; background: #fff; font: 600 14px/1 "Inter", var(--sans); color: #142016; cursor: pointer; }
+.fs-yn button.is-on { background: #0d4a22; border-color: #0d4a22; color: #fff; }
+.fs-tip { margin-top: 12px; font-size: 12px; line-height: 1.45; background: #f3f1ea; border-radius: 8px; padding: 10px 12px; }
+.fs-in:focus-visible, .fs-yn button:focus-visible, .fs-go:focus-visible, .fs-pad button:focus-visible { outline: 2px solid #0aa52a; outline-offset: 2px; }
+.fs-go { margin: 6px 16px 10px; height: 46px; border: 0; border-radius: 10px; background: #0aa52a; color: #fff; font: 600 15px/1 "Inter", var(--sans); cursor: pointer; }
+.fs-go[disabled] { background: #b5e3bb; cursor: not-allowed; }
+.fs-ghost { background: #fff; color: #0d4a22; margin: 18px 0 0; width: 100%; }
+.fs-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 6px 16px; background: #d3d6d2; }
+.fs-pad button { height: 40px; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 1px 0 #8e928d; font: 400 20px/1 "Inter", var(--sans); color: #142016; cursor: pointer; }
+.fs-pad button:active, .fs-pad button.is-down { background: #b9bdb8; }
+.fs-pad [data-k="del"] { background: transparent; box-shadow: none; }
+.fs-scr.no-pad .fs-pad { display: none; }
+.fs-done { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #0d4a22; color: #fff; margin: -12px -16px -6px; padding: 24px; }
+.fs-scr.is-done .fs-stepbar, .fs-scr.is-done #fs-next { display: none; }
+.fs-thumb { width: 46px; height: 46px; position: relative; }
+.fs-thumb::before { content: ""; position: absolute; inset: 14px 6px 4px 16px; background: #fff; border-radius: 4px 10px 6px 4px; }
+.fs-thumb::after { content: ""; position: absolute; left: 22px; top: 2px; width: 9px; height: 18px; background: #fff; border-radius: 6px 6px 2px 2px; transform: rotate(14deg); box-shadow: -14px 14px 0 -2px #4bd35e; }
+.fs-done-h { margin-top: 16px; font: 800 24px/1.1 "Delight", sans-serif; }
+.fs-done-s { margin-top: 10px; font-size: 14px; line-height: 1.5; opacity: .9; }
+.fs-sync { margin-top: 14px; font-size: 12px; font-weight: 600; color: #0d4a22; background: #fff1d6; padding: 5px 10px; border-radius: 999px; }
+.fs-done .fs-ghost { color: #0d4a22; }
+
+.fs-sim-side { min-width: 0; }
+.fs-k { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--fs-yolk); }
+.fs-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.fs-card { background: rgba(251,247,238,.07); border: 1px solid rgba(251,247,238,.14); border-radius: 16px; padding: 16px 18px 18px; transition: background .3s, border-color .3s; }
+.fs-card span { display: block; font-size: 13px; opacity: .7; }
+.fs-card b { display: block; margin-top: 8px; font: 900 clamp(28px, 3vw, 42px)/1 "Fat", "Delight", sans-serif; color: #fff; }
+.fs-card b i { font-style: normal; }
+.fs-card em { display: block; margin-top: 8px; font-style: normal; font-size: 13px; line-height: 1.4; opacity: .7; }
+.fs-card.is-tick { background: rgba(243,181,49,.18); border-color: var(--fs-yolk); }
+.fs-card.is-warn b { color: #ffb4a2; }
+#fs-vac { font: 800 clamp(20px, 2vw, 28px)/1.1 "Delight", sans-serif; letter-spacing: -.01em; }
+.fs-note2 { margin-top: 16px; font-size: 13px; line-height: 1.5; opacity: .6; }
+html:has(.fs-sim:hover) #cur { opacity: 0; }
+
+.fs-back2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 20px); align-items: start; }
+.fs-back2 .fs-sp img { aspect-ratio: auto; }
+
+@media (max-width: 1100px) {
+  .fs-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .fs-sim { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .fs-two { grid-template-columns: minmax(0, 1fr); }
+  .fs-notes { grid-template-columns: minmax(0, 1fr); }
+  .fs-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fs-b1 { grid-column: 1 / -1; grid-row: auto; }
+  .fs-sim { padding: 28px 12px; }
+  .fs-ph { width: min(300px, 100%); }
+  .fs-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fs-card { padding: 12px; }
+  .fs-back2 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .fs-back2 .fs-sp img { border-radius: 12px; box-shadow: 0 0 0 3px #111; margin: 3px; width: calc(100% - 6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-in.is-on b::after { animation: none; }
+}
+
 html:has(.tx-sim:hover) #cur { opacity: 0; }
 </style>
 
@@ -2467,12 +2587,12 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
   <section class="hx" id="work" aria-label="Selected work">
     <div class="hx-pin">
-      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 09</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-jute" href="/traderex" data-cur="Open" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p></a><a class="po po-mist" href="/eprod" data-cur="Open" aria-label="eProd, case study 09"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>eProd</b><span>Case 09 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Every feature was there. Nobody could <em>find</em> them.</h3><div class="po-art"><img src="img/work/receipt.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two rounds in Kenya: a farm ERP&rsquo;s desktop and field app, made clear.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
-      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 09</span></div></div>
+      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 10</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-jute" href="/traderex" data-cur="Open" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p></a><a class="po po-mist" href="/eprod" data-cur="Open" aria-label="eProd, case study 09"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>eProd</b><span>Case 09 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Every feature was there. Nobody could <em>find</em> them.</h3><div class="po-art"><img src="img/work/receipt.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two rounds in Kenya: a farm ERP&rsquo;s desktop and field app, made clear.</p></a><a class="po po-yolk" href="/farmspeak" data-cur="Open" aria-label="FarmSpeak, case study 10"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>FarmSpeak</b><span>Case 10 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Two minutes in the pen, <em>no signal</em> needed.</h3><div class="po-art"><img src="img/work/egg.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research on poultry farms in Ogun, and an app that works offline.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
+      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 10</span></div></div>
   </section>
 
   <ul id="hx-sr" hidden></ul><div id="preview" hidden></div>
-  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}, {"slug": "traderex", "name": "Traderex", "cat": "Agritech \u00b7 Aggregator & Field Agent Apps", "img": "traderex/women"}, {"slug": "eprod", "name": "eProd", "cat": "Agritech \u00b7 Farm ERP, Desktop & Field App", "img": "eprod/interview"}]</script>
+  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}, {"slug": "traderex", "name": "Traderex", "cat": "Agritech \u00b7 Aggregator & Field Agent Apps", "img": "traderex/women"}, {"slug": "eprod", "name": "eProd", "cat": "Agritech \u00b7 Farm ERP, Desktop & Field App", "img": "eprod/interview"}, {"slug": "farmspeak", "name": "FarmSpeak", "cat": "Agritech \u00b7 Offline Poultry Farm App", "img": "farmspeak/egg-team"}]</script>
 </main>
 
 <!-- ============================== CASE 01 ============================== -->
@@ -4338,9 +4458,219 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
       <footer class="cs-credits"><dl><div><dt>Client</dt><dd>eProd, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Kenya, October 2023 and November 2024</dd></div><div><dt>Delivered</dt><dd>Desktop collections and payments, mobile collections, surveys and training, two reports</dd></div></dl></footer>
     </div>
+    <a class="next cs-next" href="/farmspeak"><span class="dim">Next project</span><b>FarmSpeak &rarr;</b></a>
+  </article>
+</main>
+
+<main data-view="farmspeak" class="cs-view fs-view" hidden>
+  <article class="cs frame" id="fs">
+    <header class="topbar">
+      <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
+      <div class="stack dim"><span>Project No. 10</span><span>Agritech</span></div>
+      <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
+      <a class="contact" href="#contact">Get in Touch</a>
+    </header>
+    <header class="cs-head">
+      <h1 class="cs-title">FarmSpeak</h1>
+      <div class="cs-sub">
+        <p class="cs-lede">FarmSpeak builds technology for poultry farmers in Nigeria: a sensor that watches the climate inside a pen, and an app for running the farm. Farmers liked the idea and struggled with the app. It needed signal they often didn&rsquo;t have, it asked for a lot, and it gave little back. After a week of research with poultry farmers in Ogun State, we started again: a mobile app that works offline and turns a two-minute daily record into the numbers a farmer can act on.</p>
+        <div class="cs-meta"><ul class="cs-tags" aria-label="Project type"><li>UX research</li><li>Workshop facilitation</li><li>Product design</li><li>Offline first</li></ul></div>
+      </div>
+    </header>
+    <figure class="cs-hero bleed"><div class="cs-plate" style="background:#6b4a22"><img src="img/farmspeak/egg-team.webp" alt="Four women who work on a poultry farm in Ogun State, smiling and holding trays of eggs, with a member of the research team" width="1600" height="1067" decoding="async" data-zoom></div></figure>
+    <section class="glance" aria-labelledby="g-farmspeak"><div class="g-top"><h2 id="g-farmspeak">At a glance</h2><p>8 min read &middot; 8 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>FarmSpeak&rsquo;s farm manager was a web app that didn&rsquo;t work without signal, had more features than farmers could keep up with, and gave them no reason to enter their data every day.</p></li><li><span class="k">What I did</span><p>Field research with poultry farmers in Ogun State, then a workshop with FarmSpeak&rsquo;s team: journey maps, a long list of ideas ranked by priority, and a new app designed in Figma.</p></li><li><span class="k">The result</span><p>A mobile app built around one daily habit: a short record per pen, offline, that returns mortality, feed conversion, egg production and a vaccination plan. Everything else waits until the basics work.</p></li></ol><div class="g-proof"><span class="k">Bags of charcoal a week</span><b>40&ndash;50</b><p>What one farmer might burn to keep a single batch of broilers warm at night. Feed and heat decide whether a farm makes money.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>For</dt><dd>FarmSpeak, through Bopinc and the GSMA AgriTech Accelerator</dd></div><div><dt>Where</dt><dd>Ogun State, Nigeria, September 2023</dd></div><div><dt>Product</dt><dd>Poultry farm management app</dd></div></dl><nav class="g-jump" aria-label="Chapters"><span>Jump to a chapter</span><a href="#fs-c1" data-jump="fs-c1"><b>01</b>The brief</a><a href="#fs-c2" data-jump="fs-c2"><b>02</b>In the pens</a><a href="#fs-c3" data-jump="fs-c3"><b>03</b>Feed and heat</a><a href="#fs-c4" data-jump="fs-c4"><b>04</b>Start again</a><a href="#fs-c5" data-jump="fs-c5"><b>05</b>Set up once</a><a href="#fs-c6" data-jump="fs-c6"><b>06</b>Today&rsquo;s record</a><a href="#fs-c7" data-jump="fs-c7"><b>07</b>What comes back</a><a href="#fs-c8" data-jump="fs-c8"><b>08</b>Handover</a></nav></div></section>
+    <div class="cs-body">
+
+      <section class="cs-ch" id="fs-c1" aria-labelledby="fs-h1">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/farmspeak/penkeep.webp" width="1600" height="1067" loading="lazy" alt="Rows of PenKeep sensor units on a workbench at FarmSpeak's office" data-zoom></figure>
+          <div class="fs-two">
+            <div class="fs-prod"><b>PenKeep</b><span>A sensor in the pen for temperature, humidity and air quality, so a farmer can act before birds die.</span></div>
+            <div class="fs-prod"><b>FS Manager</b><span>A web app for running the farm: flocks, feed, health, sales and accounts.</span></div>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>01</span> The brief</p>
+          <h2 id="fs-h1">Good technology that farmers weren&rsquo;t using</h2>
+          <p>FarmSpeak works with small and medium poultry farms, where mortality is high and decisions are made on instinct. PenKeep watches the pen; FS Manager was meant to turn the farm into numbers.</p>
+          <p>But FS Manager was a progressive web app that couldn&rsquo;t work offline, every update added features farmers needed training for, and farmers had no real reason to enter their data every day. FarmSpeak&rsquo;s own question was whether to cut features, make it leaner, or focus on what they had.</p>
+          <p>FarmSpeak joined the GSMA AgriTech Accelerator, and I led Bopinc&rsquo;s design work with them.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="fs-c2" aria-labelledby="fs-h2">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/farmspeak/farmer-pointing.webp" width="1600" height="1441" loading="lazy" alt="A poultry farmer in a dark hijab pointing across her farm as she explains how she runs it" data-zoom></figure>
+          <div class="fs-trio">
+            <figure class="cs-plate flush"><img src="img/farmspeak/gate-spray.webp" width="1600" height="1067" loading="lazy" alt="A farm worker spraying disinfectant on a visitor at the farm gate" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/farmspeak/pen-interview.webp" width="1600" height="1067" loading="lazy" alt="A researcher interviewing a farmer inside a pen of laying hens" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/farmspeak/chick.webp" width="1600" height="1067" loading="lazy" alt="A yellow chick in a cage" data-zoom></figure>
+          </div>
+          <p class="cs-cap">Ogun State, September 2023. Every farm visit started with a spray at the gate. Everyone photographed signed a consent form.</p>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>02</span> In the pens</p>
+          <h2 id="fs-h2">About eight farmers, chosen to be different</h2>
+          <p>We went to the farms: egg and meat producers, small and larger, older and younger, men and women, some confident with phones and some not. Some already used FarmSpeak.</p>
+          <p>The interview guide followed a season: buying chicks, feeding, vaccinating, losing birds, selling. For each step we asked what they did, what it cost, and where it went wrong, and then what they thought of PenKeep and FS Manager. Which features did they use? Which had they never opened?</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="fs-c3" aria-labelledby="fs-h3">
+        <div class="cs-media">
+          <div class="fs-split">
+            <figure class="cs-plate flush"><img src="img/farmspeak/feed-bag.webp" width="1600" height="1067" loading="lazy" alt="A bag of poultry feed" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/farmspeak/record-book.webp" width="1067" height="1600" loading="lazy" alt="A hand-ruled paper record book of a farm's daily numbers" data-zoom></figure>
+          </div>
+          <div class="fs-notes">
+            <div class="fs-note"><b>Feed keeps getting dearer</b><p>Every farmer raised it. Prices are set by associations and the largest farms, so they can&rsquo;t pass the cost on, and some no longer fill their pens.</p></div>
+            <div class="fs-note"><b>No power, no signal</b><p>The app needed data and the sensor needed electricity. When neither was there, farmers went back to paper books and spreadsheets.</p></div>
+            <div class="fs-note"><b>Comfortable with phones</b><p>Every farmer we met owned a smartphone, and most were comfortable with it. With a little support, they could handle a proper app.</p></div>
+            <div class="fs-note"><b>Reminders they loved</b><p>The vaccination reminder was the feature FarmSpeak users liked most. The right vaccine at the right time keeps young birds alive.</p></div>
+            <div class="fs-note"><b>Too many problems at once</b><p>Records, accounting, markets, feed, vaccines, heating. FarmSpeak was trying to solve all of them. The biggest had to come first.</p></div>
+            <div class="fs-note"><b>Hard to try before buying</b><p>Farmers couldn&rsquo;t test the app first, didn&rsquo;t trust paying by card online, and didn&rsquo;t click unknown links in WhatsApp groups.</p></div>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>03</span> What we heard</p>
+          <h2 id="fs-h3">Feed and heat decide the year</h2>
+          <p>A batch of broilers takes about five weeks, and a farmer might burn 40 to 50 sixty-kilo bags of charcoal a week to keep it warm at night. Feed costs keep rising while the price of a bird is set by someone else. The margin is small, and every bird that dies takes some of it.</p>
+          <p>That made the job of the app clearer. Farmers didn&rsquo;t need more features. They needed to see, every day, whether their birds were eating, growing, laying and surviving the way they should, and to get that on a farm with no signal.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-wide" id="fs-c4" aria-labelledby="fs-h4">
+        <header class="cs-inter"><div><p class="cs-eye"><span>04</span> Start again</p><h2 id="fs-h4">A new app that works always, even without network</h2></div><div><p>In the workshop with FarmSpeak&rsquo;s team we mapped the farmer&rsquo;s journey from hearing about FarmSpeak to running a flock, listed every pain point and opportunity, and ranked a long list of ideas by priority and necessity. Market prices, accounting, links to buyers and lenders: good ideas, and most of them went on green post-its marked &ldquo;later&rdquo;.</p><p>The decision was to stop patching the web app and start again with a mobile app: offline first, syncing when there&rsquo;s signal, and built around one habit, entering each pen&rsquo;s data every day. In return the app gives the farmer insight and timely reminders. PenKeep and bookkeeping could plug in later, once the basics worked.</p></div></header>
+        <div class="cs-media">
+          <div class="fs-board">
+            <figure class="cs-plate flush fs-b1"><img src="img/farmspeak/wall.webp" width="1600" height="1067" loading="lazy" alt="Sticky notes in pink, blue and yellow covering the workshop wall, being rearranged" data-zoom></figure>
+            <figure class="cs-plate flush fs-b2"><img src="img/farmspeak/journey.webp" width="1600" height="1067" loading="lazy" alt="A FarmSpeak team member presenting a journey map on the green office wall" data-zoom></figure>
+            <figure class="cs-plate flush fs-b3"><img src="img/farmspeak/workshop-presenting.webp" width="1600" height="1067" loading="lazy" alt="A FarmSpeak team member in a high-visibility vest presenting in the workshop" data-zoom></figure>
+          </div>
+          <p class="cs-cap">The workshop at FarmSpeak&rsquo;s office.</p>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="fs-c5" aria-labelledby="fs-h5">
+        <header class="cs-inter"><div><p class="cs-eye"><span>05</span> Set up once</p><h2 id="fs-h5">Tell it about the farm, the pens and the birds</h2></div><div><p>Setting up asks only what the app needs to do its sums: the farm, whether it produces meat, eggs or both, each pen and its capacity, and each flock: how many birds, which breed, layers or broilers, where they came from and what they cost. From then on, everything is per pen.</p></div></header>
+        <div class="cs-media">
+          <div class="fs-strip" role="list">
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-start.webp" width="390" height="844" loading="lazy" alt="FarmSpeak start screen: Manage your poultry farm with ease" data-zoom><figcaption>Start</figcaption></figure>
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-farm.webp" width="390" height="1042" loading="lazy" alt="Setup farm: farm name, state, address, staff, capacity, and whether the farm produces meat or eggs" data-zoom><figcaption>The farm</figcaption></figure>
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-pen.webp" width="390" height="844" loading="lazy" alt="Add pen: pen number, capacity and pen type" data-zoom><figcaption>A pen</figcaption></figure>
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-flock.webp" width="390" height="1036" loading="lazy" alt="Add flock: flock size, breed, type of bird, source, medication type and price" data-zoom><figcaption>A flock</figcaption></figure>
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-allset.webp" width="390" height="844" loading="lazy" alt="You're all set: the app can now help you manage your poultry farm" data-zoom><figcaption>All set</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="fs-c6" aria-labelledby="fs-h6">
+        <header class="cs-inter"><div><p class="cs-eye"><span>06</span> Today&rsquo;s record</p><h2 id="fs-h6">Two minutes in the pen, no signal needed</h2></div><div><p>Every day, for every pen, the record asks the same questions in the same order: feed and water, vaccination, treatment, deaths, then weights and sales for meat birds, or eggs for layers. Each step is a yes or no first, then a number, on the phone&rsquo;s own number pad. When the last time a number was entered matters, the app says so.</p><p>Here is a shortened version for a pen of layers. The phone is offline; the pen&rsquo;s numbers on the right are worked out as you type.</p></div></header>
+        <div class="cs-media">
+          <div class="fs-sim" id="fs-sim">
+            <div class="fs-sim-ph">
+              <div class="fs-ph" role="group" aria-label="FarmSpeak: today's record for Pen 1">
+                <div class="fs-scr" id="fs-scr">
+                  <div class="fs-bar"><span>9:41</span><span class="fs-off" title="No network"><i aria-hidden="true"></i>Offline</span></div>
+                  <div class="fs-top"><span class="fs-back" aria-hidden="true">&lsaquo;</span><b>Today&rsquo;s record</b><span class="fs-pen">Pen 1</span></div>
+                  <div class="fs-stepbar"><b id="fs-stn">Feed and water</b><span id="fs-stc">Step 1 of 4</span></div>
+                  <div class="fs-body" id="fs-body">
+                    <div class="fs-st" data-s="0">
+                      <p class="fs-q">How much feed did they eat?</p>
+                      <button type="button" class="fs-in is-on" data-f="feed"><b data-v="feed"></b><span>kg</span></button>
+                      <p class="fs-q">Water</p>
+                      <button type="button" class="fs-in" data-f="water"><b data-v="water"></b><span>liters</span></button>
+                    </div>
+                    <div class="fs-st" data-s="1" hidden>
+                      <p class="fs-q">Did you vaccinate today?</p>
+                      <div class="fs-yn" data-k="vac"><button type="button" data-a="1">Yes</button><button type="button" data-a="0">No</button></div>
+                      <p class="fs-tip" id="fs-vtip">Fowlpox is due today in the vaccination plan.</p>
+                    </div>
+                    <div class="fs-st" data-s="2" hidden>
+                      <p class="fs-q">Did any birds die today?</p>
+                      <div class="fs-yn" data-k="dieYes"><button type="button" data-a="1">Yes</button><button type="button" data-a="0">No</button></div>
+                      <div class="fs-more" data-show="dieYes"><p class="fs-q">How many?</p><button type="button" class="fs-in" data-f="died"><b data-v="died"></b><span>birds</span></button></div>
+                    </div>
+                    <div class="fs-st" data-s="3" hidden>
+                      <p class="fs-q">Did you pick eggs today?</p>
+                      <div class="fs-yn" data-k="eggYes"><button type="button" data-a="1">Yes</button><button type="button" data-a="0">No</button></div>
+                      <div class="fs-more" data-show="eggYes"><p class="fs-q">How many eggs?</p><button type="button" class="fs-in" data-f="eggs"><b data-v="eggs"></b><span>eggs</span></button></div>
+                    </div>
+                    <div class="fs-done" id="fs-done" hidden>
+                      <span class="fs-thumb" aria-hidden="true"></span>
+                      <p class="fs-done-h">Done for the day!</p>
+                      <p class="fs-done-s">Today&rsquo;s record for Pen 1 is saved on your phone. You&rsquo;re on a <b id="fs-streak">six day</b> streak.</p>
+                      <p class="fs-sync" id="fs-sync">1 record waiting for network</p>
+                      <button type="button" class="fs-go fs-ghost" id="fs-again">Start again</button>
+                    </div>
+                  </div>
+                  <button type="button" class="fs-go" id="fs-next">Next</button>
+                  <div class="fs-pad" id="fs-pad" aria-label="Number pad">
+                    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+                    <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+                    <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+                    <span></span><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Delete">&#9003;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fs-sim-side" aria-live="polite">
+              <p class="fs-k">Pen 1 &middot; 2,000 Leghorn layers</p>
+              <div class="fs-cards">
+                <div class="fs-card"><span>Feed per bird</span><b><i id="fs-fpb">115</i> g</b><em id="fs-fpb-n">Today&rsquo;s feed shared across the birds alive</em></div>
+                <div class="fs-card"><span>Mortality today</span><b><i id="fs-mort">0.0</i>%</b><em id="fs-mort-n">No deaths recorded today</em></div>
+                <div class="fs-card"><span>Laying rate</span><b><i id="fs-lay">88</i>%</b><em id="fs-lay-n">Eggs picked per bird alive</em></div>
+                <div class="fs-card"><span>Vaccination plan</span><b id="fs-vac">Fowlpox due</b><em id="fs-vac-n">Newcastle disease next</em></div>
+              </div>
+              <p class="fs-note2">A sample flock. The app keeps every record on the phone and syncs when there&rsquo;s network; the full record also covers treatment, bird weight and egg weight.</p>
+            </div>
+          </div>
+          <div class="fs-real" role="list">
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-today.webp" width="390" height="844" loading="lazy" alt="Select pen and day, with missing records flagged" data-zoom><figcaption>Pick the pen and day</figcaption></figure>
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-e2.webp" width="390" height="844" loading="lazy" alt="Step 1 of 6: feed brand, type, amount and water" data-zoom><figcaption>Feed and water</figcaption></figure>
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-d2.webp" width="390" height="1016" loading="lazy" alt="Step 4 of 6: mortality, with a note that the last record was six days ago" data-zoom><figcaption>Mortality</figcaption></figure>
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-d3.webp" width="390" height="1117" loading="lazy" alt="Step 5 of 6: bird weight, weighing five birds at random" data-zoom><figcaption>Bird weight</figcaption></figure>
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-d5.webp" width="390" height="982" loading="lazy" alt="Step 5 of 7: egg collection" data-zoom><figcaption>Eggs</figcaption></figure>
+            <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-done.webp" width="390" height="844" loading="lazy" alt="Done for the day, with a five day streak" data-zoom><figcaption>Done for the day</figcaption></figure>
+          </div>
+          <p class="cs-cap">The record as designed in Figma.</p>
+        </div>
+      </section>
+
+      <section class="cs-ch" id="fs-c7" aria-labelledby="fs-h7">
+        <div class="cs-media">
+          <div class="fs-back2">
+            <figure class="fs-sp"><img src="img/farmspeak/s-dash.webp" width="390" height="1315" loading="lazy" alt="Pen 1 dashboard: flock, mortality rate, feed conversion rate with its healthy range, daily egg production, bird weight and the vaccination record" data-zoom><figcaption>Pen health</figcaption></figure>
+            <figure class="fs-sp"><img src="img/farmspeak/s-notif.webp" width="390" height="834" loading="lazy" alt="Notifications: vaccination alert, missing records, high mortality rate, egg production record" data-zoom><figcaption>Reminders</figcaption></figure>
+            <figure class="fs-sp"><img src="img/farmspeak/s-penkeep.webp" width="390" height="837" loading="lazy" alt="Pen climate tab inviting the farmer to sign up for PenKeep" data-zoom><figcaption>Room for PenKeep</figcaption></figure>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>07</span> What comes back</p>
+          <h2 id="fs-h7">The record pays for itself in numbers</h2>
+          <p>A record is only worth keeping if it tells you something. Each pen has a dashboard: mortality rate, feed conversion rate against its healthy range, egg production, average bird weight for the flock&rsquo;s age, and the vaccination plan with what&rsquo;s due today. Each card has a &ldquo;learn more&rdquo; for farmers who want to know why it matters.</p>
+          <p>Notifications do the remembering: a vaccination due, a record missing, a mortality rate climbing. A streak rewards the habit. And the dashboard has two tabs waiting, pen climate and pen profit, where PenKeep and bookkeeping slot in when FarmSpeak is ready.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="fs-c8" aria-labelledby="fs-h8">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/farmspeak/hens.webp" width="1600" height="1067" loading="lazy" alt="Brown laying hens in cages" data-zoom></figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>08</span> Handover</p>
+          <h2 id="fs-h8">Get the basics right first</h2>
+          <p>FarmSpeak got a report, the journey maps and the full app in Figma: onboarding, farm and flock setup, the daily record for meat and egg flocks, the dashboard, notifications, profile, users, subscription and settings, each flow marked done, with PenKeep and bookkeeping screens prepared for later.</p>
+          <p>The advice in the report was the same as the design: managing a farm on real numbers is already a big step forward. Make the daily record a habit, and every other service has something to stand on.</p>
+        </div></div>
+      </section>
+
+      <footer class="cs-credits"><dl><div><dt>Client</dt><dd>FarmSpeak, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Poultry farms in Ogun State, Nigeria, September 2023</dd></div><div><dt>Delivered</dt><dd>Offline-first mobile app design, journey maps, report</dd></div></dl></footer>
+    </div>
     <a class="next cs-next" href="/kaykav-lms"><span class="dim">Next project</span><b>KayKav Academy &rarr;</b></a>
   </article>
 </main>
+
 
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -5776,4 +6106,92 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
   });
   go(0);
   window.__ep = { go: go, get cur() { return cur; } };
+})();</script>
+<script>(function () {
+  /* FarmSpeak "Today's record": a shortened daily record for one pen of layers, offline. The pen's numbers beside the phone are worked out as you type. */
+  var sim = document.getElementById('fs-sim'); if (!sim) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var scr = $('fs-scr'), next = $('fs-next'), done = $('fs-done'), stn = $('fs-stn'), stc = $('fs-stc');
+  var steps = [].slice.call(sim.querySelectorAll('.fs-st')), NAMES = ['Feed and water', 'Vaccination', 'Mortality', 'Egg collection'];
+  var BIRDS = 2000, MAX = { feed: 4, water: 4, died: 4, eggs: 4 };
+  var v, st, f, fresh;
+  function fmt(n) { return n.toLocaleString('en-GB'); }
+  function reset() { v = { feed: '230', water: '460', died: '2', eggs: '1760', vac: null, dieYes: null, eggYes: null }; st = 0; f = 'feed'; fresh = true; }
+  function num(k) { return +v[k] || 0; }
+  function tick(el) { el.classList.remove('is-tick'); void el.offsetWidth; el.classList.add('is-tick'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('is-tick'); }, 700); }
+  var last = {};
+  function setCard(id, val, note) {
+    var el = $(id), card = el.closest('.fs-card');
+    if (last[id] !== undefined && last[id] !== val) tick(card);
+    last[id] = val; el.textContent = val; if (note !== undefined) $(id + '-n').textContent = note;
+  }
+  function calc() {
+    var died = v.dieYes ? num('died') : 0, alive = Math.max(BIRDS - died, 1);
+    var fpb = num('feed') ? Math.round(num('feed') * 1000 / alive) : 0;
+    setCard('fs-fpb', fmt(fpb), num('feed') ? fmt(num('feed')) + ' kg of feed across ' + fmt(alive) + ' birds' : 'Enter today’s feed');
+    var mort = died / BIRDS * 100;
+    setCard('fs-mort', mort.toFixed(mort && mort < 0.1 ? 2 : 1), v.dieYes === null ? 'Not recorded yet today' : died ? fmt(died) + (died === 1 ? ' bird' : ' birds') + ' died out of ' + fmt(BIRDS) : 'No deaths recorded today');
+    var lay = v.eggYes ? Math.round(num('eggs') / alive * 100) : 0;
+    setCard('fs-lay', fmt(lay), v.eggYes === null ? 'Not recorded yet today' : v.eggYes ? fmt(num('eggs')) + ' eggs from ' + fmt(alive) + ' birds' : 'No eggs picked today');
+    var vac = $('fs-vac'), vc = vac.closest('.fs-card'), txt = v.vac === null ? 'Fowlpox due' : v.vac ? 'Fowlpox done' : 'Fowlpox missed';
+    if (vac.textContent !== txt && last.vac !== undefined) tick(vc);
+    last.vac = txt; vac.textContent = txt; vc.classList.toggle('is-warn', v.vac === false);
+    $('fs-vac-n').textContent = v.vac === false ? 'A reminder will come back tomorrow' : 'Newcastle disease next';
+  }
+  function valid() {
+    if (st === 0) return num('feed') > 0;
+    if (st === 1) return v.vac !== null;
+    if (st === 2) return v.dieYes === false || (v.dieYes && num('died') > 0);
+    if (st === 3) return v.eggYes === false || (v.eggYes && num('eggs') > 0);
+    return true;
+  }
+  function fieldsNow() {
+    var s = steps[st]; if (!s) return [];
+    return [].slice.call(s.querySelectorAll('.fs-in')).filter(function (b) { var m = b.closest('.fs-more'); return !m || !m.hidden; });
+  }
+  function paint() {
+    steps.forEach(function (s, i) { s.hidden = i !== st; });
+    sim.querySelectorAll('[data-v]').forEach(function (b) { b.textContent = v[b.getAttribute('data-v')]; });
+    sim.querySelectorAll('.fs-yn').forEach(function (g) {
+      var k = g.getAttribute('data-k'); [].forEach.call(g.children, function (b) { b.classList.toggle('is-on', v[k] !== null && (b.getAttribute('data-a') === '1') === v[k]); b.setAttribute('aria-pressed', v[k] !== null && (b.getAttribute('data-a') === '1') === v[k] ? 'true' : 'false'); });
+    });
+    sim.querySelectorAll('.fs-more').forEach(function (m) { m.hidden = !v[m.getAttribute('data-show')]; });
+    var fl = fieldsNow();
+    if (fl.length && !fl.some(function (b) { return b.getAttribute('data-f') === f; })) { f = fl[0].getAttribute('data-f'); fresh = true; }
+    sim.querySelectorAll('.fs-in').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-f') === f && fl.indexOf(b) > -1); });
+    scr.classList.toggle('no-pad', !fl.length || st > 3);
+    if (st <= 3) { stn.textContent = NAMES[st]; stc.textContent = 'Step ' + (st + 1) + ' of 4'; next.textContent = st === 3 ? 'Save' : 'Next'; next.disabled = !valid(); }
+    calc();
+  }
+  function key(k) {
+    if (st > 3 || !fieldsNow().length) return;
+    var s = v[f];
+    if (k === 'del') s = fresh ? '' : s.slice(0, -1);
+    else { s = fresh ? k : (s === '0' ? k : s + k); if (s.length > MAX[f]) s = s.slice(0, MAX[f]); }
+    fresh = false; v[f] = s; paint();
+  }
+  function go() {
+    if (!valid()) return;
+    if (st < 3) { st++; f = null; fresh = true; paint(); return; }
+    st = 4; steps.forEach(function (s) { s.hidden = true; }); done.hidden = false; scr.classList.add('is-done'); scr.classList.add('no-pad'); calc();
+    $('fs-again').focus({ preventScroll: true });
+  }
+  sim.querySelectorAll('.fs-in').forEach(function (b) { b.addEventListener('click', function () { f = b.getAttribute('data-f'); fresh = true; paint(); }); });
+  sim.querySelectorAll('.fs-yn button').forEach(function (b) {
+    b.addEventListener('click', function () { var k = b.parentNode.getAttribute('data-k'); v[k] = b.getAttribute('data-a') === '1'; if (v[k] && (k === 'dieYes' || k === 'eggYes')) { f = k === 'dieYes' ? 'died' : 'eggs'; fresh = true; } paint(); });
+  });
+  sim.querySelectorAll('.fs-pad button').forEach(function (b) { b.addEventListener('click', function () { key(b.getAttribute('data-k')); }); });
+  next.addEventListener('click', go);
+  $('fs-again').addEventListener('click', function () { reset(); done.hidden = true; scr.classList.remove('is-done'); last = {}; paint(); next.focus({ preventScroll: true }); });
+  sim.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var btn;
+    if (/^[0-9]$/.test(e.key)) btn = sim.querySelector('.fs-pad [data-k="' + e.key + '"]');
+    else if (e.key === 'Backspace') btn = sim.querySelector('.fs-pad [data-k="del"]');
+    else if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('fs-in')) { e.preventDefault(); go(); return; }
+    if (!btn || scr.classList.contains('no-pad')) return;
+    e.preventDefault(); btn.classList.add('is-down'); setTimeout(function () { btn.classList.remove('is-down'); }, 110); key(btn.getAttribute('data-k'));
+  });
+  reset(); paint();
+  window.__fs = { key: key, go: go, get v() { return v; }, get st() { return st; } };
 })();</script>
