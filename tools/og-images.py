@@ -15,6 +15,7 @@ CASES = [
   ('traderex', 'Traderex', 'Aggregator &amp; field agent apps &middot; Ghana', '#f1ead6', '#17211a', '#e5ad2b', 'Encode Sans', 800, 'img/traderex/women.webp', '#17301f', 'cover'),
   ('eprod', 'eProd', 'Farm ERP, desktop &amp; field app &middot; Kenya', '#eef0ee', '#13202a', '#8cc63f', 'DM Serif Display', 400, 'img/eprod/interview.webp', '#13202a', 'cover'),
   ('farmspeak', 'FarmSpeak', 'Offline poultry farm app &middot; Nigeria', '#f5f0e4', '#132417', '#f3b531', 'Fat', 900, 'img/farmspeak/egg-team.webp', '#0d4a22', 'cover'),
+  ('jokalante', 'Jokalante', 'Voice &amp; SMS platform redesign &middot; Senegal', '#f6f0ea', '#1f1629', '#d0188f', 'Delight', 800, 'img/jokalante/interview-laptop.webp', '#3a2a3d', 'cover'),
 ]
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Encode+Sans:wght@700;800&family=Inter:wght@600&family=Playfair+Display:ital@1&display=swap"><style>@font-face{font-family:Delight;src:url(%sfonts/delight.woff2) format("woff2");font-weight:100 900}@font-face{font-family:Fat;src:url(%sfonts/fat.woff2) format("woff2");font-weight:900}</style>' % (B, B)
 def card(c):
@@ -33,7 +34,7 @@ HOME = FONTS + '''<style>*{margin:0}body{width:1200px;height:630px;background:#0
 .t{position:absolute;left:60px;top:54px;font-size:22px;font-weight:500;letter-spacing:.04em}
 .w{position:absolute;left:44px;right:44px;bottom:28px;font-weight:300;font-size:330px;line-height:.8;letter-spacing:-.06em}
 .d{position:absolute;right:60px;top:54px;text-align:right;font-size:20px;line-height:1.4;opacity:.85}</style>
-<div class="g"></div><p class="t">[ Filmmaker &amp; designer ]</p><p class="d">Kaduna, Nigeria<br>10 case studies</p><p class="w">mudia</p>'''
+<div class="g"></div><p class="t">[ Filmmaker &amp; designer ]</p><p class="d">Kaduna, Nigeria<br>11 case studies</p><p class="w">mudia</p>'''
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 1200, 'height': 630}); await pg.goto(B + 'og-render')  # any same-origin HTML page; an image URL leaves Chromium on an image document and every card renders blank

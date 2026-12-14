@@ -1737,6 +1737,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .po-jute { background: #cdb98a; }
 .po-mist { background: #c9d2cc; }
 .po-yolk { background: #e8d29a; }
+.po-plum { background: #dcc6cf; }
 .po-ink { background: #161514; --pi: #f1e9df; --pm: rgba(241,233,223,.62); --pr: rgba(241,233,223,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
 .po-end { background: linear-gradient(165deg, var(--sand) -25%, var(--or2) 28%, var(--red) 72%, #000 125%); --pi: #fff; --pm: rgba(255,255,255,.78); --pr: rgba(255,255,255,.25); }
 .po-h { display: flex; align-items: center; gap: 10px; }
@@ -1791,7 +1792,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 }
 @media (prefers-reduced-motion: reduce) { .po, .po-art img { transition: none; } }
 .hx .po, .hx .po .po-t, .hx .po .po-h b { color: var(--pi); }
-.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em, .hx .po-jute .po-t em, .hx .po-mist .po-t em, .hx .po-yolk .po-t em { color: var(--or); }
+.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em, .hx .po-jute .po-t em, .hx .po-mist .po-t em, .hx .po-yolk .po-t em, .hx .po-plum .po-t em { color: var(--or); }
 .hx .po-or .po-t em, .hx .po-end .po-t em { color: #161514; }
 
 /* ============ Hero: one sentence, with the work inside it ============ */
@@ -2436,6 +2437,124 @@ html:has(.fs-sim:hover) #cur { opacity: 0; }
   .fs-in.is-on b::after { animation: none; }
 }
 
+/* ============ Jokalante (case 11): warm Dakar plaster, Jokalante magenta and deep violet. The signature is a clickable sidebar where every service is one click away ============ */
+.jk-view { --c-bg: #f6f0ea; --c-ink: #1f1629; --c-muted: #645b6b; --c-rule: #e2d6d6; --c-plate: #ecdfdb; --c-plate2: #2a1d38; --c-accent: #b0127a; --c-act: #c2168a; --c-act-ink: #fff; --c-display: "Delight", system-ui, sans-serif; --c-title-w: 800; --c-title-ls: -.04em; --jk-mag: #d0188f; --jk-vio: #3d2a6b; --jk-plaster: #f3e6d6; }
+.jk-view .glance { --g-bg-dot: #f6f0ea; --g-panel: #eee2db; }
+.jk-view .g-proof b { color: var(--jk-mag); }
+
+.jk-reach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--jk-vio); color: #fff; border-radius: 4px; }
+.jk-reach div { padding: clamp(18px, 2.6vw, 34px) clamp(14px, 2vw, 26px); }
+.jk-reach div + div { border-left: 1px solid rgba(255,255,255,.16); }
+.jk-reach b { display: block; font: 800 clamp(38px, 4.4vw, 68px)/.9 var(--c-display); letter-spacing: -.04em; }
+.jk-reach div:first-child b { color: #ff7ccf; }
+.jk-reach span { display: block; margin-top: 10px; font-size: 14px; opacity: .78; }
+.jk-ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(10px, 1.4vw, 16px); }
+.jk-ways span { font-size: 14px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--c-rule); }
+.jk-mt { margin-top: clamp(10px, 1.4vw, 16px); }
+
+.jk-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.jk-pair img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+
+.jk-flow { background: var(--jk-vio); color: #fff; padding: clamp(24px, 3.8vw, 52px); }
+.jk-k { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #ff7ccf; }
+.jk-flow ol { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: f; }
+.jk-flow li { counter-increment: f; position: relative; padding: 12px 0 12px 44px; border-top: 1px solid rgba(255,255,255,.14); font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.82); }
+.jk-flow li::before { content: counter(f); position: absolute; left: 0; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; font: 500 12px/1 "JetBrains Mono", monospace; }
+.jk-flow li:last-child::before { background: var(--jk-mag); }
+.jk-flow b { color: #fff; font-weight: 600; }
+.jk-flow > span { display: block; margin-top: 16px; font: 700 clamp(18px, 1.7vw, 22px)/1.3 var(--c-display); color: #ff9bd9; }
+.jk-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.jk-note { background: #fffaf6; border: 1px solid var(--c-rule); border-radius: 12px; padding: 18px 18px 20px; }
+.jk-note b { display: block; font: 700 18px/1.2 var(--c-display); }
+.jk-note p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--c-muted); }
+
+.jk-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); }
+.jk-board img { width: 100%; height: 100%; object-fit: cover; }
+.jk-b1 { grid-column: span 2; }
+.jk-b2 { grid-row: span 2; }
+.jk-b3 img, .jk-b4 img { aspect-ratio: 4 / 3; }
+
+/* 05: the clickable sidebar */
+.jk-app { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--c-rule), 0 40px 70px -40px rgba(31,22,41,.55); }
+.jk-chrome { display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 14px; background: #efe6e2; border-bottom: 1px solid var(--c-rule); }
+.jk-chrome i { width: 10px; height: 10px; border-radius: 50%; background: #d6c8c4; }
+.jk-chrome span { margin-left: 10px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 12px/1 "JetBrains Mono", monospace; color: var(--c-muted); background: #fff; padding: 7px 12px; border-radius: 999px; }
+.jk-old { flex: none; font: 600 12px/1 var(--sans); color: var(--jk-vio); background: #fff; border: 1px solid var(--c-rule); border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+.jk-old[aria-pressed="true"] { background: var(--jk-vio); color: #fff; border-color: var(--jk-vio); }
+.jk-old:focus-visible, .jk-nav button:focus-visible, .jk-next button:focus-visible, .jk-msg button:focus-visible { outline: 2px solid var(--jk-mag); outline-offset: 2px; }
+.jk-shell { display: grid; grid-template-columns: clamp(180px, 17vw, 236px) minmax(0, 1fr); }
+.jk-side { background: #fff; border-right: 1px solid #eee; padding: 18px 12px; font-family: "Inter", var(--sans); }
+.jk-logo { display: flex; align-items: center; gap: 8px; font: 700 17px/1 "Inter", var(--sans); color: #b0127a; padding: 4px 10px 18px; }
+.jk-mark { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #fff 22%, transparent 24%), conic-gradient(#d0188f 0 50%, #2aa69a 50% 75%, #3d2a6b 75%); }
+.jk-nav, .jk-nav ul { list-style: none; margin: 0; padding: 0; }
+.jk-nav button { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; border: 0; background: none; font: 500 14px/1.2 "Inter", var(--sans); color: #1f1629; padding: 10px 10px; border-radius: 8px; cursor: pointer; }
+.jk-nav > li > button[aria-expanded]::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .2s; opacity: .6; }
+.jk-nav > li > button[aria-expanded="true"]::after { transform: rotate(45deg); }
+.jk-nav button:hover { background: #f6f1f4; }
+.jk-nav button.is-on { background: #f1e9f0; font-weight: 600; }
+.jk-nav ul { margin: 2px 0 6px 12px; border-left: 1px solid #eee; padding-left: 6px; }
+.jk-nav ul[hidden] { display: none; }
+.jk-nav ul button { font-size: 13px; padding: 8px 10px; color: #4b4254; }
+.jk-nav .jk-hot { color: #b0127a; }
+.jk-main { min-width: 0; background: #f7f7f7; display: flex; flex-direction: column; }
+.jk-pane { position: relative; aspect-ratio: 1550 / 1080; overflow: auto; outline: 0; scrollbar-width: thin; }
+.jk-pane img { display: block; width: 100%; height: auto; transition: opacity .16s; }
+.jk-pane.is-swap img { opacity: 0; }
+.jk-pane.is-old img { object-fit: contain; }
+.jk-msg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; background: #f7f7f7; font-family: "Inter", var(--sans); }
+.jk-msg[hidden] { display: none; }
+.jk-msg-k { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #b0127a; }
+.jk-msg-t { margin-top: 12px; max-width: 440px; font-size: 16px; line-height: 1.55; color: #3b3344; }
+.jk-msg button { margin-top: 18px; font: 600 14px/1 "Inter", var(--sans); color: #fff; background: #d0188f; border: 0; border-radius: 8px; padding: 12px 16px; cursor: pointer; }
+.jk-msg button[hidden] { display: none; }
+.jk-next { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid #eee; background: #fff; font: 500 13px/1.4 "Inter", var(--sans); color: #645b6b; min-height: 50px; }
+.jk-next button { flex: none; font: 600 13px/1 "Inter", var(--sans); color: #b0127a; background: #fbeef6; border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+.jk-next button[hidden] { display: none; }
+html:has(.jk-app:hover) #cur { opacity: 0; }
+
+/* 06: before and after */
+.jk-ba { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 28px); align-items: start; }
+.jk-ba2 { grid-template-columns: minmax(0, .62fr) minmax(0, .82fr) minmax(0, 2fr); margin-top: clamp(22px, 3vw, 40px); }
+.jk-baf { margin: 0; }
+.jk-baf img { display: block; width: 100%; height: auto; background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px var(--c-rule), 0 24px 40px -30px rgba(31,22,41,.5); cursor: zoom-in; }
+.jk-tag { display: inline-block; margin-bottom: 10px; font: 600 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--c-muted); padding: 6px 10px; border: 1px solid var(--c-rule); border-radius: 999px; }
+.jk-tag.is-new { color: #fff; background: var(--jk-mag); border-color: var(--jk-mag); }
+
+@media (max-width: 1100px) {
+  .jk-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .jk-shell { grid-template-columns: minmax(0, 1fr); }
+  .jk-side { border-right: 0; border-bottom: 1px solid #eee; padding: 10px; }
+  .jk-logo { display: none; }
+  .jk-nav { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; scrollbar-width: none; }
+  .jk-nav::-webkit-scrollbar { display: none; }
+  .jk-nav > li { flex: none; }
+  .jk-nav > li > button { white-space: nowrap; gap: 8px; background: #f6f1f4; }
+  .jk-nav ul { position: absolute; z-index: 3; margin: 4px 0 0; padding: 6px; background: #fff; border: 1px solid #eee; border-radius: 10px; box-shadow: 0 16px 30px -18px rgba(0,0,0,.4); }
+  .jk-side { position: relative; }
+  .jk-nav > li { position: static; }
+  .jk-ba, .jk-ba2 { grid-template-columns: minmax(0, 1fr); }
+  .jk-ba2 .jk-baf:not(.jk-wide) { max-width: 320px; }
+  .jk-old { padding: 7px 10px; }
+  .jk-chrome span { display: none; }
+}
+@media (max-width: 600px) {
+  .jk-reach b { font-size: 34px; }
+  .jk-notes { grid-template-columns: minmax(0, 1fr); }
+  .jk-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jk-b1 { grid-column: 1 / -1; }
+  .jk-b2 { grid-row: auto; }
+  .jk-b2 img, .jk-b3 img, .jk-b4 img { aspect-ratio: 1 / 1; }
+  .jk-b3, .jk-b4 { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jk-pane img, .jk-nav > li > button::after { transition: none; }
+}
+.jk-pane.is-old { background: #fff; }
+.jk-app .jk-side { transition: opacity .2s; }
+.jk-app.is-old .jk-side { opacity: .35; }
+
 html:has(.tx-sim:hover) #cur { opacity: 0; }
 </style>
 
@@ -2587,12 +2706,12 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
   <section class="hx" id="work" aria-label="Selected work">
     <div class="hx-pin">
-      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 10</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-jute" href="/traderex" data-cur="Open" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p></a><a class="po po-mist" href="/eprod" data-cur="Open" aria-label="eProd, case study 09"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>eProd</b><span>Case 09 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Every feature was there. Nobody could <em>find</em> them.</h3><div class="po-art"><img src="img/work/receipt.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two rounds in Kenya: a farm ERP&rsquo;s desktop and field app, made clear.</p></a><a class="po po-yolk" href="/farmspeak" data-cur="Open" aria-label="FarmSpeak, case study 10"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>FarmSpeak</b><span>Case 10 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Two minutes in the pen, <em>no signal</em> needed.</h3><div class="po-art"><img src="img/work/egg.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research on poultry farms in Ogun, and an app that works offline.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
-      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 10</span></div></div>
+      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 11</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-jute" href="/traderex" data-cur="Open" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p></a><a class="po po-mist" href="/eprod" data-cur="Open" aria-label="eProd, case study 09"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>eProd</b><span>Case 09 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Every feature was there. Nobody could <em>find</em> them.</h3><div class="po-art"><img src="img/work/receipt.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two rounds in Kenya: a farm ERP&rsquo;s desktop and field app, made clear.</p></a><a class="po po-yolk" href="/farmspeak" data-cur="Open" aria-label="FarmSpeak, case study 10"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>FarmSpeak</b><span>Case 10 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Two minutes in the pen, <em>no signal</em> needed.</h3><div class="po-art"><img src="img/work/egg.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research on poultry farms in Ogun, and an app that works offline.</p></a><a class="po po-plum" href="/jokalante" data-cur="Open" aria-label="Jokalante, case study 11"><div class="po-h"><span class="po-av" aria-hidden="true">J</span><p><b>Jokalante</b><span>Case 11 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">They asked for features it <em>already</em> had.</h3><div class="po-art"><img src="img/work/radio.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Research in Senegal, and a voice and SMS platform made easy to find your way around.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
+      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 11</span></div></div>
   </section>
 
   <ul id="hx-sr" hidden></ul><div id="preview" hidden></div>
-  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}, {"slug": "traderex", "name": "Traderex", "cat": "Agritech \u00b7 Aggregator & Field Agent Apps", "img": "traderex/women"}, {"slug": "eprod", "name": "eProd", "cat": "Agritech \u00b7 Farm ERP, Desktop & Field App", "img": "eprod/interview"}, {"slug": "farmspeak", "name": "FarmSpeak", "cat": "Agritech \u00b7 Offline Poultry Farm App", "img": "farmspeak/egg-team"}]</script>
+  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}, {"slug": "traderex", "name": "Traderex", "cat": "Agritech \u00b7 Aggregator & Field Agent Apps", "img": "traderex/women"}, {"slug": "eprod", "name": "eProd", "cat": "Agritech \u00b7 Farm ERP, Desktop & Field App", "img": "eprod/interview"}, {"slug": "farmspeak", "name": "FarmSpeak", "cat": "Agritech \u00b7 Offline Poultry Farm App", "img": "farmspeak/egg-team"}, {"slug": "jokalante", "name": "Jokalante", "cat": "Agritech \u00b7 Voice & SMS Platform Redesign", "img": "jokalante/interview-laptop"}]</script>
 </main>
 
 <!-- ============================== CASE 01 ============================== -->
@@ -4667,9 +4786,176 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
       <footer class="cs-credits"><dl><div><dt>Client</dt><dd>FarmSpeak, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Poultry farms in Ogun State, Nigeria, September 2023</dd></div><div><dt>Delivered</dt><dd>Offline-first mobile app design, journey maps, report</dd></div></dl></footer>
     </div>
+    <a class="next cs-next" href="/jokalante"><span class="dim">Next project</span><b>Jokalante &rarr;</b></a>
+  </article>
+</main>
+
+<main data-view="jokalante" class="cs-view jk-view" hidden>
+  <article class="cs frame" id="jk">
+    <header class="topbar">
+      <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
+      <div class="stack dim"><span>Project No. 11</span><span>Agritech</span></div>
+      <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
+      <a class="contact" href="#contact">Get in Touch</a>
+    </header>
+    <header class="cs-head">
+      <h1 class="cs-title">Jokalante</h1>
+      <div class="cs-sub">
+        <p class="cs-lede">Jokalante reaches rural Senegal by voice call, text message and radio, in the languages people speak, on whatever phone they have. Organisations use its web platform to send farmers weather alerts, advice and surveys. The platform could do a great deal, and the businesses paying for it barely opened it. I led the research in Dakar and Thi&egrave;s and redesigned the platform so its features could be found.</p>
+        <div class="cs-meta"><ul class="cs-tags" aria-label="Project type"><li>UX research</li><li>Workshop facilitation</li><li>Product design</li><li>Information architecture</li></ul></div>
+      </div>
+    </header>
+    <figure class="cs-hero bleed"><div class="cs-plate" style="background:#3a2a3d"><img src="img/jokalante/interview-laptop.webp" alt="A business user in Dakar showing the research team how he uses the Jokalante platform on his laptop" width="1600" height="1200" decoding="async" data-zoom></div></figure>
+    <section class="glance" aria-labelledby="g-jokalante"><div class="g-top"><h2 id="g-jokalante">At a glance</h2><p>7 min read &middot; 7 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Businesses asked Jokalante for features it already had. One had last logged in 18 months earlier; another sent its storm alerts by WhatsApp. The platform&rsquo;s structure hid what it could do.</p></li><li><span class="k">What I did</span><p>Interviews with four businesses in Dakar and a farmer focus group in Thi&egrave;s, a three-day workshop with Jokalante&rsquo;s team, then a new sitemap and interface in Figma.</p></li><li><span class="k">The result</span><p>A platform where every service is one click from a sidebar, a home screen that shows voice, text, WhatsApp and feedback at a glance, and forms that explain what each choice costs.</p></li></ol><div class="g-proof"><span class="k">Months since one client last logged in</span><b>18</b><p>Not because they stopped using Jokalante, but because WhatsApp and email were easier than the platform.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>For</dt><dd>Jokalante, through Bopinc and the GSMA AgriTech Accelerator</dd></div><div><dt>Where</dt><dd>Dakar and Thi&egrave;s, Senegal, early 2024</dd></div><div><dt>Product</dt><dd>Web platform for businesses</dd></div></dl><nav class="g-jump" aria-label="Chapters"><span>Jump to a chapter</span><a href="#jk-c1" data-jump="jk-c1"><b>01</b>The brief</a><a href="#jk-c2" data-jump="jk-c2"><b>02</b>Dakar and Thi&egrave;s</a><a href="#jk-c3" data-jump="jk-c3"><b>03</b>Hidden in plain sight</a><a href="#jk-c4" data-jump="jk-c4"><b>04</b>Quick wins</a><a href="#jk-c5" data-jump="jk-c5"><b>05</b>Find everything</a><a href="#jk-c6" data-jump="jk-c6"><b>06</b>The details</a><a href="#jk-c7" data-jump="jk-c7"><b>07</b>Handover</a></nav></div></section>
+    <div class="cs-body">
+
+      <section class="cs-ch" id="jk-c1" aria-labelledby="jk-h1">
+        <div class="cs-media">
+          <div class="jk-reach" role="img" aria-label="Jokalante's reach: over a million people, 250,000 direct beneficiaries, 14 regions">
+            <div><b>1M+</b><span>people reached</span></div>
+            <div><b>250k</b><span>people engaged directly</span></div>
+            <div><b>14</b><span>regions of Senegal</span></div>
+          </div>
+          <div class="jk-ways">
+            <span>Voice calls</span><span>Text messages</span><span>WhatsApp</span><span>Community radio</span><span>Field agents</span>
+          </div>
+          <figure class="cs-plate flush jk-mt"><img src="img/jokalante/platform-demo.webp" width="1600" height="1200" loading="lazy" alt="A Jokalante client presenting at his desk, the platform open on a laptop" data-zoom></figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>01</span> The brief</p>
+          <h2 id="jk-h1">A powerful platform, waiting to be found</h2>
+          <p>Jokalante is a social enterprise in Senegal. Its clients, from agribusinesses to the national weather agency, use its platform to reach rural audiences whatever their literacy, language or phone: voice alerts in Wolof, text messages, WhatsApp, radio, surveys and feedback lines.</p>
+          <p>Jokalante wanted to depend less on NGO funding and win more private clients. That meant the platform had to sell itself, and its own clients weren&rsquo;t using it much. It joined the GSMA AgriTech Accelerator, and I led Bopinc&rsquo;s work with them.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="jk-c2" aria-labelledby="jk-h2">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/jokalante/interview.webp" width="1600" height="1200" loading="lazy" alt="Researchers interviewing a Jokalante client at his desk, with the platform on his laptop" data-zoom></figure>
+          <div class="jk-pair">
+            <figure class="cs-plate flush"><img src="img/jokalante/meeting.webp" width="1600" height="1200" loading="lazy" alt="An interview around a meeting table in a Dakar office" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/jokalante/office.webp" width="1600" height="1200" loading="lazy" alt="A meeting room in Dakar with the research team and a client team around a long table" data-zoom></figure>
+          </div>
+          <p class="cs-cap">Dakar, January 2024. Everyone photographed signed a consent form.</p>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>02</span> Dakar and Thi&egrave;s</p>
+          <h2 id="jk-h2">Watching clients use it, and hearing from the farmers at the other end</h2>
+          <p>In Dakar we interviewed four businesses that use Jokalante, at their own desks, with the platform open. We asked them to show us how they send an alert, find a survey, check who listened. In Thi&egrave;s we ran a focus group with farmers who receive those messages.</p>
+          <p>Two sides of the same service: the people who send, and the people who have to understand, trust and act on what arrives.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="jk-c3" aria-labelledby="jk-h3">
+        <div class="cs-media">
+          <figure class="cs-plate jk-flow">
+            <p class="jk-k">How a storm warning reached fishermen</p>
+            <ol>
+              <li><b>The weather agency</b> posts a forecast PDF in a WhatsApp group.</li>
+              <li><b>Jokalante&rsquo;s experts</b> turn it into advice in French and Wolof.</li>
+              <li><b>It goes back by WhatsApp</b> to the agency to approve.</li>
+              <li><b>Someone records it</b> as an audio message.</li>
+              <li><b>Only then</b> is it uploaded to the platform and sent.</li>
+            </ol>
+            <span>All of this could start on the platform. None of it did.</span>
+          </figure>
+          <div class="jk-notes">
+            <div class="jk-note"><b>Asking for what exists</b><p>Clients kept requesting a feedback feature. It had been on the platform for a while. They couldn&rsquo;t find it.</p></div>
+            <div class="jk-note"><b>One user, barely</b><p>In most businesses only one person used the platform, rarely. One hadn&rsquo;t logged in for 18 months.</p></div>
+            <div class="jk-note"><b>Voice only</b><p>Jokalante sends voice and text alerts. Most clients only knew about voice.</p></div>
+            <div class="jk-note"><b>Who listened?</b><p>Clients couldn&rsquo;t tell how many people received and listened to an alert, though the platform tracked it.</p></div>
+            <div class="jk-note"><b>Missed calls cost</b><p>Farmers who miss a voice alert have to call back to hear it, and that call usually isn&rsquo;t free.</p></div>
+            <div class="jk-note"><b>More, and later</b><p>Farmers wanted daily messages, closer to the weather, and advice after harvest too, and some would pay a little for it.</p></div>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>03</span> What we heard</p>
+          <h2 id="jk-h3">The features were there. The menu hid them.</h2>
+          <p>Business after business asked for things Jokalante already did. The cause was the platform&rsquo;s structure: an old top menu of labels like Mailbox, Radionet and Investigations, pages that read like database screens, and important features buried a level or two deep. Training gaps made it worse.</p>
+          <p>So clients worked around it. The national weather agency&rsquo;s storm warnings for fishermen, some of the most urgent messages Jokalante sends, travelled by WhatsApp and email until the last step. Every hand-off was a delay.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-wide" id="jk-c4" aria-labelledby="jk-h4">
+        <header class="cs-inter"><div><p class="cs-eye"><span>04</span> Quick wins</p><h2 id="jk-h4">Fix what&rsquo;s cheap and makes the biggest difference</h2></div><div><p>In a three-day workshop with Jokalante&rsquo;s team we mapped the client&rsquo;s journey, from the first sales meeting to running campaigns, and sorted our ideas into long-term wins and quick wins.</p><p>The long-term list was ambitious: GPS on farmer profiles for weather at their exact farm, WhatsApp built into the platform, AI to transcribe and translate requests from local languages. The quick wins were what this round would deliver: a new structure where every feature is easy to reach, filters for content, and short summary emails that bring clients back to the platform to see the full report.</p></div></header>
+        <div class="cs-media">
+          <div class="jk-board">
+            <figure class="cs-plate flush jk-b1"><img src="img/jokalante/workshop.webp" width="1600" height="1200" loading="lazy" alt="Jokalante's team standing around the workshop table, discussing" data-zoom></figure>
+            <figure class="cs-plate flush jk-b2"><img src="img/jokalante/journey-wall.webp" width="1200" height="1600" loading="lazy" alt="Two team members adding sticky notes to a journey map on the wall" data-zoom></figure>
+            <figure class="cs-plate flush jk-b3"><img src="img/jokalante/quick-wins.webp" width="1600" height="1200" loading="lazy" alt="A worksheet splitting ideas into long-term wins and quick wins" data-zoom></figure>
+            <figure class="cs-plate flush jk-b4"><img src="img/jokalante/emotions.webp" width="1600" height="1200" loading="lazy" alt="Sticky notes with drawn faces mapping how clients feel at each step" data-zoom></figure>
+          </div>
+          <p class="cs-cap">The workshop, January 2024: the journey map, how clients feel at each step, and long-term versus quick wins.</p>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="jk-c5" aria-labelledby="jk-h5">
+        <header class="cs-inter"><div><p class="cs-eye"><span>05</span> Find everything</p><h2 id="jk-h5">A sidebar with nothing hidden</h2></div><div><p>The old platform put its services behind a magenta bar of insider labels. The new one has a single sidebar: Home, Radio, Contacts, Data Collection, Campaigns, Dissemination, IVR, Analytics, Advisory, GIS. Anything with more inside opens in place, so a client can see every service Jokalante offers without hunting.</p><p>Try it below. The screens are from the Figma file.</p></div></header>
+        <div class="cs-media">
+          <div class="jk-app" id="jk-app">
+            <div class="jk-chrome"><i></i><i></i><i></i><span id="jk-url">app.jokalante.com/home</span><button type="button" class="jk-old" id="jk-old" aria-pressed="false">See the old platform</button></div>
+            <div class="jk-shell">
+              <nav class="jk-side" aria-label="Jokalante sidebar (prototype)">
+                <div class="jk-logo"><span class="jk-mark" aria-hidden="true"></span>Jokalante</div>
+                <ul class="jk-nav" id="jk-nav">
+                  <li><button type="button" data-p="home">Home</button></li>
+                  <li><button type="button" data-g="radio" aria-expanded="false">Radio</button><ul hidden><li><button type="button" data-n="radio">Radio coverage</button></li><li><button type="button" data-n="radio">Radionet</button></li></ul></li>
+                  <li><button type="button" data-g="contacts" aria-expanded="false">Contacts</button><ul hidden><li><button type="button" data-p="contacts">All contacts</button></li><li><button type="button" data-p="groups">Groups</button></li></ul></li>
+                  <li><button type="button" data-g="data" aria-expanded="false">Data Collection</button><ul hidden><li><button type="button" data-p="surveys">Tablet surveys</button></li><li><button type="button" data-n="surveys">Flash surveys</button></li><li><button type="button" data-n="surveys">Voice surveys</button></li><li><button type="button" data-n="surveys">WhatsApp surveys</button></li><li><button type="button" data-n="account">Accountability</button></li><li><button type="button" data-n="feedback" class="jk-hot">Feedback</button></li></ul></li>
+                  <li><button type="button" data-g="camp" aria-expanded="false">Campaigns</button><ul hidden><li><button type="button" data-p="campaign">Create a campaign</button></li></ul></li>
+                  <li><button type="button" data-n="other">Dissemination</button></li>
+                  <li><button type="button" data-p="ivr">IVR</button></li>
+                  <li><button type="button" data-n="other">Analytics</button></li>
+                  <li><button type="button" data-n="other">Advisory</button></li>
+                  <li><button type="button" data-n="other">GIS</button></li>
+                </ul>
+              </nav>
+              <div class="jk-main">
+                <div class="jk-pane" id="jk-view" tabindex="-1">
+                  <img id="jk-img" src="img/jokalante/p-home.webp" alt="" width="1550" height="1080">
+                  <div class="jk-msg" id="jk-msg" hidden><p class="jk-msg-k" id="jk-msg-k"></p><p class="jk-msg-t" id="jk-msg-t"></p><button type="button" id="jk-msg-go"></button></div>
+                </div>
+                <div class="jk-next" id="jk-next"><span id="jk-cap"></span><button type="button" id="jk-go" hidden></button></div>
+              </div>
+            </div>
+          </div>
+          <p class="cs-cap">A clickable stand-in for the new platform, built from the Figma screens. Sample names and numbers.</p>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="jk-c6" aria-labelledby="jk-h6">
+        <header class="cs-inter"><div><p class="cs-eye"><span>06</span> The details</p><h2 id="jk-h6">Plain words, and the cost before you commit</h2></div><div><p>The redesign went past the menu. The old Address Book showed a count of 287,815 contacts above a wall of link-buttons; the new Contacts page is a search box, an advanced filter and readable cards. The old activity search was a bare form; the new one groups its filters and explains them.</p><p>And the campaign form now says what each choice does to the bill: letting people leave a comment, or hear a message more than once, makes a voice alert longer, and a longer alert costs more. Clients see that while they decide, not on the invoice.</p></div></header>
+        <div class="cs-media">
+          <div class="jk-ba">
+            <figure class="jk-baf"><p class="jk-tag">Before</p><img src="img/jokalante/old-book.webp" width="1204" height="363" loading="lazy" alt="The old Address Book: a magenta top menu, a generic filter and rows of link-buttons above a count of 287,815 contacts" data-zoom></figure>
+            <figure class="jk-baf"><p class="jk-tag is-new">After</p><img src="img/jokalante/f-contacts.webp" width="1920" height="1080" loading="lazy" alt="The new Contacts page: sidebar, search with advanced filter, and contact cards with region, department, municipality, city and gender" data-zoom></figure>
+          </div>
+          <div class="jk-ba jk-ba2">
+            <figure class="jk-baf"><p class="jk-tag">Before</p><img src="img/jokalante/old-search.webp" width="479" height="660" loading="lazy" alt="The old search for activities: a plain form of unlabelled boxes" data-zoom></figure>
+            <figure class="jk-baf"><p class="jk-tag is-new">After</p><img src="img/jokalante/search.webp" width="790" height="1315" loading="lazy" alt="The new search for activities: grouped filters with labels and a single Apply button" data-zoom></figure>
+            <figure class="jk-baf jk-wide"><p class="jk-tag is-new">After</p><img src="img/jokalante/f-campaign.webp" width="1920" height="1566" loading="lazy" alt="Creating a campaign: SMS, voice or WhatsApp, with notes that longer communication time makes the alert more expensive" data-zoom></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-ch" id="jk-c7" aria-labelledby="jk-h7">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/jokalante/workshop-2.webp" width="1600" height="1200" loading="lazy" alt="The workshop group gathered around the table at the end of a session" data-zoom></figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>07</span> Handover</p>
+          <h2 id="jk-h7">A refresh that makes the platform easier to sell</h2>
+          <p>Jokalante got a report, the journey maps and the redesigned platform in Figma: the new structure, home, contacts and groups, surveys and how to build them, IVR and audio files, campaigns, and the search and filter panels.</p>
+          <p>What I&rsquo;d take from it: when clients ask for features you already have, the problem is rarely the feature. A platform that has served a million people deserved to be easy to find your way around, and a modern interface was also the best sales pitch Jokalante could put in front of a new client.</p>
+        </div></div>
+      </section>
+
+      <footer class="cs-credits"><dl><div><dt>Client</dt><dd>Jokalante, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Businesses in Dakar and a farmer focus group in Thi&egrave;s, Senegal, January 2024</dd></div><div><dt>Delivered</dt><dd>New sitemap and web platform design, journey maps, report</dd></div></dl></footer>
+    </div>
     <a class="next cs-next" href="/kaykav-lms"><span class="dim">Next project</span><b>KayKav Academy &rarr;</b></a>
   </article>
 </main>
+
 
 
 
@@ -6194,4 +6480,82 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
   });
   reset(); paint();
   window.__fs = { key: key, go: go, get v() { return v; }, get st() { return st; } };
+})();</script>
+<script>(function () {
+  /* Jokalante: a clickable stand-in for the redesigned platform. Sidebar items open the Figma screens; sections not designed in this round say so. */
+  var app = document.getElementById('jk-app'); if (!app) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var view = $('jk-view'), img = $('jk-img'), msg = $('jk-msg'), cap = $('jk-cap'), go = $('jk-go'), url = $('jk-url'), old = $('jk-old');
+  var P = {
+    home: { t: 'Home', c: 'Voice, text and WhatsApp campaigns and feedback, counted at a glance.', n: ['campaign', 'Create a campaign'] },
+    contacts: { t: 'Contacts', c: 'Contacts as cards, with search and an advanced filter.', n: ['groups', 'Groups'] },
+    groups: { t: 'Contacts / Groups', c: 'Groups of contacts, each with its own actions.', h: 1212 },
+    surveys: { t: 'Data Collection / Tablet surveys', c: 'Ongoing and completed surveys in one table.', n: ['create-survey', 'Create a survey'] },
+    'create-survey': { t: 'Data Collection / Create a survey', c: 'The request on the left, its questions on the right.' },
+    campaign: { t: 'Campaigns / Create a campaign', c: 'SMS, voice or WhatsApp in one form, with the cost of each choice spelled out.', h: 1566 },
+    ivr: { t: 'IVR', c: 'Audio files for the phone line, with their language and whether they are live.', n: ['audio', 'Add an audio file'] },
+    audio: { t: 'IVR / Add an audio file', c: 'The request, then the recording, in Wolof or another language.' }
+  };
+  var N = {
+    radio: ['Radio', 'Radio coverage and Radionet keep their own section. Their screens weren’t part of this first round.'],
+    surveys: ['Surveys', 'Flash, voice and WhatsApp surveys follow the same list and form as tablet surveys.', 'surveys', 'See tablet surveys'],
+    account: ['Accountability', 'Accountability sits beside surveys and feedback, where clients can find it. Its screens weren’t part of this round.'],
+    feedback: ['Feedback', 'The feature clients kept asking for, though it already existed. Now it has a place in the menu and its own card on the home screen.', 'home', 'See it on Home'],
+    other: ['Coming later', 'This section keeps its place in the sidebar, one click away. Its screens weren’t part of this round.']
+  };
+  var btns = [].slice.call(app.querySelectorAll('.jk-nav button')), cur = 'home', timer;
+  function mark(b) { btns.forEach(function (x) { x.classList.toggle('is-on', x === b); }); }
+  function open(g, on) {
+    var b = app.querySelector('[data-g="' + g + '"]'); if (!b) return;
+    var ul = b.nextElementSibling; on = on === undefined ? ul.hidden : on;
+    app.querySelectorAll('[data-g]').forEach(function (x) { if (x !== b && matchMedia('(max-width: 800px)').matches) { x.setAttribute('aria-expanded', 'false'); x.nextElementSibling.hidden = true; } });
+    ul.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  function setOld(on) {
+    old.setAttribute('aria-pressed', on ? 'true' : 'false'); old.textContent = on ? 'Back to the new design' : 'See the old platform';
+    view.classList.toggle('is-old', on); app.classList.toggle('is-old', on);
+  }
+  function swap(fn) {
+    clearTimeout(timer);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
+    view.classList.add('is-swap'); timer = setTimeout(function () { fn(); view.classList.remove('is-swap'); }, 150);
+  }
+  function show(p, b) {
+    setOld(false); var d = P[p]; cur = p;
+    swap(function () {
+      msg.hidden = true; img.hidden = false; img.src = 'img/jokalante/p-' + p + '.webp'; img.alt = 'Jokalante, redesigned: ' + d.t; img.width = 1550; img.height = d.h || 1080; view.scrollTop = 0;
+    });
+    url.textContent = 'prototype · ' + d.t; cap.textContent = d.c;
+    if (d.n) { go.hidden = false; go.textContent = d.n[1] + ' →'; go.dataset.p = d.n[0]; } else go.hidden = true;
+    mark(b || app.querySelector('[data-p="' + p + '"]'));
+  }
+  function note(k, b) {
+    setOld(false); var d = N[k];
+    swap(function () {
+      img.hidden = true; msg.hidden = false; $('jk-msg-k').textContent = d[0]; $('jk-msg-t').textContent = d[1];
+      var mg = $('jk-msg-go'); if (d[2]) { mg.hidden = false; mg.textContent = d[3]; mg.dataset.p = d[2]; } else mg.hidden = true;
+    });
+    url.textContent = 'prototype · ' + d[0]; cap.textContent = 'Every section has a place in the sidebar.'; go.hidden = true; mark(b);
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.g) { open(b.dataset.g); return; }
+      if (b.dataset.p) show(b.dataset.p, b); else if (b.dataset.n) note(b.dataset.n, b);
+      if (matchMedia('(max-width: 800px)').matches) { var ul = b.closest('ul:not(.jk-nav)'); if (ul) { ul.hidden = true; ul.previousElementSibling.setAttribute('aria-expanded', 'false'); } }
+    });
+  });
+  function jump(p) {
+    var b = app.querySelector('[data-p="' + p + '"]'); if (b) { var ul = b.closest('ul:not(.jk-nav)'); if (ul && !matchMedia('(max-width: 800px)').matches) open(ul.previousElementSibling.dataset.g, true); }
+    show(p, b);
+  }
+  go.addEventListener('click', function () { jump(go.dataset.p); });
+  $('jk-msg-go').addEventListener('click', function () { jump(this.dataset.p); });
+  old.addEventListener('click', function () {
+    var on = old.getAttribute('aria-pressed') !== 'true';
+    if (!on) { show(cur); return; }
+    swap(function () { msg.hidden = true; img.hidden = false; img.src = 'img/jokalante/old-book.webp'; img.alt = 'The old Jokalante platform: a magenta top menu with Address Book, Mailbox, Radionet, Alert, Investigations, IVR, Analytics, Call center and Accountability'; view.scrollTop = 0; });
+    setOld(true); url.textContent = 'the old platform · Address Book'; cap.textContent = 'Before: a top menu of insider labels, and the Address Book as a wall of link-buttons.'; go.hidden = true; mark(null);
+  });
+  show('home');
+  window.__jk = { show: show, note: note, get cur() { return cur; } };
 })();</script>
