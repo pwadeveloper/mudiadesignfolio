@@ -1734,6 +1734,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .po-taupe { background: #b9a898; }
 .po-or { background: #f3b48f; }
 .po-soil { background: #ddc9a8; }
+.po-jute { background: #cdb98a; }
 .po-ink { background: #161514; --pi: #f1e9df; --pm: rgba(241,233,223,.62); --pr: rgba(241,233,223,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
 .po-end { background: linear-gradient(165deg, var(--sand) -25%, var(--or2) 28%, var(--red) 72%, #000 125%); --pi: #fff; --pm: rgba(255,255,255,.78); --pr: rgba(255,255,255,.25); }
 .po-h { display: flex; align-items: center; gap: 10px; }
@@ -1788,7 +1789,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 }
 @media (prefers-reduced-motion: reduce) { .po, .po-art img { transition: none; } }
 .hx .po, .hx .po .po-t, .hx .po .po-h b { color: var(--pi); }
-.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em { color: var(--or); }
+.hx .po-ink .po-t em, .hx .po-sand .po-t em, .hx .po-cream .po-t em, .hx .po-taupe .po-t em, .hx .po-soil .po-t em, .hx .po-jute .po-t em { color: var(--or); }
 .hx .po-or .po-t em, .hx .po-end .po-t em { color: #161514; }
 
 /* ============ Hero: one sentence, with the work inside it ============ */
@@ -2022,6 +2023,160 @@ html:has(.ek-sim:hover) #cur { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .ek-caret, .ek-call.is-ready, .ek-busy::after { animation: none; }
 }
+
+/* ============ Traderex (case 08): grain sacks and dry-season straw, stencilled type, Traderex green, maize gold. The signature is the weigh-in: the aggregator app's purchase screen, live ============ */
+.tx-view { --c-bg: #f1ead6; --c-ink: #17211a; --c-muted: #5f6253; --c-rule: #d9cfb3; --c-plate: #e4d8b6; --c-plate2: #17301f; --c-accent: #2c6e36; --c-act: #2f7d3b; --c-act-ink: #fff; --c-display: "Encode Sans", "Inter", sans-serif; --c-title-w: 800; --c-title-ls: -.045em; --tx-green: #3d8a45; --tx-deep: #17301f; --tx-gold: #e5ad2b; --tx-jute: #c8b182; }
+.tx-view .cs-hero img.tx-hero { object-position: 50% 62%; }
+.tx-view .glance { --g-bg-dot: #f1ead6; --g-panel: #e6dbbd; }
+.tx-view .g-proof b { font-family: var(--c-display); font-weight: 800; }
+.tx-view .cs-text h2, .tx-view .cs-inter h2 { font-weight: 750; letter-spacing: -.035em; }
+
+/* 01: the chain, printed like the stencil on a sack */
+.tx-chain { margin-top: clamp(10px, 1.4vw, 18px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--tx-jute); background-image: repeating-linear-gradient(90deg, rgba(23,33,26,.05) 0 2px, transparent 2px 5px), repeating-linear-gradient(0deg, rgba(23,33,26,.05) 0 2px, transparent 2px 5px); }
+.tx-link { position: relative; padding: clamp(14px, 1.8vw, 22px) clamp(12px, 1.6vw, 20px); color: var(--tx-deep); }
+.tx-link + .tx-link { border-left: 2px dashed rgba(23,48,31,.35); }
+.tx-link b { display: block; font: 800 clamp(17px, 1.6vw, 22px)/1 var(--c-display); letter-spacing: -.02em; text-transform: uppercase; }
+.tx-link span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.4; opacity: .8; }
+.tx-link.is-tdx { background: var(--tx-deep); color: #f1ead6; }
+.tx-link.is-tdx b { color: var(--tx-gold); }
+
+/* 02: three photos under the main one */
+.tx-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.tx-trio img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1 / 1; }
+
+/* 03: the quote and the notes */
+.tx-quote { background: var(--tx-deep); color: #f1ead6; padding: clamp(26px, 4.4vw, 64px); }
+.tx-quote p { font: 750 clamp(24px, 2.8vw, 42px)/1.12 var(--c-display); letter-spacing: -.03em; }
+.tx-quote span { display: block; margin-top: 18px; font: 600 12px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--tx-gold); }
+.tx-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.tx-note { background: #fbf7ea; border: 1px solid var(--c-rule); padding: 18px 18px 20px; position: relative; }
+.tx-note::before { content: ""; position: absolute; left: 18px; top: 0; width: 28px; height: 4px; background: var(--tx-gold); }
+.tx-note b { display: block; font: 750 19px/1.15 var(--c-display); letter-spacing: -.02em; margin-top: 4px; }
+.tx-note p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--c-muted); }
+
+/* 04: journey board */
+.tx-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); }
+.tx-board figure { height: 100%; }
+.tx-board img { width: 100%; height: 100%; object-fit: cover; }
+.tx-b1 { grid-column: span 2; }
+.tx-b2 { grid-row: span 2; }
+.tx-b3 img, .tx-b4 img, .tx-b5 img { aspect-ratio: 4 / 3; }
+
+/* 05: the old app and what changed */
+.tx-then { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(18px, 3vw, 44px); align-items: center; background: var(--c-plate); padding: clamp(22px, 3.6vw, 52px); }
+.tx-then-ph img { display: block; width: 100%; height: auto; box-shadow: 0 24px 40px -26px rgba(23,48,31,.6); }
+.tx-changes { list-style: none; margin: 0; padding: 0; counter-reset: tx; }
+.tx-changes li { counter-increment: tx; position: relative; padding: 14px 0 14px 44px; border-top: 1px solid rgba(23,33,26,.16); font-size: 16px; line-height: 1.55; }
+.tx-changes li::before { content: "0" counter(tx); position: absolute; left: 0; top: 15px; font: 500 13px/1 "JetBrains Mono", monospace; color: var(--c-accent); }
+.tx-changes b { font-weight: 600; }
+.tx-then-c { grid-column: 1 / -1; font-size: 14px; color: var(--c-muted); }
+
+/* 06: personas */
+.tx-personas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 14px); margin-top: clamp(8px, 1.1vw, 14px); }
+.tx-persona { margin: 0; background: #fbf7ea; border: 1px solid var(--c-rule); }
+.tx-persona img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.tx-persona figcaption { padding: 16px 18px 18px; font-size: 15px; line-height: 1.5; }
+.tx-persona b { display: block; font: 750 19px/1.1 var(--c-display); letter-spacing: -.02em; }
+.tx-persona span { display: block; margin-top: 8px; color: var(--c-muted); }
+.tx-persona em { display: block; margin-top: 10px; font-style: normal; padding-top: 10px; border-top: 1px dashed var(--c-rule); }
+
+/* 07: the weigh-in */
+.tx-sim { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4.5vw, 80px); align-items: center; padding: clamp(28px, 5vw, 84px) clamp(18px, 5vw, 92px); background: var(--tx-deep); background-image: radial-gradient(120% 90% at 20% 10%, #24452e 0%, transparent 60%), repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 6px); color: #f1ead6; }
+.tx-sim-ph { display: flex; justify-content: center; }
+.tx-ph { position: relative; width: 300px; padding: 12px; border-radius: 42px; background: linear-gradient(150deg, #2b2f2c, #0f1110 60%); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.08), 0 40px 60px -30px rgba(0,0,0,.8); }
+.tx-ph-notch { position: absolute; top: 20px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #050605; z-index: 2; }
+.tx-scr { position: relative; border-radius: 31px; overflow: hidden; background: #f4f5f3; color: #161816; font-family: "Inter", var(--sans); display: flex; flex-direction: column; height: 640px; }
+.tx-buy, .tx-done { padding: 44px 16px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; }
+.tx-lbl { display: block; font-size: 13px; font-weight: 600; color: #222; margin-top: 4px; }
+.tx-sel { position: relative; display: flex; align-items: center; background: #fff; border-radius: 4px; height: 44px; }
+.tx-cob { position: absolute; left: 12px; width: 14px; height: 18px; border-radius: 7px 7px 6px 6px; background: radial-gradient(circle at 4px 4px, #e5ad2b 1.6px, transparent 2px) 0 0 / 5px 5px, #f0c24a; box-shadow: 4px 6px 0 -3px #3d8a45; pointer-events: none; }
+.tx-sel select { appearance: none; width: 100%; height: 100%; border: 0; background: transparent; font: 600 15px/1 "Inter", var(--sans); color: #161816; padding: 0 34px 0 36px; cursor: pointer; border-radius: 4px; }
+.tx-sel::after { content: ""; position: absolute; right: 14px; top: 16px; width: 7px; height: 7px; border-right: 2px solid #333; border-bottom: 2px solid #333; transform: rotate(45deg); pointer-events: none; }
+.tx-sel select:focus-visible { outline: 2px solid var(--tx-green); outline-offset: 1px; }
+.tx-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tx-in { width: 100%; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; margin-top: 6px; background: #fff; border: 0; border-radius: 4px; font: 500 14px/1 "Inter", var(--sans); color: #333; cursor: pointer; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .15s; }
+.tx-in b { font-weight: 600; font-size: 16px; color: #161816; }
+.tx-in.is-on { box-shadow: inset 0 0 0 2px var(--tx-green); }
+.tx-in.is-on b::after { content: ""; display: inline-block; width: 1.5px; height: 16px; margin-left: 2px; vertical-align: -2px; background: var(--tx-green); animation: tx-blink 1s steps(2) infinite; }
+@keyframes tx-blink { 50% { opacity: 0; } }
+.tx-in:focus-visible { outline: 2px solid var(--tx-green); outline-offset: 1px; }
+.tx-hint { min-height: 16px; font-size: 11.5px; color: #5d625b; margin-top: 2px; }
+.tx-hint.is-warn { color: #a5521a; font-weight: 600; }
+.tx-sum { margin-top: 6px; background: #e3ecf7; border-radius: 4px; padding: 4px 14px; }
+.tx-sum p { display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px; }
+.tx-sum p + p { border-top: 1px solid #8796a8; }
+.tx-sum .tx-tot { font-weight: 700; font-size: 15px; }
+.tx-sum b { font-weight: inherit; font-variant-numeric: tabular-nums; }
+.tx-sum.is-tick { animation: tx-tick .35s ease-out; }
+@keyframes tx-tick { 0% { background: #cfe5d0; } 100% { background: #e3ecf7; } }
+.tx-bal { display: flex; justify-content: space-between; font-size: 12px; color: #5d625b; padding: 2px 2px 0; }
+.tx-bal b { font-weight: 600; color: #161816; font-variant-numeric: tabular-nums; }
+.tx-bal.is-short b { color: #b23a1f; }
+.tx-go { margin-top: auto; height: 46px; border: 0; border-radius: 4px; background: #3d8a45; color: #fff; font: 600 16px/1 "Inter", var(--sans); cursor: pointer; transition: filter .15s, opacity .15s; }
+.tx-go:hover { filter: brightness(1.08); }
+.tx-go:focus-visible { outline: 2px solid #161816; outline-offset: 2px; }
+.tx-go[disabled] { opacity: .45; cursor: not-allowed; filter: none; }
+.tx-ghost { background: #fff; color: #3d8a45; box-shadow: inset 0 0 0 2px #3d8a45; margin-top: 18px; }
+.tx-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 6px 18px; background: #d3d6d2; }
+.tx-pad button { height: 42px; border: 0; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 #8e928d; font: 400 21px/1 "Inter", var(--sans); color: #161816; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; }
+.tx-pad button small { font-size: 8px; font-weight: 600; letter-spacing: .14em; }
+.tx-pad button:active, .tx-pad button.is-down { background: #b9bdb8; }
+.tx-pad button:focus-visible { outline: 2px solid var(--tx-green); outline-offset: -2px; }
+.tx-pad span { display: block; }
+.tx-pad [data-k="del"] { background: transparent; box-shadow: none; font-size: 22px; }
+.tx-done { align-items: center; justify-content: center; text-align: center; gap: 0; padding: 40px 24px 28px; }
+.tx-done[hidden] { display: none; }
+.tx-tick { width: 64px; height: 64px; border-radius: 50%; background: #3d8a45; position: relative; animation: tx-pop .4s cubic-bezier(.2, 1.4, .4, 1); }
+.tx-tick::after { content: ""; position: absolute; left: 22px; top: 15px; width: 14px; height: 26px; border-right: 4px solid #fff; border-bottom: 4px solid #fff; transform: rotate(45deg); }
+@keyframes tx-pop { from { transform: scale(.4); opacity: 0; } }
+.tx-done-h { margin-top: 18px; font-size: 20px; font-weight: 700; }
+.tx-done-s { margin-top: 10px; font-size: 14px; line-height: 1.55; color: #4a4f49; white-space: pre-line; }
+.tx-done .tx-go { margin-top: 26px; width: 100%; }
+.tx-scr.is-done .tx-pad { display: none; }
+
+.tx-sim-side { min-width: 0; }
+.tx-k { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--tx-gold); }
+.tx-steps { list-style: none; margin: 16px 0 0; padding: 0; counter-reset: s; }
+.tx-steps li { counter-increment: s; position: relative; padding: 14px 0 14px 40px; border-top: 1px solid rgba(241,234,214,.14); font-size: 16px; line-height: 1.55; color: rgba(241,234,214,.66); transition: color .25s; }
+.tx-steps li::before { content: counter(s); position: absolute; left: 0; top: 14px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(241,234,214,.3); display: grid; place-items: center; font: 500 12px/1 "JetBrains Mono", monospace; }
+.tx-steps li b { color: #f1ead6; font-weight: 600; }
+.tx-steps li.is-on { color: #f1ead6; }
+.tx-steps li.is-on::before { background: var(--tx-gold); border-color: var(--tx-gold); color: var(--tx-deep); }
+.tx-note2 { margin-top: 16px; font-size: 13px; line-height: 1.5; color: rgba(241,234,214,.55); }
+
+.tx-before { display: grid; grid-template-columns: 1.35fr 1fr .62fr; gap: clamp(10px, 1.4vw, 18px); align-items: start; margin-top: clamp(10px, 1.4vw, 18px); }
+.tx-bf img { display: block; width: 100%; height: auto; background: #fff; }
+.tx-bf-ph img { border-radius: 14px; box-shadow: 0 0 0 6px #111, 0 20px 30px -20px rgba(0,0,0,.6); margin: 6px 0 6px; }
+.tx-bf p { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--c-muted); }
+.tx-bf p b { display: block; font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent); margin-bottom: 6px; }
+
+@media (max-width: 1100px) {
+  .tx-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .tx-sim { grid-template-columns: minmax(0, 1fr); }
+  .tx-then { grid-template-columns: minmax(0, 1fr); }
+  .tx-then-ph { max-width: 300px; }
+  .tx-before { grid-template-columns: 1fr 1fr; }
+  .tx-bf:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .tx-chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tx-link:nth-child(3) { border-left: 0; }
+  .tx-link:nth-child(n+3) { border-top: 2px dashed rgba(23,48,31,.35); }
+  .tx-notes, .tx-personas { grid-template-columns: minmax(0, 1fr); }
+  .tx-board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+  .tx-b1 { grid-column: 1 / -1; }
+  .tx-b2 { grid-row: auto; }
+  .tx-b2 img, .tx-b3 img, .tx-b4 img, .tx-b5 img { aspect-ratio: 1 / 1; }
+  .tx-sim { padding: 28px 12px; }
+  .tx-ph { width: min(300px, 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tx-in.is-on b::after, .tx-tick, .tx-sum.is-tick { animation: none; }
+}
+.tx-buy[hidden] { display: none; }
+html:has(.tx-sim:hover) #cur { opacity: 0; }
 </style>
 
 <!-- ============================== HOME ============================== -->
@@ -2172,12 +2327,12 @@ html:has(.ek-sim:hover) #cur { opacity: 0; }
 
   <section class="hx" id="work" aria-label="Selected work">
     <div class="hx-pin">
-      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 07</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
-      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 07</span></div></div>
+      <div class="hx-track" id="hx-track"><div class="wk-intro"><p class="mn">Selected work / 08</p><h2>From brief to <em>shipped</em> product</h2><p class="wk-foot"><span class="wk-hint" aria-hidden="true">Keep scrolling &rarr;</span></p></div><a class="po po-sand" href="/kaykav-lms" data-cur="Open" aria-label="KayKav LMS, case study 01"><div class="po-h"><span class="po-av" aria-hidden="true">K</span><p><b>KayKav LMS</b><span>Case 01 &middot; EdTech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if a course could <em>check</em> your work?</h3><div class="po-art"><img src="img/work/play.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Payments in naira, locked video, quizzes and certificates anyone can check.</p></a><a class="po po-ink" href="/film-school" data-cur="Open" aria-label="The Film and Content School Africa, case study 02"><div class="po-h"><span class="po-av" aria-hidden="true">F</span><p><b>Film &amp; Content School</b><span>Case 02 &middot; Education</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Twelve weeks. Then your work on a <em>screen</em>.</h3><div class="po-art"><img src="img/work/clapper.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A website, a free screenwriting app and a recap after every class.</p></a><a class="po po-cream" href="/legacy" data-cur="Open" aria-label="Legacy, case study 03"><div class="po-h"><span class="po-av" aria-hidden="true">L</span><p><b>Legacy</b><span>Case 03 &middot; AI</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Photographs survive. Voices <em>don&rsquo;t</em>.</h3><div class="po-art"><img src="img/work/cassette.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A voice-first AI biographer. Co-led with Miracle Agada.</p></a><a class="po po-paper" href="/printivo" data-cur="Open" aria-label="Printivo, case study 04"><div class="po-h"><span class="po-av" aria-hidden="true">P</span><p><b>Printivo</b><span>Case 04 &middot; E-commerce</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">10.72% bounce rate, down from up to 89%.</h3><div class="po-chart" role="img" aria-label="Before the redesign the bounce rate was up to 89 percent; after launch it was 10.72 percent. Monthly users rose 80 percent and new users 60 percent."><div class="po-cols"><div class="po-g"><span class="po-gl">Bounce rate</span><div class="po-bars"><i class="b" style="--h:89.3"></i><i class="a" style="--h:10.72"></i></div></div><div class="po-g"><span class="po-gl">Monthly users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:90"></i></div></div><div class="po-g"><span class="po-gl">New users</span><div class="po-bars"><i class="b" style="--h:50"></i><i class="a" style="--h:80"></i></div></div></div><p class="po-key"><span class="b"></span>Before the redesign <span class="a"></span>After launch</p></div><p class="po-f">Nigeria&rsquo;s first web-to-print platform, redesigned. Monthly users up 80%.</p></a><a class="po po-taupe" href="/speedy-transfer" data-cur="Open" aria-label="Speedy Transfer, case study 05"><div class="po-h"><span class="po-av" aria-hidden="true">S</span><p><b>Speedy Transfer</b><span>Case 05 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">What if sending money home felt like buying <em>coffee</em>?</h3><div class="po-art"><img src="img/work/plane.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A remittance app, designed end to end in three weeks.</p></a><a class="po po-or" href="/gova-pay" data-cur="Open" aria-label="Gova Pay, case study 06"><div class="po-h"><span class="po-av" aria-hidden="true">G</span><p><b>Gova Pay</b><span>Case 06 &middot; Fintech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Verified before the first naira <em>moves</em>.</h3><div class="po-art"><img src="img/work/card.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">A mobile wallet with a dollar card. Seven flows, one set of parts.</p></a><a class="po po-soil" href="/esoko" data-cur="Open" aria-label="Esoko, case study 07"><div class="po-h"><span class="po-av" aria-hidden="true">E</span><p><b>Esoko</b><span>Case 07 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">A service any phone can <em>dial</em>.</h3><div class="po-art"><img src="img/work/phone.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Field research in Ghana, a workshop, and a USSD service for farmers.</p></a><a class="po po-jute" href="/traderex" data-cur="Open" aria-label="Traderex, case study 08"><div class="po-h"><span class="po-av" aria-hidden="true">T</span><p><b>Traderex</b><span>Case 08 &middot; Agritech</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Weighed, priced and paid in one <em>screen</em>.</h3><div class="po-art"><img src="img/work/sack.webp" alt="" loading="lazy" width="900" height="900"></div><p class="po-f">Two research trips to northern Ghana and two apps for the grain trade.</p></a><a class="po po-end" href="#contact" data-cur="Say hi" aria-label="Get in touch"><div class="po-h"><span class="po-av" aria-hidden="true">M</span><p><b>Mudia Imasuen</b><span>Kaduna, Nigeria</span></p><span class="po-dots" aria-hidden="true">&bull;&bull;&bull;</span></div><h3 class="po-t">Your project, <em>next</em>.</h3><p class="po-f">Product design, research and the build.<span class="po-go">Get in touch &rarr;</span></p></a></div>
+      <div class="hx-bar"><i class="hx-prog"><i id="hx-prog"></i></i><span class="mn dimm"><span id="hx-n">01</span> / 08</span></div></div>
   </section>
 
   <ul id="hx-sr" hidden></ul><div id="preview" hidden></div>
-  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}]</script>
+  <script type="application/json" id="gl-data">[{"slug": "kaykav-lms", "name": "KayKav LMS", "cat": "EdTech \u00b7 Learning Platform", "img": null}, {"slug": "film-school", "name": "Film & Content School", "cat": "Education \u00b7 Website, App & Recaps", "img": "fcsa/site-hero"}, {"slug": "legacy", "name": "Legacy", "cat": "AI \u00b7 Voice-first Biographer", "img": "legacy/cover"}, {"slug": "printivo", "name": "Printivo", "cat": "E-commerce \u00b7 Web-to-Print", "img": "pv-hero"}, {"slug": "speedy-transfer", "name": "Speedy Transfer", "cat": "Fintech \u00b7 Remittance App", "img": "st-hero"}, {"slug": "gova-pay", "name": "Gova Pay", "cat": "Fintech \u00b7 Mobile Wallet", "img": "gp-hero"}, {"slug": "esoko", "name": "Esoko", "cat": "Agritech \u00b7 USSD & Agent App", "img": "esoko/interview"}, {"slug": "traderex", "name": "Traderex", "cat": "Agritech \u00b7 Aggregator & Field Agent Apps", "img": "traderex/women"}]</script>
 </main>
 
 <!-- ============================== CASE 01 ============================== -->
@@ -3628,9 +3783,216 @@ html:has(.ek-sim:hover) #cur { opacity: 0; }
 
       <footer class="cs-credits"><dl><div><dt>Client</dt><dd>Esoko, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Farmers and farmer agents near Techiman, Bono East, November 2023</dd></div><div><dt>Delivered</dt><dd>USSD service, agent tablet app, user journeys, roadmap</dd></div></dl></footer>
     </div>
+    <a class="next cs-next" href="/traderex"><span class="dim">Next project</span><b>Traderex &rarr;</b></a>
+  </article>
+</main>
+
+<main data-view="traderex" class="cs-view tx-view" hidden>
+  <article class="cs frame" id="tx">
+    <header class="topbar">
+      <a class="brand" href="/">Mudia Imasuen<sup>&reg;</sup></a>
+      <div class="stack dim"><span>Project No. 08</span><span>Agritech</span></div>
+      <nav class="stack" aria-label="Site"><a href="/">Home</a><a href="/#work">Work</a><a href="https://github.com/pwadeveloper" target="_blank" rel="noopener">GitHub</a></nav>
+      <a class="contact" href="#contact">Get in Touch</a>
+    </header>
+    <header class="cs-head">
+      <h1 class="cs-title">Traderex</h1>
+      <div class="cs-sub">
+        <p class="cs-lede">Traderex buys grain from smallholder farmers in northern Ghana and sells it on to processors and exporters, cutting out the middlemen who take most of the farmer&rsquo;s margin. I worked with them twice, a year apart. The first time, in Tamale and Accra, we mapped everyone in the trade. By the second, in Wa, Traderex had launched an app and changed its model, so we went back to the people using it. I redesigned the field agent app and designed a new app for aggregators from scratch.</p>
+        <div class="cs-meta"><ul class="cs-tags" aria-label="Project type"><li>UX research</li><li>Workshop facilitation</li><li>Product design</li><li>Two rounds</li></ul></div>
+      </div>
+    </header>
+    <figure class="cs-hero bleed"><div class="cs-plate" style="background:#8a6a3c"><img class="tx-hero" src="img/traderex/women.webp" alt="Three women farmers in bright head wraps talking in a village near Tamale" width="1600" height="1066" decoding="async" data-zoom></div></figure>
+    <section class="glance" aria-labelledby="g-traderex"><div class="g-top"><h2 id="g-traderex">At a glance</h2><p>8 min read &middot; 8 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Farmers sell for cash, often too early and too cheap. Aggregators buy from thousands of them with little cash, little storage and no record. Traderex wanted to put the whole trade on a phone, without losing the people who hold it together.</p></li><li><span class="k">What I did</span><p>Two rounds of field research and workshops, in September 2023 and August 2024: interviews with farmers, aggregators, field agents, buyers and a bank, journey maps for each, personas, paper prototypes and the final designs.</p></li><li><span class="k">The result</span><p>An aggregator app designed from scratch, built around one screen that weighs, prices and records every purchase, and a field agent app narrowed to the one job agents need it for: accurate farmer and farm profiles, offline.</p></li></ol><div class="g-proof"><span class="k">Field visits, a year apart</span><b>2</b><p>Tamale and Accra in 2023, Wa and Accra in 2024, with the product changing in between.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>For</dt><dd>Traderex, through Bopinc and the GSMA AgriTech Accelerator</dd></div><div><dt>Where</dt><dd>Tamale, Wa and Accra, Ghana</dd></div><div><dt>Products</dt><dd>Aggregator app and field agent app</dd></div></dl><nav class="g-jump" aria-label="Chapters"><span>Jump to a chapter</span><a href="#tx-c1" data-jump="tx-c1"><b>01</b>The brief</a><a href="#tx-c2" data-jump="tx-c2"><b>02</b>Tamale, 2023</a><a href="#tx-c3" data-jump="tx-c3"><b>03</b>Cash is king</a><a href="#tx-c4" data-jump="tx-c4"><b>04</b>Four journeys</a><a href="#tx-c5" data-jump="tx-c5"><b>05</b>A year later</a><a href="#tx-c6" data-jump="tx-c6"><b>06</b>Wa, 2024</a><a href="#tx-c7" data-jump="tx-c7"><b>07</b>The weigh-in</a><a href="#tx-c8" data-jump="tx-c8"><b>08</b>Handover</a></nav></div></section>
+    <div class="cs-body">
+
+      <section class="cs-ch" id="tx-c1" aria-labelledby="tx-h1">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/traderex/tractor.webp" width="1600" height="1066" loading="lazy" alt="A farmer standing beside an orange tractor outside a mosque in a northern Ghana village" data-zoom></figure>
+          <div class="tx-chain" role="img" aria-label="The trade Traderex wanted to digitise: farmer, aggregator, Traderex, buyer">
+            <div class="tx-link"><b>Farmer</b><span>grows maize, soy, sorghum</span></div>
+            <div class="tx-link"><b>Aggregator</b><span>buys bags in the community</span></div>
+            <div class="tx-link is-tdx"><b>Traderex</b><span>quality, storage, sale</span></div>
+            <div class="tx-link"><b>Buyer</b><span>processor or exporter</span></div>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>01</span> The brief</p>
+          <h2 id="tx-h1">A trade that runs on cash, trust and phone calls</h2>
+          <p>Grain in northern Ghana moves through many hands. A farmer sells to an aggregator in the village, the aggregator sells to a trader, the trader to a buyer, and each one takes a cut. By the time maize reaches a processor, the farmer has seen a small part of what it sold for.</p>
+          <p>Traderex was already trading this way, by phone and in person, and wanted digital tools to make it bigger: easier for buyers, processors and exporters to source from smallholders, and a better price for the farmers who grow it.</p>
+          <p>It joined the GSMA AgriTech Accelerator, where Bopinc ran the design support for ten agritech startups. I led Bopinc&rsquo;s work with Traderex, through both rounds.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="tx-c2" aria-labelledby="tx-h2">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/traderex/reflect.webp" width="1280" height="960" loading="lazy" alt="The research team interviewing farmers under a thatched shelter near Tamale" data-zoom></figure>
+          <div class="tx-trio">
+            <figure class="cs-plate flush"><img src="img/traderex/farmer-smile.webp" width="1600" height="1066" loading="lazy" alt="A smiling woman farmer in an orange head wrap" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/traderex/groundnut.webp" width="1600" height="1413" loading="lazy" alt="A farmer's hands holding a freshly pulled groundnut plant" data-zoom></figure>
+            <figure class="cs-plate flush"><img src="img/traderex/motorbike.webp" width="1600" height="1066" loading="lazy" alt="An aggregator and a farmer on a motorbike in a village street" data-zoom></figure>
+          </div>
+          <p class="cs-cap">Tamale, September 2023. Everyone photographed signed a consent form for the research and its publication.</p>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>02</span> Round one: Tamale and Accra</p>
+          <h2 id="tx-h2">Everyone in the trade, in one week</h2>
+          <p>In September 2023 we flew to Tamale and spent two days with farmers and aggregators: six to eight farmers, three or four aggregators, with a translator and the interview guide I&rsquo;d written. Back in Accra we spoke to buyers, a trader, a speculator and a bank.</p>
+          <p>Then three days of workshop with the Traderex team: what we&rsquo;d heard, a journey map for each kind of user, personas, a long list of ideas, wireframes and a roadmap.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="tx-c3" aria-labelledby="tx-h3">
+        <div class="cs-media">
+          <figure class="cs-plate tx-quote"><p>Farmers want cash for every bag. Aggregators only have so much cash to pay out at a time.</p><span>The finding at the centre of the trade, round one</span></figure>
+          <div class="tx-notes">
+            <div class="tx-note"><b>Cash is king</b><p>Farmers distrust digital payments and their charges, so they hold out for cash, and that pushes them to sell at bad prices.</p></div>
+            <div class="tx-note"><b>No loans, so they pre-sell</b><p>With no fair credit, farmers borrow from each other or sell a harvest before planting, at the lowest price there is.</p></div>
+            <div class="tx-note"><b>Nowhere to store</b><p>Without storage, farmers sell early. Aggregators gather bags Monday to Wednesday and need somewhere to keep them until market on Thursday.</p></div>
+            <div class="tx-note"><b>The aggregator is respected</b><p>The aggregator is the one who reaches the market, so farmers hold them in high esteem. That trust is the asset.</p></div>
+            <div class="tx-note"><b>Phone calls, not text</b><p>Many farmers can&rsquo;t read, and rely on calls. Aggregators are more digital, and some already use apps, USSD and mobile money.</p></div>
+            <div class="tx-note"><b>Buyers can&rsquo;t find supply</b><p>Buyers struggle to find suppliers and the right quantities, and spend their days on the phone negotiating.</p></div>
+          </div>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>03</span> What we heard</p>
+          <h2 id="tx-h3">Cash is king, and there is never enough of it</h2>
+          <p>Every conversation came back to money in hand. Farmers want cash for each bag. Aggregators have limited cash, so they can only buy so much, and still can&rsquo;t always meet what buyers want.</p>
+          <p>Around that sat everything else: no storage, so farmers sell early; no fair loans, so harvests are sold before they&rsquo;re planted; patchy network and power, worst when it rains; and long trips on bad roads to collect a few bags.</p>
+          <p>And one thing that worked: the aggregator. Farmers trust them, and some aggregators were already comfortable with apps and mobile money. That made them the right place to start.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-wide" id="tx-c4" aria-labelledby="tx-h4">
+        <header class="cs-inter"><div><p class="cs-eye"><span>04</span> Four journeys</p><h2 id="tx-h4">Farmers, agents, buyers and Traderex itself</h2></div><div><p>We mapped a journey for each of the four users, from first contact to getting paid, then marked the pain points and the opportunities along each one. The farmer&rsquo;s were about prices, storage and late payment. The field agent&rsquo;s were about carrying large amounts of cash, network cuts and delays. Buyers wanted reliable suppliers and fewer phone calls. Traderex&rsquo;s own team wanted trustworthy agents and a way to scale.</p><p>The concept that came out of round one was ambitious: a platform for buyers, and one field agent app that registered farmers, managed purchase orders and tracked fulfilment by aggregators.</p></div></header>
+        <div class="cs-media">
+          <div class="tx-board">
+            <figure class="cs-plate flush tx-b1"><img src="img/traderex/j-farmers.webp" width="1600" height="1128" loading="lazy" alt="User journey map for farmers, rows of coloured sticky notes" data-zoom></figure>
+            <figure class="cs-plate flush tx-b2"><img src="img/traderex/persona-farmer.webp" width="1600" height="1181" loading="lazy" alt="Persona worksheet for a farmer, hand-written" data-zoom></figure>
+            <figure class="cs-plate flush tx-b3"><img src="img/traderex/j-buyer.webp" width="1600" height="1206" loading="lazy" alt="User journey map for buyers" data-zoom></figure>
+            <figure class="cs-plate flush tx-b4"><img src="img/traderex/hq-present.webp" width="1600" height="1066" loading="lazy" alt="A Traderex team member presenting in front of the journey maps" data-zoom></figure>
+            <figure class="cs-plate flush tx-b5"><img src="img/traderex/j-hq.webp" width="1600" height="1127" loading="lazy" alt="User journey map for the Traderex head office" data-zoom></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-ch" id="tx-c5" aria-labelledby="tx-h5">
+        <div class="cs-media">
+          <figure class="cs-plate tx-then" aria-labelledby="tx-then-c">
+            <div class="tx-then-ph"><img src="img/traderex/old-app.webp" width="1200" height="1600" loading="lazy" alt="Traderex's first app on a phone: a home screen listing purchase orders, each with an expected fulfilment date and 0 days left" data-zoom></div>
+            <ol class="tx-changes">
+              <li><b>Aggregators run their own trade.</b> Many were more digital than expected and wanted to manage fulfilment themselves, so the field agent no longer had to.</li>
+              <li><b>An aggregator app went live.</b> Traderex launched its first version, and aggregators were already using it.</li>
+              <li><b>No more purchase orders.</b> Demand always exceeded supply, so Traderex could buy anything that met its quality bar. The orders, and their deadlines, could go.</li>
+            </ol>
+            <p id="tx-then-c" class="tx-then-c">Traderex&rsquo;s first app, July 2024: a home screen of purchase orders, every one at &ldquo;0 days left&rdquo;.</p>
+          </figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>05</span> A year later</p>
+          <h2 id="tx-h5">The product changed, so the research had to</h2>
+          <p>When Traderex asked us back in July 2024, a lot had moved. They had launched an app for aggregators. They had learned that aggregators wanted to run their own buying, so the field agent&rsquo;s job shrank to one thing: registering farmers and their farms in detail. And they had dropped purchase orders altogether.</p>
+          <p>That last change mattered most for the design. The first app was built around orders and deadlines, and in the field almost every order showed zero days left. The thing aggregators actually did all day, buying bags from farmers, wasn&rsquo;t the centre of the app at all.</p>
+          <p>So round two had a different job: test the live app with the people using it, and design what should come next.</p>
+        </div></div>
+      </section>
+
+      <section class="cs-ch" id="tx-c6" aria-labelledby="tx-h6">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/traderex/wa-phone.webp" width="1080" height="810" loading="lazy" alt="A field agent showing a researcher the app on his phone during an interview in Wa" data-zoom></figure>
+          <div class="tx-personas">
+            <figure class="tx-persona"><img src="img/traderex/wa-woman.webp" width="1600" height="1066" loading="lazy" alt="An aggregator in a white head scarf" data-zoom><figcaption><b>Ama, 33, aggregator</b><span>Upper West. Buys maize, soy and sorghum from over a thousand farmers and knows the daily prices by heart.</span><em>Wants: more cash to buy with, no more disputes over weights, a way to reach all her farmers.</em></figcaption></figure>
+            <figure class="tx-persona"><img src="img/traderex/wa-man.webp" width="1600" height="1066" loading="lazy" alt="A young field agent in a green shirt, smiling" data-zoom><figcaption><b>Kwame, 30, field agent</b><span>Upper West. Collects farmer and farm data and trains farmers, with a network of more than 5,000.</span><em>Wants: farm data he can trust, and to spend less time travelling to collect it.</em></figcaption></figure>
+          </div>
+          <p class="cs-cap">Personas built in the workshop from the Wa interviews, illustrated with photos from our research in northern Ghana. Names changed; everyone pictured gave consent.</p>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>06</span> Round two: Wa</p>
+          <h2 id="tx-h6">Watching the app in real hands</h2>
+          <p>In Wa we interviewed six aggregators and three field agents, and asked the aggregators to walk us through the app they were using.</p>
+          <ul>
+            <li><strong>The basics worked.</strong> Aggregators could find their way around, but some labels and the less-used features were unclear.</li>
+            <li><strong>Weights cause disputes.</strong> Farmers and aggregators argued over units, and misplaced bags led to wrong weights.</li>
+            <li><strong>Bad bags get accepted.</strong> Aggregators took bags below the quality standard rather than lose a sale.</li>
+            <li><strong>Farm data can&rsquo;t be checked.</strong> Farmers overstate their land and harvest, forget their ID cards, or give wrong numbers.</li>
+            <li><strong>The network drops.</strong> Agents needed to collect data offline and send it later.</li>
+          </ul>
+        </div></div>
+      </section>
+
+      <section class="cs-wide" id="tx-c7" aria-labelledby="tx-h7">
+        <header class="cs-inter"><div><p class="cs-eye"><span>07</span> The weigh-in</p><h2 id="tx-h7">An app built around the one thing aggregators do all day</h2></div><div><p>In the workshop the teams drew the new flows on paper first, then we argued them through in plenary. I took them into Figma: the field agent app redesigned around farmer and farm profiles, and an aggregator app designed from scratch.</p><p>The aggregator app starts where the work is. The home screen is money and farmers: the balance available to buy with, farmers onboarded, cash paid out, kilos sold. And the purchase is one screen: choose the commodity, enter the weight and the number of bags, and the price is worked out in front of both of them. No order to look up, no deadline, nothing to argue about.</p><p>Try it below.</p></div></header>
+        <div class="cs-media">
+          <div class="tx-sim" id="tx-sim">
+            <div class="tx-sim-ph">
+              <div class="tx-ph" role="group" aria-label="The aggregator app purchase screen">
+                <div class="tx-ph-notch" aria-hidden="true"></div>
+                <div class="tx-scr" id="tx-scr">
+                  <div class="tx-buy" id="tx-buy">
+                    <label class="tx-lbl" for="tx-crop">Commodity</label>
+                    <div class="tx-sel"><span class="tx-cob" aria-hidden="true"></span><select id="tx-crop"><option value="Yellow maize" data-p="27">Yellow maize</option><option value="White maize" data-p="25">White maize</option><option value="Soybean" data-p="31">Soybean</option><option value="Sorghum" data-p="22">Sorghum</option></select></div>
+                    <div class="tx-row">
+                      <div><span class="tx-lbl">Weight</span><button type="button" class="tx-in is-on" data-f="w"><b id="tx-w">100</b><span>KG</span></button></div>
+                      <div><span class="tx-lbl">Bags</span><button type="button" class="tx-in" data-f="b"><b id="tx-b">2</b><span>Bags</span></button></div>
+                    </div>
+                    <p class="tx-hint" id="tx-hint" aria-live="polite">About 50 kg a bag</p>
+                    <div class="tx-sum"><p><span>Price per KG</span><span><b id="tx-p">27</b>&#8373;/KG</span></p><p class="tx-tot"><span>Total price</span><span><b id="tx-t">2,700</b>&#8373;</span></p></div>
+                    <p class="tx-bal" id="tx-bal"><span>Available balance</span><b id="tx-bv">&#8373;4,802.00</b></p>
+                    <button type="button" class="tx-go" id="tx-go">Continue</button>
+                  </div>
+                  <div class="tx-done" id="tx-done" hidden>
+                    <span class="tx-tick" aria-hidden="true"></span>
+                    <p class="tx-done-h">Purchase recorded</p>
+                    <p class="tx-done-s" id="tx-done-s"></p>
+                    <button type="button" class="tx-go tx-ghost" id="tx-again">New purchase</button>
+                  </div>
+                  <div class="tx-pad" id="tx-pad" aria-label="Number pad">
+                    <button type="button" data-k="1">1</button><button type="button" data-k="2">2<small>ABC</small></button><button type="button" data-k="3">3<small>DEF</small></button>
+                    <button type="button" data-k="4">4<small>GHI</small></button><button type="button" data-k="5">5<small>JKL</small></button><button type="button" data-k="6">6<small>MNO</small></button>
+                    <button type="button" data-k="7">7<small>PQRS</small></button><button type="button" data-k="8">8<small>TUV</small></button><button type="button" data-k="9">9<small>WXYZ</small></button>
+                    <span></span><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Delete">&#9003;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tx-sim-side">
+              <p class="tx-k">The purchase, in the aggregator&rsquo;s hands</p>
+              <ol class="tx-steps">
+                <li><b>Pick the commodity.</b> The price per kilo comes from Traderex, so the aggregator and the farmer see the same number.</li>
+                <li><b>Tap weight or bags, then type.</b> Weight and bag count sit side by side, so a misplaced bag shows up straight away.</li>
+                <li><b>The total is worked out live.</b> Weight times the day&rsquo;s price, in cedis, before anyone agrees to anything.</li>
+                <li><b>Continue records it.</b> One purchase, on the aggregator&rsquo;s record and the farmer&rsquo;s, with no order to fill. The balance on the dashboard goes down by the same amount.</li>
+              </ol>
+              <p class="tx-note2">The screen follows the Figma design. Prices are samples, and the kilos-per-bag hint and balance check are demo touches drawn from the Wa findings on weights and cash.</p>
+            </div>
+          </div>
+          <figure class="fig cs-fig"><div class="tx-before">
+            <div class="tx-bf"><img src="img/traderex/paper-flow.webp" width="1600" height="1118" loading="lazy" alt="Paper prototype from the workshop: log in, add farmer, add farm and verify, drawn as boxes and arrows" data-zoom><p><b>Paper</b> The aggregator app&rsquo;s first flow, drawn in the workshop in Accra.</p></div>
+            <div class="tx-bf"><img src="img/traderex/paper-proto.webp" width="930" height="1242" loading="lazy" alt="Paper prototype sheets with phone screens sketched in blue marker" data-zoom><p><b>Paper</b> Screens sketched in pairs, then argued through in plenary.</p></div>
+            <div class="tx-bf tx-bf-ph"><img src="img/traderex/new-dash.webp" width="738" height="1600" loading="lazy" alt="The redesigned aggregator dashboard: available balance, farmers onboarded, total cash transactions and kilos sold, with Add Farmer and Place Order" data-zoom><p><b>Figma</b> The new home: money and farmers, not orders and deadlines.</p></div>
+          </div><figcaption>From paper in Accra to the final aggregator app in Figma.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="cs-ch" id="tx-c8" aria-labelledby="tx-h8">
+        <div class="cs-media">
+          <figure class="cs-plate flush"><img src="img/traderex/wa-wall.webp" width="1200" height="1600" loading="lazy" alt="A Traderex team member presenting the user journeys on the workshop wall in Accra" data-zoom></figure>
+        </div>
+        <div class="cs-text"><div class="cs-sticky">
+          <p class="cs-eye"><span>08</span> Handover</p>
+          <h2 id="tx-h8">Two rounds, one product that grew up in between</h2>
+          <p>Each round ended with a report, the journey maps and personas, and designs in Figma. The first gave Traderex a picture of everyone in its trade. The second gave them two apps shaped by how that trade actually runs: aggregators who buy and pay, and field agents who build the record of every farmer and farm.</p>
+          <p>What I&rsquo;d take from it: research isn&rsquo;t a phase you finish. The most useful thing we did in Wa was put the app Traderex had built in front of the people using it, a year after we first met them, and let that change the design.</p>
+        </div></div>
+      </section>
+
+      <footer class="cs-credits"><dl><div><dt>Client</dt><dd>Traderex, through Bopinc for the GSMA AgriTech Accelerator</dd></div><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>Research</dt><dd>Tamale and Accra, September 2023; Wa and Accra, July to August 2024</dd></div><div><dt>Delivered</dt><dd>Aggregator app, field agent app, journey maps, personas, two reports</dd></div></dl></footer>
+    </div>
     <a class="next cs-next" href="/kaykav-lms"><span class="dim">Next project</span><b>KayKav Academy &rarr;</b></a>
   </article>
 </main>
+
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
   <div class="lb-bar"><span id="lb-cap"></span><button type="button" id="lb-close">Close</button></div>
   <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
@@ -4954,3 +5316,70 @@ html:has(.ek-sim:hover) #cur { opacity: 0; }
   window.__ek = { key: key, run: run, get cur() { return cur; }, get steps() { return steps; } };
 })();
 </script>
+<script>(function () {
+  /* Traderex weigh-in: the aggregator app's purchase screen. Pick a crop, tap weight or bags, type on the pad (or the keyboard), Continue records it. */
+  var sim = document.getElementById('tx-sim'); if (!sim) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var scr = $('tx-scr'), buy = $('tx-buy'), done = $('tx-done'), crop = $('tx-crop'), go = $('tx-go'), again = $('tx-again');
+  var elW = $('tx-w'), elB = $('tx-b'), elP = $('tx-p'), elT = $('tx-t'), hint = $('tx-hint'), bal = $('tx-bal'), bv = $('tx-bv'), sum = sim.querySelector('.tx-sum');
+  var fields = [].slice.call(sim.querySelectorAll('.tx-in')), steps = [].slice.call(sim.querySelectorAll('.tx-steps li'));
+  var START = 4802, balance = START, v = { w: '100', b: '2' }, f = 'w', fresh = true, total = 0;
+  var fmt = function (n, dp) { return n.toLocaleString('en-GB', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 }); };
+  function step(i) { steps.forEach(function (li, k) { li.classList.toggle('is-on', k === i); }); }
+  function price() { return +crop.options[crop.selectedIndex].getAttribute('data-p'); }
+  function paint(tick) {
+    var w = +v.w || 0, b = +v.b || 0, p = price(); total = w * p;
+    elW.textContent = v.w; elB.textContent = v.b; elP.textContent = p; elT.textContent = fmt(total);
+    if (tick) { sum.classList.remove('is-tick'); void sum.offsetWidth; sum.classList.add('is-tick'); }
+    var per = b ? w / b : 0, warn = false, msg;
+    if (!w) msg = 'Enter the weight from the scale';
+    else if (!b) msg = 'Enter the number of bags';
+    else { msg = 'About ' + fmt(Math.round(per)) + ' kg a bag'; if (per > 120 || per < 30) { warn = true; msg = fmt(Math.round(per)) + ' kg a bag. Check the weight, or count the bags again.'; } }
+    hint.textContent = msg; hint.classList.toggle('is-warn', warn);
+    var short = total > balance;
+    bal.classList.toggle('is-short', short);
+    bal.firstElementChild.textContent = short ? 'Not enough balance' : 'Available balance';
+    bv.textContent = '₵' + fmt(balance, 2);
+    go.disabled = !w || !b || short;
+  }
+  function pick(name) { f = name; fresh = true; fields.forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-f') === f); }); step(1); }
+  function key(k) {
+    if (!scr.classList.contains('is-done')) {
+      var max = f === 'w' ? 5 : 3, s = v[f];
+      if (k === 'del') s = fresh ? '' : s.slice(0, -1);
+      else { s = fresh ? k : (s === '0' ? k : s + k); if (s.length > max) s = s.slice(0, max); }
+      fresh = false; v[f] = s; paint(true); step(2);
+    }
+  }
+  function record() {
+    if (go.disabled) return;
+    var w = +v.w, b = +v.b, name = crop.value.toLowerCase();
+    balance -= total;
+    $('tx-done-s').textContent = fmt(w) + ' kg of ' + name + ', ' + b + (b === 1 ? ' bag' : ' bags') + '\n₵' + fmt(total, 2) + ' paid to the farmer\n₵' + fmt(balance, 2) + ' left to buy with';
+    buy.hidden = true; done.hidden = false; scr.classList.add('is-done'); step(3);
+    again.focus({ preventScroll: true });
+  }
+  function reset() {
+    if (balance < 300) balance = START;
+    v = { w: '', b: '' }; done.hidden = true; buy.hidden = false; scr.classList.remove('is-done'); pick('w'); paint(); step(0);
+  }
+  fields.forEach(function (x) { x.addEventListener('click', function () { pick(x.getAttribute('data-f')); }); });
+  crop.addEventListener('change', function () { paint(true); step(0); });
+  crop.addEventListener('focus', function () { step(0); });
+  [].forEach.call(sim.querySelectorAll('.tx-pad button'), function (b) {
+    b.addEventListener('click', function () { key(b.getAttribute('data-k')); });
+  });
+  go.addEventListener('click', record);
+  again.addEventListener('click', reset);
+  sim.addEventListener('keydown', function (e) {
+    if (e.target === crop || e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key, btn;
+    if (/^[0-9]$/.test(k)) btn = sim.querySelector('.tx-pad [data-k="' + k + '"]');
+    else if (k === 'Backspace') btn = sim.querySelector('.tx-pad [data-k="del"]');
+    else if (k === 'Enter' && e.target.classList && e.target.classList.contains('tx-in')) { e.preventDefault(); record(); return; }
+    if (!btn) return;
+    e.preventDefault(); btn.classList.add('is-down'); setTimeout(function () { btn.classList.remove('is-down'); }, 110); key(btn.getAttribute('data-k'));
+  });
+  paint();
+  window.__tx = { key: key, pick: pick, record: record, reset: reset, get v() { return v; }, get balance() { return balance; } };
+})();</script>

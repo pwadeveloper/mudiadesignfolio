@@ -13,6 +13,7 @@ const PAGES = [
   { slug: 'speedy-transfer', title: 'Speedy Transfer', desc: 'Case study: a remittance app that makes sending money home to Nigeria as easy as paying for coffee, designed in three weeks.' },
   { slug: 'gova-pay', title: 'Gova Pay', desc: 'Case study: a mobile wallet for Nigerians, from BVN and face checks to a virtual dollar card. Seven flows, 68 screens, each annotated for the developers.' },
   { slug: 'esoko', title: 'Esoko', desc: 'Case study: field research with farmers and agents in Ghana, a three-day workshop, and a USSD service any phone can dial, plus a tablet app for farmer agents.' },
+  { slug: 'traderex', title: 'Traderex', desc: 'Case study: two rounds of field research in northern Ghana, workshops in Accra, and two apps for the grain trade: a new aggregator app and a redesigned field agent app.' },
 ];
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const meta = (p) => `<!--meta-->
