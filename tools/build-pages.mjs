@@ -43,7 +43,7 @@ for (const p of PAGES) {
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(p.title)} · Mudia Imasuen</title>`);
   writeFileSync(`dist/${p.slug}.html`, out);
 }
-for (const d of ['img', 'kk', 'fonts', 'og', 'kaykav-academy-logo.svg', 'template.html']) {
+for (const d of ['img', 'js', 'kk', 'fonts', 'og', 'kaykav-academy-logo.svg', 'template.html']) {
   if (existsSync(d)) cpSync(d, `dist/${d}`, { recursive: true });
 }
 console.log('built', PAGES.length + 1, 'pages into dist/');

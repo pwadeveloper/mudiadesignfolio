@@ -117,12 +117,12 @@ nt.links.new(imnode('color').outputs['Color'], b.inputs['Base Color'])
 nt.links.new(imnode('rough').outputs['Color'], b.inputs['Roughness'])
 nm = nt.nodes.new('ShaderNodeNormalMap'); nt.links.new(imnode('normal').outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs['Normal'], b.inputs['Normal'])
 edge_m = simple('Edge', '#9fb9bd', 1.0, .22)            # bare metal round the edge
-gold_m = simple('Gold', '#e2c27a', 1.0, .24)
-groove_m = simple('Groove', '#8f7136', 1.0, .4)
-etch_m = simple('Etch', '#d9e7e9', 1.0, .16)            # laser-etched type
-dim_m = simple('EtchDim', '#a9c4c8', .9, .3)
-stripe_m = simple('Stripe', '#0f2328', .4, .28)          # magnetic stripe
-panel_m = simple('Panel', '#c6d4d6', .55, .5)            # signature panel
+gold_m = simple('Gold', '#e8c983', 1.0, .2)
+groove_m = simple('Groove', '#4a3816', .6, .55)
+etch_m = simple('Etch', '#e9f2f3', .3, .34)             # laser-etched type: frosted, so it reads at every angle
+dim_m = simple('EtchDim', '#c3d6d9', .25, .42)
+stripe_m = simple('Stripe', '#08161a', .5, .32)          # magnetic stripe
+panel_m = simple('Panel', '#b4c6c9', .45, .55)           # signature panel
 
 # ---------------------------------------------------------------- the card body
 card = prism('SpeedyCard', rrect(W, H, R), 0, T)

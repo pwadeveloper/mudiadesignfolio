@@ -1854,8 +1854,19 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 /* Speedy card: the body, chip and wordmark are a Blender render; the number, name and expiry stay live type */
 .ccard { background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.16), transparent 50%), url(img/st-card-face.webp) center / 100% 100% no-repeat; border-radius: 3.72% / 5.9%; box-shadow: 0 26px 44px -24px rgba(30,77,85,.85), 0 2px 6px rgba(30,77,85,.18); }
 .ccard .cc-chip, .ccard .cc-brand { visibility: hidden; }
-.st-card3d { padding: clamp(10px, 2vw, 28px); }
-.st-card3d img { width: 100%; height: auto; }
+.st-card3d { padding: clamp(10px, 2vw, 28px); position: relative; }
+.st-card3d .c3-view { position: relative; aspect-ratio: 1400 / 902; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.st-card3d .c3-view.is-grab { cursor: grabbing; }
+.st-card3d .c3-poster, .st-card3d .c3-gl { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s ease; }
+.st-card3d .c3-gl { opacity: 0; display: block; }
+.st-card3d.is-live .c3-gl { opacity: 1; }
+.st-card3d.is-live .c3-poster { opacity: 0; }
+.st-card3d .c3-flip { display: none; position: absolute; right: clamp(14px, 2.4vw, 34px); top: clamp(14px, 2.4vw, 34px); font: 600 13px/1 "Encode Sans", system-ui, sans-serif; letter-spacing: .02em; color: #1e4d55; background: rgba(255,255,255,.72); border: 1px solid rgba(44,106,116,.25); border-radius: 999px; padding: 9px 14px; cursor: pointer; backdrop-filter: blur(6px); }
+.st-card3d.is-live .c3-flip { display: inline-block; }
+.st-card3d .c3-flip:hover { background: #fff; }
+.st-card3d .c3-flip:focus-visible { outline: 2px solid #2c6a74; outline-offset: 2px; }
+.st-card3d:not(.is-live) .c3-view { cursor: auto; }
+@media (max-width: 640px) { .st-card3d.is-live .c3-flip { position: static; display: block; margin: 4px auto 2px; } }
 .ccard .spec-num, .ccard .cc-meta { text-shadow: 0 1px 0 rgba(0,0,0,.28), 0 -1px 0 rgba(255,255,255,.12); }
 </style>
 
@@ -2992,7 +3003,7 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
         <div class="cs-text"><div class="cs-sticky"><p class="cs-eye"><span>08</span> KYC & security</p><h2 id="st-h8">Verification and account safety</h2><p>The "More" area holds profile, cards, support and verification. KYC is a single upload of any valid ID, reviewed within 24 hours. Security settings let users change their password and transaction PIN, with clear rules and friendly confirmations.</p></div></div>
       </section>
       <section class="cs-ch" id="st-c9" aria-labelledby="st-h9">
-        <div class="cs-media"><figure class="cs-plate st-card3d"><img src="img/st-card-3d.webp" width="1400" height="902" loading="lazy" alt="The Speedy card in teal bead-blasted metal with a gold chip, the speedy wordmark and a contactless mark, floating above a second card." data-zoom><figcaption>The card, modelled and rendered in Blender: bead-blasted teal metal, a gold chip and a bright metal edge. The live card below uses the same render, with the number typed over it.</figcaption></figure><figure class="fig cs-fig"><div class="shots c2">
+        <div class="cs-media"><figure class="cs-plate st-card3d" data-card3d><div class="c3-view" role="img" aria-label="The Speedy card in teal bead-blasted metal, with a gold chip, an etched speedy wordmark and a contactless mark on the front, and a magnetic stripe, signature panel and the sample card details on the back."><img class="c3-poster" src="img/st-card-3d.webp" width="1400" height="902" loading="lazy" alt=""><canvas class="c3-gl" aria-hidden="true"></canvas></div><button class="c3-flip" type="button" aria-pressed="false">Turn it over</button><figcaption>The card, modelled in Blender and running live here in three.js: bead-blasted teal metal, a gold chip and a bright metal edge. Move your pointer to tilt it; drag or tap to turn it over.</figcaption></figure><figure class="fig cs-fig"><div class="shots c2">
 <div class="cell"><div class="sp spec enc-card" data-live="enc">
   <div class="spec-top"><span class="sp-eyebrow">Encode Sans &middot; Headings</span><span class="spec-val">24px &middot; <b class="w-name">SemiBold</b> <b class="w-out">600</b></span></div>
   <p class="spec-enc" contenteditable="true" spellcheck="false" role="textbox" aria-label="Editable heading sample">Send money home</p>
@@ -4392,4 +4403,17 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
       blobs.forEach(function (b, i) { var f = [26, 14, 38][i]; b.style.setProperty('--mx', (x * f) + 'px'); b.style.setProperty('--my', (y * f) + 'px'); });
     });
   })();
+</script>
+<script>
+/* the 3D Speedy card: three.js loads only when the card comes near the screen; the render stays if WebGL can't run */
+(function () {
+  var fig = document.querySelector('[data-card3d]'); if (!fig || !('IntersectionObserver' in window)) return;
+  var t = document.createElement('canvas');
+  try { if (!(t.getContext('webgl2') || t.getContext('webgl'))) return; } catch (e) { return; }
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return; io.disconnect();
+    import('/js/card3d.js').then(function (m) { return m.mount(fig); }).catch(function (e) { console.warn('card3d', e); fig.classList.remove('is-live'); });
+  }, { rootMargin: '600px 0px' });
+  io.observe(fig);
+})();
 </script>
