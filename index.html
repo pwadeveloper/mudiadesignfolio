@@ -2176,6 +2176,20 @@ html:has(.ek-sim:hover) #cur { opacity: 0; }
   .tx-in.is-on b::after, .tx-tick, .tx-sum.is-tick { animation: none; }
 }
 .tx-buy[hidden] { display: none; }
+/* Traderex: Figma screens */
+.tx-web { display: grid; grid-template-columns: 1fr 1.13fr; gap: clamp(10px, 1.6vw, 22px); align-items: start; }
+.tx-win { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px var(--c-rule), 0 30px 50px -34px rgba(23,48,31,.55); }
+.tx-win-bar { display: flex; gap: 6px; padding: 10px 12px; background: #ece6d4; }
+.tx-win-bar i { width: 9px; height: 9px; border-radius: 50%; background: #cfc5ab; }
+.tx-win img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.tx-strip-k { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--c-accent); margin: 6px 0 14px; }
+.tx-strip + .tx-strip-k { margin-top: clamp(26px, 3.4vw, 44px); }
+.tx-strip { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(170px, 15.5vw, 236px); gap: clamp(12px, 1.6vw, 22px); overflow-x: auto; padding: 4px 2px 18px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.tx-sp { margin: 0; scroll-snap-align: start; }
+.tx-sp img { display: block; width: 100%; height: auto; border-radius: 18px; background: #fff; box-shadow: 0 0 0 5px #111, 0 22px 34px -24px rgba(0,0,0,.6); margin: 5px; width: calc(100% - 10px); cursor: zoom-in; }
+.tx-sp figcaption { margin-top: 12px; font-size: 14px; color: var(--c-muted); padding-left: 4px; }
+@media (max-width: 700px) { .tx-web { grid-template-columns: minmax(0, 1fr); } }
+
 html:has(.tx-sim:hover) #cur { opacity: 0; }
 </style>
 
@@ -3803,7 +3817,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       </div>
     </header>
     <figure class="cs-hero bleed"><div class="cs-plate" style="background:#8a6a3c"><img class="tx-hero" src="img/traderex/women.webp" alt="Three women farmers in bright head wraps talking in a village near Tamale" width="1600" height="1066" decoding="async" data-zoom></div></figure>
-    <section class="glance" aria-labelledby="g-traderex"><div class="g-top"><h2 id="g-traderex">At a glance</h2><p>8 min read &middot; 8 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Farmers sell for cash, often too early and too cheap. Aggregators buy from thousands of them with little cash, little storage and no record. Traderex wanted to put the whole trade on a phone, without losing the people who hold it together.</p></li><li><span class="k">What I did</span><p>Two rounds of field research and workshops, in September 2023 and August 2024: interviews with farmers, aggregators, field agents, buyers and a bank, journey maps for each, personas, paper prototypes and the final designs.</p></li><li><span class="k">The result</span><p>An aggregator app designed from scratch, built around one screen that weighs, prices and records every purchase, and a field agent app narrowed to the one job agents need it for: accurate farmer and farm profiles, offline.</p></li></ol><div class="g-proof"><span class="k">Field visits, a year apart</span><b>2</b><p>Tamale and Accra in 2023, Wa and Accra in 2024, with the product changing in between.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>For</dt><dd>Traderex, through Bopinc and the GSMA AgriTech Accelerator</dd></div><div><dt>Where</dt><dd>Tamale, Wa and Accra, Ghana</dd></div><div><dt>Products</dt><dd>Aggregator app and field agent app</dd></div></dl><nav class="g-jump" aria-label="Chapters"><span>Jump to a chapter</span><a href="#tx-c1" data-jump="tx-c1"><b>01</b>The brief</a><a href="#tx-c2" data-jump="tx-c2"><b>02</b>Tamale, 2023</a><a href="#tx-c3" data-jump="tx-c3"><b>03</b>Cash is king</a><a href="#tx-c4" data-jump="tx-c4"><b>04</b>Four journeys</a><a href="#tx-c5" data-jump="tx-c5"><b>05</b>A year later</a><a href="#tx-c6" data-jump="tx-c6"><b>06</b>Wa, 2024</a><a href="#tx-c7" data-jump="tx-c7"><b>07</b>The weigh-in</a><a href="#tx-c8" data-jump="tx-c8"><b>08</b>Handover</a></nav></div></section>
+    <section class="glance" aria-labelledby="g-traderex"><div class="g-top"><h2 id="g-traderex">At a glance</h2><p>10 min read &middot; 10 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Farmers sell for cash, often too early and too cheap. Aggregators buy from thousands of them with little cash, little storage and no record. Traderex wanted to put the whole trade on a phone, without losing the people who hold it together.</p></li><li><span class="k">What I did</span><p>Two rounds of field research and workshops, in September 2023 and August 2024: interviews with farmers, aggregators, field agents, buyers and a bank, journey maps for each, personas, paper prototypes and the final designs.</p></li><li><span class="k">The result</span><p>An aggregator app designed from scratch, built around one screen that weighs, prices and records every purchase, and a field agent app narrowed to the one job agents need it for: accurate farmer and farm profiles, offline.</p></li></ol><div class="g-proof"><span class="k">Field visits, a year apart</span><b>2</b><p>Tamale and Accra in 2023, Wa and Accra in 2024, with the product changing in between.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UX research, workshop facilitation, product design</dd></div><div><dt>For</dt><dd>Traderex, through Bopinc and the GSMA AgriTech Accelerator</dd></div><div><dt>Where</dt><dd>Tamale, Wa and Accra, Ghana</dd></div><div><dt>Products</dt><dd>Aggregator app and field agent app</dd></div></dl><nav class="g-jump" aria-label="Chapters"><span>Jump to a chapter</span><a href="#tx-c1" data-jump="tx-c1"><b>01</b>The brief</a><a href="#tx-c2" data-jump="tx-c2"><b>02</b>Tamale, 2023</a><a href="#tx-c3" data-jump="tx-c3"><b>03</b>Cash is king</a><a href="#tx-c4" data-jump="tx-c4"><b>04</b>Four journeys</a><a href="#tx-c4b" data-jump="tx-c4b"><b>05</b>First designs</a><a href="#tx-c5" data-jump="tx-c5"><b>06</b>A year later</a><a href="#tx-c6" data-jump="tx-c6"><b>07</b>Wa, 2024</a><a href="#tx-c7" data-jump="tx-c7"><b>08</b>The weigh-in</a><a href="#tx-c7b" data-jump="tx-c7b"><b>09</b>Two apps</a><a href="#tx-c8" data-jump="tx-c8"><b>10</b>Handover</a></nav></div></section>
     <div class="cs-body">
 
       <section class="cs-ch" id="tx-c1" aria-labelledby="tx-h1">
@@ -3865,7 +3879,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       </section>
 
       <section class="cs-wide" id="tx-c4" aria-labelledby="tx-h4">
-        <header class="cs-inter"><div><p class="cs-eye"><span>04</span> Four journeys</p><h2 id="tx-h4">Farmers, agents, buyers and Traderex itself</h2></div><div><p>We mapped a journey for each of the four users, from first contact to getting paid, then marked the pain points and the opportunities along each one. The farmer&rsquo;s were about prices, storage and late payment. The field agent&rsquo;s were about carrying large amounts of cash, network cuts and delays. Buyers wanted reliable suppliers and fewer phone calls. Traderex&rsquo;s own team wanted trustworthy agents and a way to scale.</p><p>The concept that came out of round one was ambitious: a platform for buyers, and one field agent app that registered farmers, managed purchase orders and tracked fulfilment by aggregators.</p></div></header>
+        <header class="cs-inter"><div><p class="cs-eye"><span>04</span> Four journeys</p><h2 id="tx-h4">Farmers, agents, buyers and Traderex itself</h2></div><div><p>We mapped a journey for each of the four users, from first contact to getting paid, then marked the pain points and the opportunities along each one. The farmer&rsquo;s were about prices, storage and late payment. The field agent&rsquo;s were about carrying large amounts of cash, network cuts and delays. Buyers wanted reliable suppliers and fewer phone calls. Traderex&rsquo;s own team wanted trustworthy agents and a way to scale.</p><p>The concept that came out of round one was ambitious, and the next chapter shows it.</p></div></header>
         <div class="cs-media">
           <div class="tx-board">
             <figure class="cs-plate flush tx-b1"><img src="img/traderex/j-farmers.webp" width="1600" height="1128" loading="lazy" alt="User journey map for farmers, rows of coloured sticky notes" data-zoom></figure>
@@ -3874,6 +3888,17 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
             <figure class="cs-plate flush tx-b4"><img src="img/traderex/hq-present.webp" width="1600" height="1066" loading="lazy" alt="A Traderex team member presenting in front of the journey maps" data-zoom></figure>
             <figure class="cs-plate flush tx-b5"><img src="img/traderex/j-hq.webp" width="1600" height="1127" loading="lazy" alt="User journey map for the Traderex head office" data-zoom></figure>
           </div>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="tx-c4b" aria-labelledby="tx-h4b">
+        <header class="cs-inter"><div><p class="cs-eye"><span>05</span> The first designs</p><h2 id="tx-h4b">A trading floor for buyers, built on trust in the bag</h2></div><div><p>Round one ended in Figma with a platform for buyers. A processor in Accra could order graded bags straight from the commodity exchange, bid on stock sitting in Traderex&rsquo;s warehouses in Tamale and Kumasi, or post a sourcing request for a crop Traderex didn&rsquo;t have yet. Every row says where the bag came from, its grade and where it is now, because buyers had told us that not knowing was what kept them on the phone.</p><p>Behind it sat a field agent app that turned each order into work in the field: picking aggregators, checking quality, weighing bags and taking photos of them before they moved. It was the right idea for the model Traderex had in 2023. A year later, the model changed.</p></div></header>
+        <div class="cs-media">
+          <div class="tx-web">
+            <figure class="tx-win"><div class="tx-win-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/traderex/fig-buyer.webp" width="1414" height="1600" loading="lazy" alt="Traderex buyer platform: order from the commodity exchange, bid on warehouse stock, or place a sourcing request, each as a table of batches with grade, source and location" data-zoom></figure>
+            <figure class="tx-win"><div class="tx-win-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/traderex/fig-cart.webp" width="1600" height="1310" loading="lazy" alt="Cart overview: yellow maize and soybeans with batch, grade, source and a minimum of 50 bags" data-zoom></figure>
+          </div>
+          <p class="cs-cap">The buyer platform from round one, in Figma. Sample batches and prices.</p>
         </div>
       </section>
 
@@ -3890,7 +3915,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
           </figure>
         </div>
         <div class="cs-text"><div class="cs-sticky">
-          <p class="cs-eye"><span>05</span> A year later</p>
+          <p class="cs-eye"><span>06</span> A year later</p>
           <h2 id="tx-h5">The product changed, so the research had to</h2>
           <p>When Traderex asked us back in July 2024, a lot had moved. They had launched an app for aggregators. They had learned that aggregators wanted to run their own buying, so the field agent&rsquo;s job shrank to one thing: registering farmers and their farms in detail. And they had dropped purchase orders altogether.</p>
           <p>That last change mattered most for the design. The first app was built around orders and deadlines, and in the field almost every order showed zero days left. The thing aggregators actually did all day, buying bags from farmers, wasn&rsquo;t the centre of the app at all.</p>
@@ -3908,7 +3933,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
           <p class="cs-cap">Personas built in the workshop from the Wa interviews, illustrated with photos from our research in northern Ghana. Names changed; everyone pictured gave consent.</p>
         </div>
         <div class="cs-text"><div class="cs-sticky">
-          <p class="cs-eye"><span>06</span> Round two: Wa</p>
+          <p class="cs-eye"><span>07</span> Round two: Wa</p>
           <h2 id="tx-h6">Watching the app in real hands</h2>
           <p>In Wa we interviewed six aggregators and three field agents, and asked the aggregators to walk us through the app they were using.</p>
           <ul>
@@ -3922,7 +3947,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       </section>
 
       <section class="cs-wide" id="tx-c7" aria-labelledby="tx-h7">
-        <header class="cs-inter"><div><p class="cs-eye"><span>07</span> The weigh-in</p><h2 id="tx-h7">An app built around the one thing aggregators do all day</h2></div><div><p>In the workshop the teams drew the new flows on paper first, then we argued them through in plenary. I took them into Figma: the field agent app redesigned around farmer and farm profiles, and an aggregator app designed from scratch.</p><p>The aggregator app starts where the work is. The home screen is money and farmers: the balance available to buy with, farmers onboarded, cash paid out, kilos sold. And the purchase is one screen: choose the commodity, enter the weight and the number of bags, and the price is worked out in front of both of them. No order to look up, no deadline, nothing to argue about.</p><p>Try it below.</p></div></header>
+        <header class="cs-inter"><div><p class="cs-eye"><span>08</span> The weigh-in</p><h2 id="tx-h7">An app built around the one thing aggregators do all day</h2></div><div><p>In the workshop the teams drew the new flows on paper first, then we argued them through in plenary. I took them into Figma: the field agent app redesigned around farmer and farm profiles, and an aggregator app designed from scratch.</p><p>The aggregator app starts where the work is. The home screen is money and farmers: the balance available to buy with, farmers onboarded, cash paid out, kilos sold. And the purchase is one screen: choose the commodity, enter the weight and the number of bags, and the price is worked out in front of both of them. No order to look up, no deadline, nothing to argue about.</p><p>Two Wa findings went straight into the flow after it. A quality-control checklist (foreign matter, live infestation, insect damage, moisture, weight) comes before payment, so a bad bag is caught before it&rsquo;s paid for. And payment goes to a named Momo number, even when a farmer asks for it to go to someone else, so every cedi can be traced. Try the purchase screen below.</p></div></header>
         <div class="cs-media">
           <div class="tx-sim" id="tx-sim">
             <div class="tx-sim-ph">
@@ -3970,8 +3995,31 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
           <figure class="fig cs-fig"><div class="tx-before">
             <div class="tx-bf"><img src="img/traderex/paper-flow.webp" width="1600" height="1118" loading="lazy" alt="Paper prototype from the workshop: log in, add farmer, add farm and verify, drawn as boxes and arrows" data-zoom><p><b>Paper</b> The aggregator app&rsquo;s first flow, drawn in the workshop in Accra.</p></div>
             <div class="tx-bf"><img src="img/traderex/paper-proto.webp" width="930" height="1242" loading="lazy" alt="Paper prototype sheets with phone screens sketched in blue marker" data-zoom><p><b>Paper</b> Screens sketched in pairs, then argued through in plenary.</p></div>
-            <div class="tx-bf tx-bf-ph"><img src="img/traderex/new-dash.webp" width="738" height="1600" loading="lazy" alt="The redesigned aggregator dashboard: available balance, farmers onboarded, total cash transactions and kilos sold, with Add Farmer and Place Order" data-zoom><p><b>Figma</b> The new home: money and farmers, not orders and deadlines.</p></div>
+            <div class="tx-bf tx-bf-ph"><img src="img/traderex/fig-a-dash.webp" width="375" height="812" loading="lazy" alt="The redesigned aggregator dashboard: available balance, farmers onboarded, total cash transactions and kilos sold, with Add Farmer and Place Order" data-zoom><p><b>Figma</b> The new home: money and farmers, not orders and deadlines.</p></div>
           </div><figcaption>From paper in Accra to the final aggregator app in Figma.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="cs-wide" id="tx-c7b" aria-labelledby="tx-h7b">
+        <header class="cs-inter"><div><p class="cs-eye"><span>09</span> Two apps</p><h2 id="tx-h7b">One for buying, one for knowing who you bought from</h2></div><div><p>The aggregator app follows a sale from the scale to the payout: weigh, check quality, pay the farmer&rsquo;s Momo number, then track the order until Traderex collects it. A dashboard of their aggregations and a page of prices in nearby communities answer the two questions aggregators asked us most: what have I sold, and what is maize going for in Jirapa today.</p><p>The field agent app does one job now, and does it offline. Photograph the farmer&rsquo;s ID card so the name and number come from the card, not from memory. Add as many farms as the farmer has, each with its own crop, size and last yield. Review it all on one page, then submit when there&rsquo;s signal.</p></div></header>
+        <div class="cs-media">
+          <p class="tx-strip-k">Aggregator app</p>
+          <div class="tx-strip" role="list">
+            <figure class="tx-sp" role="listitem"><img src="img/traderex/fig-a-weigh.webp" width="375" height="812" loading="lazy" alt="Sell direct: commodity, weight and bags, with the price per kilo" data-zoom><figcaption>Weigh</figcaption></figure>
+            <figure class="tx-sp" role="listitem"><img src="img/traderex/fig-a-quality.webp" width="375" height="812" loading="lazy" alt="Quality control checklist for a farmer's 24 bags of yellow maize" data-zoom><figcaption>Check quality</figcaption></figure>
+            <figure class="tx-sp" role="listitem"><img src="img/traderex/fig-a-pay.webp" width="375" height="812" loading="lazy" alt="Payment details: pay to the farmer's Momo number, with a confirmation checkbox" data-zoom><figcaption>Pay the farmer</figcaption></figure>
+            <figure class="tx-sp" role="listitem"><img src="img/traderex/fig-a-status.webp" width="375" height="812" loading="lazy" alt="Order status with farmer, order ID and quantity" data-zoom><figcaption>Track the order</figcaption></figure>
+            <figure class="tx-sp" role="listitem"><img src="img/traderex/fig-a-aggregates.webp" width="375" height="812" loading="lazy" alt="My aggregates: aggregations by date with pending payments" data-zoom><figcaption>What I&rsquo;ve sold</figcaption></figure>
+            <figure class="tx-sp" role="listitem"><img src="img/traderex/fig-a-prices.webp" width="375" height="812" loading="lazy" alt="Community prices for Bamahu, Kpongu, Jirapa, Busa and Nadowli" data-zoom><figcaption>Prices nearby</figcaption></figure>
+          </div>
+          <p class="tx-strip-k">Field agent app</p>
+          <div class="tx-strip" role="list">
+            <figure class="tx-sp" role="listitem"><img src="img/traderex/fig-f-id.webp" width="375" height="812" loading="lazy" alt="Capture farmer ID: a photo of a specimen Ghana national ID card" data-zoom><figcaption>Photograph the ID</figcaption></figure>
+            <figure class="tx-sp" role="listitem"><img src="img/traderex/fig-f-farmer.webp" width="375" height="812" loading="lazy" alt="Register new farmer: name, gender, phone, year of birth and years of experience" data-zoom><figcaption>Farmer details</figcaption></figure>
+            <figure class="tx-sp" role="listitem"><img src="img/traderex/fig-f-farm.webp" width="375" height="812" loading="lazy" alt="Register farms: farm name, region, district, size, commodity and last season's yield, with add another farm" data-zoom><figcaption>Every farm</figcaption></figure>
+            <figure class="tx-sp" role="listitem"><img src="img/traderex/fig-f-review.webp" width="375" height="812" loading="lazy" alt="Review farmer and farm details before submitting" data-zoom><figcaption>Review, then submit</figcaption></figure>
+          </div>
+          <p class="cs-cap">Final screens from Figma. Sample names, numbers and a specimen ID card.</p>
         </div>
       </section>
 
@@ -3980,7 +4028,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
           <figure class="cs-plate flush"><img src="img/traderex/wa-wall.webp" width="1200" height="1600" loading="lazy" alt="A Traderex team member presenting the user journeys on the workshop wall in Accra" data-zoom></figure>
         </div>
         <div class="cs-text"><div class="cs-sticky">
-          <p class="cs-eye"><span>08</span> Handover</p>
+          <p class="cs-eye"><span>10</span> Handover</p>
           <h2 id="tx-h8">Two rounds, one product that grew up in between</h2>
           <p>Each round ended with a report, the journey maps and personas, and designs in Figma. The first gave Traderex a picture of everyone in its trade. The second gave them two apps shaped by how that trade actually runs: aggregators who buy and pay, and field agents who build the record of every farmer and farm.</p>
           <p>What I&rsquo;d take from it: research isn&rsquo;t a phase you finish. The most useful thing we did in Wa was put the app Traderex had built in front of the people using it, a year after we first met them, and let that change the design.</p>
