@@ -1827,22 +1827,13 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .hh-scroll i { width: 16px; height: 25px; border: 1px solid rgba(255,255,255,.45); border-radius: 9px; position: relative; }
 .hh-scroll i::after { content: ""; position: absolute; left: 50%; top: 5px; width: 2px; height: 5px; margin-left: -1px; border-radius: 1px; background: #fff; animation: hh-wheel 1.8s ease-in-out infinite; }
 @keyframes hh-wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(8px); opacity: 0; } 100% { opacity: 0; } }
-/* the orange pebbles */
-.hh-blob { position: absolute; z-index: 1; background: var(--or); pointer-events: none; box-shadow: 0 0 34px 10px rgba(232,80,2,.38), 0 0 90px 34px rgba(232,80,2,.16); translate: var(--mx, 0) var(--my, 0); transition: translate 1.2s cubic-bezier(.16,1,.3,1); }
-.hh-blob.b1 { width: clamp(30px, 3.2vw, 52px); height: clamp(22px, 2.3vw, 38px); border-radius: 58% 42% 52% 48% / 55% 50% 50% 45%; left: 18%; top: 27%; rotate: -12deg; animation: hh-bob 7s ease-in-out infinite; }
-.hh-blob.b2 { width: clamp(16px, 1.6vw, 26px); height: clamp(14px, 1.4vw, 22px); border-radius: 50% 46% 54% 50%; right: 16%; top: 70%; animation: hh-bob 9s -3s ease-in-out infinite; }
-.hh-blob.b3 { width: clamp(44px, 4.6vw, 76px); height: clamp(28px, 2.8vw, 46px); border-radius: 46% 54% 40% 60% / 60% 45% 55% 40%; right: 12%; top: 22%; rotate: 18deg; opacity: .9; animation: hh-bob 11s -6s ease-in-out infinite; }
-/* the soft glow around each pebble */
-.hh-blob::after { content: ""; position: absolute; inset: -60%; border-radius: inherit; background: var(--or); filter: blur(28px); opacity: .35; z-index: -1; }
-@keyframes hh-bob { 50% { transform: translateY(-14px) rotate(6deg); } }
 .no-gl .hhero { background: #000; }
 @media (max-width: 700px) {
   .hh { padding: 96px 18px 90px; }
   .hh-t { font-size: clamp(34px, 10.4vw, 52px); line-height: 1.1; }
   .hh-kick { font-size: 10px; letter-spacing: .1em; } .hh-loc { display: none; }
-  .hh-blob.b1 { left: 6%; top: 17%; } .hh-blob.b3 { right: 6%; top: 76%; } .hh-blob.b2 { right: 10%; top: 14%; }
 }
-@media (prefers-reduced-motion: reduce) { .hh-blob, .hh-agent b::after, .hh-scroll i::after { animation: none; } .hh-work img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hh-agent b::after, .hh-scroll i::after { animation: none; } .hh-work img { transition: none; } }
 .hh-nw { white-space: nowrap; }
 
 /* Toptal badge: verified top 3% talent, in the hero */
@@ -2924,7 +2915,6 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
   </header>
 
   <section class="hhero hh" id="hero" aria-label="Introduction">
-    <i class="hh-blob b1" aria-hidden="true"></i><i class="hh-blob b2" aria-hidden="true"></i><i class="hh-blob b3" aria-hidden="true"></i>
     <div class="hh-in">
       <p class="hh-kick mn rise">Filmmaker &amp; product designer<span class="hh-loc"> &middot; Kaduna, Nigeria</span></p>
       <h1 class="hh-t rise">Hi, I&rsquo;m <span class="hh-chip hh-me" aria-hidden="true"><img src="img/me-duo.webp" alt="" width="320" height="320"><img class="col" src="img/me.webp" alt="" width="320" height="320"></span> Mudia. I&nbsp;design <span class="hh-chip hh-work" aria-hidden="true"><img src="img/work/play.webp" alt=""><img src="img/work/cassette.webp" alt=""><img src="img/work/plane.webp" alt=""><img src="img/work/card.webp" alt=""></span> <span class="hh-nw"><button type="button" class="hh-u" data-go="work">products</button>,</span> make <span class="hh-chip hh-film" aria-hidden="true"><img src="img/film.webp" alt="" width="640" height="358"></span> films, and direct <span class="hh-chip hh-agent" aria-hidden="true"><b id="hh-verb">plan</b></span> AI&nbsp;agents to build&nbsp;them.</h1>
@@ -6693,12 +6683,6 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       k = (k + 1) % imgs.length; imgs[k].classList.add('on');
       v = (v + 1) % VERBS.length; verb.textContent = VERBS[v];
     }, 1900);
-    if (reduce || !window.matchMedia('(pointer: fine)').matches) return;
-    var blobs = [].slice.call(hero.querySelectorAll('.hh-blob'));
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      blobs.forEach(function (b, i) { var f = [26, 14, 38][i]; b.style.setProperty('--mx', (x * f) + 'px'); b.style.setProperty('--my', (y * f) + 'px'); });
-    });
   })();
 </script>
 <script>
