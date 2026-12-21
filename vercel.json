@@ -4,6 +4,27 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
-    { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mudiadesignfolio.vercel.app"
+        }
+      ],
+      "destination": "https://design.multimudia.studio/:path*",
+      "permanent": true
+    }
   ]
 }

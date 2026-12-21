@@ -4,7 +4,7 @@
 // /printivo previews as Printivo in a chat or a post. Nothing else differs.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 
-const SITE = 'https://mudiadesignfolio.vercel.app';
+const SITE = 'https://design.multimudia.studio';
 const PAGES = [
   { slug: 'kaykav-lms', title: 'KayKav Academy', desc: 'Case study: the learning platform for my school for creatives. Courses paid for in naira, video behind a real lock, quizzes and certificates anyone can check.' },
   { slug: 'film-school', title: 'The Film & Content School Africa', desc: 'Case study: the website, Focus, a free screenwriting app, and the recap and post system for a twelve-week film school in Kaduna.' },
