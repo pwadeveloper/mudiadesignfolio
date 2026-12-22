@@ -16,20 +16,20 @@ CASES = [
   ('eprod', 'eProd', 'Farm ERP, desktop &amp; field app &middot; Kenya', '#eef0ee', '#13202a', '#8cc63f', 'DM Serif Display', 400, 'img/eprod/interview.webp', '#13202a', 'cover'),
   ('farmspeak', 'FarmSpeak', 'Offline poultry farm app &middot; Nigeria', '#f5f0e4', '#132417', '#f3b531', 'Bricolage Grotesque', 800, 'img/farmspeak/egg-team.webp', '#0d4a22', 'cover'),
   ('jokalante', 'Jokalante', 'Voice &amp; SMS platform redesign &middot; Senegal', '#f6f0ea', '#1f1629', '#d0188f', 'Delight', 800, 'img/jokalante/interview-laptop.webp', '#3a2a3d', 'cover'),
-  ('education', 'Education', 'Two schools &middot; design and build &middot; 2026', '#f4eedf', '#1c1a14', '#e85002', 'Instrument Serif', 400, 'kk/img/shot-home-m.webp', '#295898', 'cover'),
-  ('fintech', 'Fintech', 'Two mobile money apps &middot; Speedy Transfer &amp; Gova Pay', '#f4eedf', '#1c1a14', '#e85002', 'Instrument Serif', 400, 'img/gp-hero.webp', '#886b5e', 'cover'),
-  ('agritech', 'Agri<i>tech</i>', 'Six startups &middot; four countries &middot; 2023 to 2024', '#f4eedf', '#1c1a14', '#e85002', 'Instrument Serif', 400, 'img/winich/team.webp', '#7a4a2c', 'cover'),
+  ('education', 'Education', 'Two schools &middot; design and build &middot; 2026', '#f4eedf', '#1c1a14', '#e85002', 'Newsreader', 300, 'kk/img/shot-home-m.webp', '#295898', 'cover'),
+  ('fintech', 'Fintech', 'Two mobile money apps &middot; Speedy Transfer &amp; Gova Pay', '#f4eedf', '#1c1a14', '#e85002', 'Newsreader', 300, 'img/gp-hero.webp', '#886b5e', 'cover'),
+  ('agritech', 'Agri<i>tech</i>', 'Six startups &middot; four countries &middot; 2023 to 2024', '#f4eedf', '#1c1a14', '#e85002', 'Newsreader', 300, 'img/winich/team.webp', '#7a4a2c', 'cover'),
   ('winich', 'Winich<br>Farms', 'Agent app &amp; field research &middot; Nigeria', '#f5f0e3', '#17231c', '#1c6b2e', 'Fraunces', 800, 'img/winich/hero.webp', '#7a4a2c', 'cover'),
 ]
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Serif:ital@0;1&family=Encode+Sans:wght@700;800&family=Inter:wght@600&family=Playfair+Display:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Fraunces:opsz,wght@9..144,800&display=swap"><style>@font-face{font-family:Delight;src:url(%sfonts/delight.woff2) format("woff2");font-weight:100 900}@font-face{font-family:Fat;src:url(%sfonts/fat.woff2) format("woff2");font-weight:900}</style>' % (B, B)
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&family=DM+Serif+Display&family=Instrument+Serif:ital@0;1&family=Encode+Sans:wght@700;800&family=Inter:wght@600&family=Playfair+Display:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Fraunces:opsz,wght@9..144,800&display=swap"><style>@font-face{font-family:Delight;src:url(%sfonts/delight.woff2) format("woff2");font-weight:100 900}@font-face{font-family:Fat;src:url(%sfonts/fat.woff2) format("woff2");font-weight:900}</style>' % (B, B)
 def card(c):
     slug, t, sub, bg, ink, acc, font, w, img, ibg, fit = c
     return FONTS + f'''<style>
 *{{margin:0;box-sizing:border-box}} body{{width:1200px;height:630px;background:{bg};color:{ink};font-family:Delight,sans-serif;overflow:hidden;position:relative}}
 .l{{position:absolute;left:64px;top:56px;bottom:56px;width:560px;display:flex;flex-direction:column;justify-content:space-between}}
 .k{{font-size:20px;font-weight:600;letter-spacing:.02em}} .k b{{display:inline-block;width:12px;height:12px;background:{acc};margin-right:10px;vertical-align:1px}}
-h1{{font-family:"{font}",Delight,sans-serif;font-weight:{w};font-size:{ {'film-school':78}.get(slug,96) }px;line-height:.9;letter-spacing:{'-.05em' if font not in ('DM Serif Display','Fraunces') else '-.02em'}}}
-h1 i{{font-family:"Playfair Display",serif;font-weight:400}}
+h1{{font-family:"{font}",Delight,sans-serif;font-weight:{w};font-size:{ {'film-school':78}.get(slug,96) }px;line-height:.9;letter-spacing:{'-.05em' if font not in ('DM Serif Display','Fraunces','Newsreader') else '-.02em'}}}
+h1 i{{font-family:{'"Newsreader",serif;font-style:italic;font-weight:300' if font=='Newsreader' else '"Playfair Display",serif;font-weight:400'}}}
 .s{{font-size:22px;opacity:.78}} .s span{{display:block;margin-top:8px;font-size:18px;opacity:.8}}
 .r{{position:absolute;right:0;top:0;bottom:0;width:520px;background:{ibg} url({B}{img}) {'center top' if slug == 'kaykav-lms' else ('84% 45%' if slug == 'film-school' else 'center')}/{fit} no-repeat}}
 </style><div class="l"><p class="k"><b></b>Case study</p><h1>{t}</h1><p class="s">{sub}<span>Mudia Imasuen &middot; mudiadesignfolio.vercel.app</span></p></div><div class="r"></div>'''
