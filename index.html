@@ -1436,6 +1436,10 @@ footer.fin .row { display: flex; justify-content: space-between; gap: 16px; flex
 .cs-plate.paper { background: #fff; border: 1px solid var(--c-rule); }
 .cs-plate.tight { padding: clamp(10px, 1.8vw, 32px); }
 .cs-plate.flush { padding: 0; }
+/* photographic scenes added alongside the original images */
+.kc-scene img, .pc-scene img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.kc-scene + .kc-hero, .cs-scene + .cs-hero, .cs-hero + .cs-scene, .pc-hero + .pc-scene { margin-top: clamp(12px, 2vw, 28px); }
+.cs-scene-fig img { width: 100%; }
 .cs-plate img { display: block; max-width: 100%; height: auto; margin-inline: auto; cursor: zoom-in; }
 .cs figcaption, .cs-cap { margin-top: 14px; font-size: 13.5px; line-height: 1.5; color: var(--c-muted); max-width: 62ch; }
 .cs-plate.dark figcaption { color: rgba(255,255,255,.7); }
@@ -2961,6 +2965,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       </div>
     </header>
 
+    <figure class="kc-hero kc-scene frame"><img src="img/scenes/kaykav-lms.webp" width="1800" height="1200" alt="The KayKav Academy home page on a laptop and the mobile home page on a phone, on an oak desk in late-afternoon window light." data-zoom></figure>
     <figure class="kc-hero frame">
       <picture>
         <source media="(max-width: 700px)" srcset="kk/img/shot-home-m.webp" width="780" height="1688">
@@ -3196,6 +3201,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
         </div>
       </div>
     </header>
+    <figure class="cs-hero bleed cs-scene"><div class="cs-plate flush"><img src="img/scenes/film-school.webp" width="1800" height="1200" alt="A film student operating a cinema camera on a night set, with the filmschool.africa home page open on a laptop on the director&rsquo;s cart." data-zoom></div></figure>
     <figure class="cs-hero bleed">
       <div class="cs-plate dark">
         <picture>
@@ -3269,7 +3275,8 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
       <section class="cs-ch" id="fc-c5" data-lane="1" data-label="Focus" aria-labelledby="fc-h5">
         <div class="cs-media">
-          <figure class="cs-live" id="fc-live">
+          <figure class="cs-plate flush cs-scene-fig"><img src="img/scenes/focus.webp" width="1800" height="1200" loading="lazy" alt="Focus open on a laptop and a phone in an edit suite, the same screenplay scene on both, with a cinema camera and a clapperboard behind." data-zoom></figure>
+      <figure class="cs-live" id="fc-live">
             <div class="cs-win">
               <div class="cs-win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="u">focus.filmschool.africa</span><span class="live">Live</span></div>
               <div class="cs-win-body" id="fc-live-body">
@@ -3393,7 +3400,8 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       </div>
     </header>
     <figure class="cs-hero bleed"><div class="cs-plate dark flush"><img src="img/legacy/cover.webp" width="2400" height="1350" alt="Three Legacy screens on a warm dark backdrop: a conversation's stories, the home screen with unfinished stories, and a cream page of AI narration with a gold highlighted paragraph." data-zoom></div></figure>
-    <section class="glance" aria-labelledby="g-legacy"><div class="g-top"><h2 id="g-legacy">At a glance</h2><p>8 min read &middot; 9 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Most people carry decades of stories that never get written down. Memoirs are hard, recorders make hours nobody replays, and journaling apps assume typing.</p></li><li><span class="k">What I did</span><p>Set the product direction at KayKav Studios, designed the interface and the biographer's conversation, and co-led the build with Miracle Agada, who led engineering.</p></li><li><span class="k">The result</span><p>A voice-first app with testers on Android and iOS: talk to a patient AI biographer, and the conversations become stories and a book that keeps growing.</p></li></ol><div class="g-proof"><span class="k">Modelled cost per active user</span><b>$3.50</b><p>a month, giving a 71% margin at $12. From our cost model, not revenue.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>Co-lead: product, UI, conversation</dd></div><div><dt>Co-lead</dt><dd>Miracle Agada, engineering</dd></div><div><dt>Studio</dt><dd>KayKav Studios</dd></div><div><dt>Platforms</dt><dd>iOS and Android</dd></div></dl></div></section>
+    <figure class="cs-hero bleed cs-scene"><div class="cs-plate flush"><img src="img/scenes/legacy.webp" width="1800" height="1200" loading="lazy" alt="A grandmother telling a story in her sitting room while her granddaughter listens, with Legacy recording on a phone on the side table." data-zoom></div></figure>
+  <section class="glance" aria-labelledby="g-legacy"><div class="g-top"><h2 id="g-legacy">At a glance</h2><p>8 min read &middot; 9 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Most people carry decades of stories that never get written down. Memoirs are hard, recorders make hours nobody replays, and journaling apps assume typing.</p></li><li><span class="k">What I did</span><p>Set the product direction at KayKav Studios, designed the interface and the biographer's conversation, and co-led the build with Miracle Agada, who led engineering.</p></li><li><span class="k">The result</span><p>A voice-first app with testers on Android and iOS: talk to a patient AI biographer, and the conversations become stories and a book that keeps growing.</p></li></ol><div class="g-proof"><span class="k">Modelled cost per active user</span><b>$3.50</b><p>a month, giving a 71% margin at $12. From our cost model, not revenue.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>Co-lead: product, UI, conversation</dd></div><div><dt>Co-lead</dt><dd>Miracle Agada, engineering</dd></div><div><dt>Studio</dt><dd>KayKav Studios</dd></div><div><dt>Platforms</dt><dd>iOS and Android</dd></div></dl></div></section>
     <div class="cs-body">
 
       <section class="cs-ch" id="lg-c1" aria-labelledby="lg-h1">
@@ -3658,6 +3666,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
     <figure class="pc-hero frame">
       <div class="pc-plate cream marks pc-hero-plate"><img src="img/pv-hero.webp" width="2400" height="1558" alt="The Printivo redesign on a tablet and a phone: Quality Prints, a search field and popular products." data-zoom></div>
     </figure>
+  <figure class="pc-hero pc-scene frame"><img src="img/scenes/printivo.webp" width="1800" height="1200" loading="lazy" alt="A small-business owner opening a box of printed business cards, with the redesigned Printivo home page on the laptop beside her." data-zoom></figure>
   <section class="glance frame" aria-labelledby="g-printivo"><div class="g-top"><h2 id="g-printivo">At a glance</h2><p>5 min read &middot; 8 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Nigeria's first web-to-print platform had served over 10,000 customers, yet up to nine in ten visitors left after one page, and orders often ended in a phone call and a file sent over WhatsApp.</p></li><li><span class="k">What I did</span><p>Led the redesign from discovery to beta: research with customer care, a UX audit, search-first navigation, one layout for every product, and an ordering flow with no blank requests.</p></li><li><span class="k">The result</span><p>In the first weeks after launch, monthly users rose 80% and new users 60%, and each visit lasted about two minutes longer.</p></li></ol><div class="g-proof"><span class="k">Bounce rate after launch</span><b>10.72<small>%</small></b><p>down from <span class="was">71.6&ndash;89.3%</span> before the redesign.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>Lead product designer</dd></div><div><dt>Team</dt><dd>A PM and four developers</dd></div><div><dt>Timeline</dt><dd>About 14 weeks</dd></div><div><dt>Scope</dt><dd>Research, UX audit, web, design system</dd></div></dl></div></section>
 
     <div class="pc-body frame">
@@ -3866,7 +3875,8 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       </div>
     </header>
     <figure class="cs-hero"><div class="cs-plate" style="background:#ebdcc6"><img src="img/st-hero.webp" alt="Speedy Transfer welcome screen on a phone in hand" width="1570" height="1656" decoding="async" data-zoom></div></figure>
-    <section class="glance" aria-labelledby="g-speedy-transfer"><div class="g-top"><h2 id="g-speedy-transfer">At a glance</h2><p>5 min read &middot; 10 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Nigerians abroad sent $96 billion home between 2013 and 2019. After the Central Bank banned routes like TransferWise, sending it took more tech-savvy than most people have.</p></li><li><span class="k">What I did</span><p>Interviewed friends abroad, agreed the user flow, then designed onboarding with KYC, bank transfers, bill payments and security, and handed the developers a component system.</p></li><li><span class="k">The result</span><p>A complete app and design system, built around the one thing the research said mattered: money has to arrive instantly, with the rate and fee shown before you pay.</p></li></ol><div class="g-proof"><span class="k">From brief to handoff</span><b>3 <small>weeks</small></b><p>for onboarding, transfers, bills, cards and security.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UI designer</dd></div><div><dt>Timeline</dt><dd>3 weeks</dd></div><div><dt>Platform</dt><dd>Mobile app</dd></div><div><dt>Handoff</dt><dd>Component system in Zeplin</dd></div></dl></div></section>
+    <figure class="cs-hero bleed cs-scene"><div class="cs-plate flush"><img src="img/scenes/speedy-transfer.webp" width="1800" height="1200" loading="lazy" alt="A Nigerian woman in a winter caf&eacute; abroad sending &pound;330 home with Speedy Transfer; a card shows &#8358;130,432.00 arriving in Lagos." data-zoom></div></figure>
+  <section class="glance" aria-labelledby="g-speedy-transfer"><div class="g-top"><h2 id="g-speedy-transfer">At a glance</h2><p>5 min read &middot; 10 chapters</p></div><div class="g-grid"><ol class="g-arc"><li><span class="k">The problem</span><p>Nigerians abroad sent $96 billion home between 2013 and 2019. After the Central Bank banned routes like TransferWise, sending it took more tech-savvy than most people have.</p></li><li><span class="k">What I did</span><p>Interviewed friends abroad, agreed the user flow, then designed onboarding with KYC, bank transfers, bill payments and security, and handed the developers a component system.</p></li><li><span class="k">The result</span><p>A complete app and design system, built around the one thing the research said mattered: money has to arrive instantly, with the rate and fee shown before you pay.</p></li></ol><div class="g-proof"><span class="k">From brief to handoff</span><b>3 <small>weeks</small></b><p>for onboarding, transfers, bills, cards and security.</p></div></div><div class="g-foot"><dl class="g-facts"><div><dt>Role</dt><dd>UI designer</dd></div><div><dt>Timeline</dt><dd>3 weeks</dd></div><div><dt>Platform</dt><dd>Mobile app</dd></div><div><dt>Handoff</dt><dd>Component system in Zeplin</dd></div></dl></div></section>
     <div class="cs-body">
       <section class="cs-ch" id="st-c1" aria-labelledby="st-h1">
         <div class="cs-media"><figure class="fig cs-fig"><div class="sp tl" data-live="tl">
@@ -4351,7 +4361,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
 
       <section class="cs-ch" id="ek-c7" aria-labelledby="ek-h7">
         <div class="cs-media">
-          <figure class="cs-plate flush"><img src="img/esoko/ideation-agent.webp" width="1600" height="1200" loading="lazy" alt="Ideation worksheet titled field agent app features: a row of yellow sticky notes from agent sign-in to partner services, with the steps for each in orange below" data-zoom></figure>
+          <figure class="cs-plate flush cs-scene-fig"><img src="img/scenes/esoko.webp" width="1800" height="1200" loading="lazy" alt="The Esoko agent dashboard on a tablet on a wooden table under a tree at a farm, with maize cobs and a basic phone beside it." data-zoom></figure><figure class="cs-plate flush"><img src="img/esoko/ideation-agent.webp" width="1600" height="1200" loading="lazy" alt="Ideation worksheet titled field agent app features: a row of yellow sticky notes from agent sign-in to partner services, with the steps for each in orange below" data-zoom></figure>
           <div class="ek-tabs">
             <figure class="ek-tab"><div class="ek-tab-i"><img src="img/esoko/a-dashboard.webp" width="1194" height="936" loading="lazy" alt="Agent dashboard: reminders to meet and call back farmers, available credit, counts of registered farmers, reports and subscriptions, and four quick actions" data-zoom></div><figcaption><b>01</b> The day at a glance: who to visit, who to call back, and the four jobs an agent does most.</figcaption></figure>
             <figure class="ek-tab"><div class="ek-tab-i"><img src="img/esoko/a-consent.webp" width="1194" height="834" loading="lazy" alt="Add new farmer: a four-digit consent verification code sent to the farmer's phone" data-zoom></div><figcaption><b>02</b> Consent first. The farmer&rsquo;s phone receives a code, and reading it back to the agent is their agreement. No code? The farmer dials one, or the agent enters the details by hand.</figcaption></figure>
@@ -4540,7 +4550,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       <section class="cs-wide" id="tx-c7" aria-labelledby="tx-h7">
         <header class="cs-inter"><div><p class="cs-eye"><span>08</span> The weigh-in</p><h2 id="tx-h7">An app built around the one thing aggregators do all day</h2></div><div><p>In the workshop the teams drew the new flows on paper first, then we argued them through in plenary. I took them into Figma: the field agent app redesigned around farmer and farm profiles, and an aggregator app designed from scratch.</p><p>The aggregator app starts where the work is. The home screen is money and farmers: the balance available to buy with, farmers onboarded, cash paid out, kilos sold. And the purchase is one screen: choose the commodity, enter the weight and the number of bags, and the price is worked out in front of both of them. No order to look up, no deadline, nothing to argue about.</p><p>Two Wa findings went straight into the flow after it. A quality-control checklist (foreign matter, live infestation, insect damage, moisture, weight) comes before payment, so a bad bag is caught before it&rsquo;s paid for. And payment goes to a named Momo number, even when a farmer asks for it to go to someone else, so every cedi can be traced. Try the purchase screen below.</p></div></header>
         <div class="cs-media">
-          <div class="tx-sim" id="tx-sim">
+          <figure class="cs-plate flush cs-scene-fig"><img src="img/scenes/traderex.webp" width="1800" height="1200" loading="lazy" alt="The Traderex aggregator dashboard on a phone held over sacks of maize and groundnuts at a grain point, a hanging scale and a motorbike behind." data-zoom></figure><div class="tx-sim" id="tx-sim">
             <div class="tx-sim-ph">
               <div class="tx-ph" role="group" aria-label="The aggregator app purchase screen">
                 <div class="tx-ph-notch" aria-hidden="true"></div>
@@ -4728,7 +4738,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       <section class="cs-wide" id="ep-c5" aria-labelledby="ep-h5">
         <header class="cs-inter"><div><p class="cs-eye"><span>05</span> Collect and pay</p><h2 id="ep-h5">From a list you double-click to rows that open in place</h2></div><div><p>The first version kept eProd&rsquo;s logic: a list of collections, click once to select, double-click to see the groups inside, then the farmers inside each group. It was clearer, but still a lot of clicking through screens. So we simplified again: one page, with each collection opening in place to show what&rsquo;s inside it, and a Review button on each part.</p><p>Payments followed the same idea. All collection payments, with filters, then one screen to pay a whole collection or just part of it, with the account balance always shown, so it&rsquo;s clear how much can go out before anyone presses Pay.</p></div></header>
         <div class="cs-media">
-          <div class="ep-ver">
+          <figure class="cs-plate flush cs-scene-fig"><img src="img/scenes/eprod.webp" width="1800" height="1200" loading="lazy" alt="The redesigned eProd collections screen on a laptop and the field app on a phone in a cooperative office overlooking tea fields, a receipt printer beside them." data-zoom></figure><div class="ep-ver">
             <figure class="ep-win"><div class="ep-win-bar" aria-hidden="true"><span>Version 1</span></div><img src="img/eprod/web-c1a.webp" width="1600" height="898" loading="lazy" alt="Version 1: All Collections, a short list with a Review Collection button on each row" data-zoom><figcaption>&ldquo;This is a list of all collections, the user clicks once to highlight and can double click to view the groups in that collection.&rdquo;</figcaption></figure>
             <figure class="ep-win"><div class="ep-win-bar" aria-hidden="true"><span>Version 2</span></div><img src="img/eprod/web-c2b.webp" width="1600" height="898" loading="lazy" alt="Version 2: All Collections with one group's row opened to show its sub-collections and a Review button" data-zoom><figcaption>&ldquo;We decided to simplify it further by making most of the actions happen in one page.&rdquo;</figcaption></figure>
             <figure class="ep-win"><div class="ep-win-bar" aria-hidden="true"><span>Review</span></div><img src="img/eprod/web-c2c.webp" width="1600" height="898" loading="lazy" alt="Collection review: farmers, amounts delivered and traceability, with Make ready for payment" data-zoom><figcaption>&ldquo;This collection can be edited if any correction needs to be made, but if everything checks out, the user can make it ready for payment.&rdquo;</figcaption></figure>
@@ -4903,7 +4913,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       <section class="cs-wide" id="fs-c5" aria-labelledby="fs-h5">
         <header class="cs-inter"><div><p class="cs-eye"><span>05</span> Set up once</p><h2 id="fs-h5">Tell it about the farm, the pens and the birds</h2></div><div><p>Setting up asks only what the app needs to do its sums: the farm, whether it produces meat, eggs or both, each pen and its capacity, and each flock: how many birds, which breed, layers or broilers, where they came from and what they cost. From then on, everything is per pen.</p></div></header>
         <div class="cs-media">
-          <div class="fs-strip" role="list">
+          <figure class="cs-plate flush cs-scene-fig"><img src="img/scenes/farmspeak.webp" width="1800" height="1200" loading="lazy" alt="The FarmSpeak daily-record screen on a phone held up inside a poultry pen, hens and feeders behind." data-zoom></figure><div class="fs-strip" role="list">
             <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-start.webp" width="390" height="844" loading="lazy" alt="FarmSpeak start screen: Manage your poultry farm with ease" data-zoom><figcaption>Start</figcaption></figure>
             <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-farm.webp" width="390" height="1042" loading="lazy" alt="Setup farm: farm name, state, address, staff, capacity, and whether the farm produces meat or eggs" data-zoom><figcaption>The farm</figcaption></figure>
             <figure class="fs-sp" role="listitem"><img src="img/farmspeak/s-pen.webp" width="390" height="844" loading="lazy" alt="Add pen: pen number, capacity and pen type" data-zoom><figcaption>A pen</figcaption></figure>
@@ -5122,7 +5132,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       <section class="cs-wide" id="jk-c5" aria-labelledby="jk-h5">
         <header class="cs-inter"><div><p class="cs-eye"><span>05</span> Find everything</p><h2 id="jk-h5">A sidebar with nothing hidden</h2></div><div><p>The old platform put its services behind a magenta bar of insider labels. The new one has a single sidebar: Home, Radio, Contacts, Data Collection, Campaigns, Dissemination, IVR, Analytics, Advisory, GIS. Anything with more inside opens in place, so a client can see every service Jokalante offers without hunting.</p><p>Try it below. The screens are from the Figma file.</p></div></header>
         <div class="cs-media">
-          <div class="jk-app" id="jk-app">
+          <figure class="cs-plate flush cs-scene-fig"><img src="img/scenes/jokalante.webp" width="1800" height="1200" loading="lazy" alt="A community radio host in Dakar at a laptop showing the redesigned Jokalante home, a broadcast microphone in the foreground." data-zoom></figure><div class="jk-app" id="jk-app">
             <div class="jk-chrome"><i></i><i></i><i></i><span id="jk-url">app.jokalante.com/home</span><button type="button" class="jk-old" id="jk-old" aria-pressed="false">See the old platform</button></div>
             <div class="jk-shell">
               <nav class="jk-side" aria-label="Jokalante sidebar (prototype)">
@@ -5405,7 +5415,7 @@ html:has(.tx-sim:hover) #cur { opacity: 0; }
       <section class="cs-wide" id="wn-c5" aria-labelledby="wn-h5">
         <header class="cs-inter"><div><p class="cs-eye"><span>05</span> The agent app</p><h2 id="wn-h5">Built around one collection</h2></div><div><p>The redesign started with the agents. The home screen shows what they have earned and the three things they do most: update the market price for their area, record produce they&rsquo;ve bought, and register a farmer.</p><p>Every collection is linked to the farmer who sold it, so recording a sale also builds that farmer&rsquo;s history. Clear labels and plain words throughout, because many agents are not comfortable with forms.</p><p>I set that direction and designed the first screens. Praise Nnamdi, Winich&rsquo;s product designer, took it from there and designed the app you see below.</p></div></header>
         <div class="cs-media">
-          <div class="wn-strip" role="list" aria-label="Agent app screens">
+          <figure class="cs-plate flush cs-scene-fig"><img src="img/scenes/winich.webp" width="1800" height="1200" loading="lazy" alt="The Winich Farms agent home screen on a phone held at a grain market, sacks being loaded onto a lorry behind." data-zoom></figure><div class="wn-strip" role="list" aria-label="Agent app screens">
             <figure class="wn-sp" role="listitem"><img src="img/winich/s-home.webp" width="393" height="849" loading="lazy" alt="Agent home: commission earned, aggregated products, and quick actions to update market prices, add a product or register a farmer" data-zoom><figcaption>Home</figcaption></figure>
             <figure class="wn-sp" role="listitem"><img src="img/winich/s-market.webp" width="393" height="867" loading="lazy" alt="Update market price: category, sub-category, brand, type and the current price in naira" data-zoom><figcaption>Market price</figcaption></figure>
             <figure class="wn-sp" role="listitem"><img src="img/winich/s-addproduct.webp" width="393" height="1005" loading="lazy" alt="Add product: category, sub-category, price, drop-off location, weight and moisture content" data-zoom><figcaption>Record produce</figcaption></figure>
